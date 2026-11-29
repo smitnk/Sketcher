@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.anim.InkRevealTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-29T15:33:45" hostname="runnervm3lb7s" time="0.376">
+<testsuite name="com.smitnk.sketcher.anim.InkRevealTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-29T16:24:16" hostname="runnervm3lb7s" time="0.711">
   <properties/>
-  <testcase name="chunkingKeepsExactLength" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.003"/>
-  <testcase name="newInkCountsEachPixelOnce" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.001"/>
-  <testcase name="layerPausesOnlyAtLayerStart" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.003"/>
-  <testcase name="noStallsWhileInkRemains" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.139"/>
+  <testcase name="chunkingKeepsExactLength" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.008"/>
+  <testcase name="newInkCountsEachPixelOnce" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.003"/>
+  <testcase name="layerPausesOnlyAtLayerStart" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.004"/>
+  <testcase name="noStallsWhileInkRemains" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.245"/>
   <testcase name="durationsSumAndRespectSpeedCap" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.001"/>
-  <testcase name="lengthPacingFailsTheSameMetric" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.122"/>
-  <testcase name="visibleInkIsLinearInTime" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.106"/>
+  <testcase name="lengthPacingFailsTheSameMetric" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.226"/>
+  <testcase name="visibleInkIsLinearInTime" classname="com.smitnk.sketcher.anim.InkRevealTest" time="0.224"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

@@ -1,89 +1,89 @@
-11-29 16:18:17.956   522  2139 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.smitnk.sketcher/.MainActivity (has extras)} from uid 2000
-11-29 16:18:18.021   767   814 D StartingSurfaceDrawer: addSplashScreen com.smitnk.sketcher theme=7f0b000a task=55 suggestType=3
-11-29 16:18:18.119   522   568 I ActivityManager: Start proc 13177:com.smitnk.sketcher/u0a145 for pre-top-activity {com.smitnk.sketcher/com.smitnk.sketcher.MainActivity}
-11-29 16:18:18.292 13177 13177 V GraphicsEnvironment: ANGLE Developer option for 'com.smitnk.sketcher' set to: 'default'
-11-29 16:18:20.541   522   556 I ActivityTaskManager: Displayed com.smitnk.sketcher/.MainActivity: +2s581ms
-11-29 16:18:20.841 13177 13177 I SketcherML: generate begin run=1 model=informative accel=cpu src=745x1024 [java=7/512MB native=35MB]
-11-29 16:18:21.025   522   819 W InputManager-JNI: Input channel object '95f04b3 Splash Screen com.smitnk.sketcher (client)' was disposed without first being removed with the input manager!
-11-29 16:18:21.480 13177 13201 I SketcherML: stage "Preparing image" at 641 ms (progress 2%) [java=11/512MB native=45MB]
-11-29 16:18:21.752 13177 13217 I SketcherML: session create informative accel=CPU [java=12/512MB native=52MB]
-11-29 16:18:22.215 13177 13201 I SketcherML: stage "Extracting cartoon lines" at 1376 ms (progress 10%) [java=10/512MB native=79MB]
-11-29 16:18:22.927 13177 13217 I SketcherML: session ready informative accel=CPU (wanted CPU) in 1174 ms [java=23/512MB native=62MB]
-11-29 16:18:23.192 13177 13184 I smitnk.sketche: JIT allocated 97KB for compiled code of void com.smitnk.sketcher.ui.editor.EditorScreenKt.EditorScreen(com.smitnk.sketcher.ui.SketchViewModel, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
-11-29 16:18:23.192 13177 13184 I smitnk.sketche: JIT allocated 54KB for stack maps of void com.smitnk.sketcher.ui.editor.EditorScreenKt.EditorScreen(com.smitnk.sketcher.ui.SketchViewModel, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
-11-29 16:18:23.193 13177 13184 I smitnk.sketche: Compiler allocated 13MB to compile void com.smitnk.sketcher.ui.editor.EditorScreenKt.EditorScreen(com.smitnk.sketcher.ui.SketchViewModel, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
-11-29 16:18:24.010 13177 13231 D ProfileInstaller: Installing profile for com.smitnk.sketcher
-11-29 16:18:24.207 13177 13184 I smitnk.sketche: Compiler allocated 5319KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
-11-29 16:18:24.212 13177 13201 I SketcherML: stage "Running AI line-art model" at 3373 ms (progress 20%) [java=39/512MB native=62MB]
-11-29 16:18:24.297 13177 13184 I smitnk.sketche: Compiler allocated 5400KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
-11-29 16:18:24.617 13177 13184 I smitnk.sketche: Compiler allocated 5317KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
-11-29 16:18:24.701 13177 13184 I smitnk.sketche: Compiler allocated 5397KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
-11-29 16:18:24.809 13177 13235 I SketcherML: infer start informative 614x768 -> 616x768 (473088 px, cap 589824) fp16=false [java=16/512MB native=62MB]
-11-29 16:18:25.762 13177 13235 I SketcherML: infer preprocessed in 953 ms [java=22/512MB native=62MB]
-11-29 16:18:25.763 13177 13235 I SketcherML: run begin informative accel=CPU [java=23/512MB native=62MB]
-11-29 16:19:09.707 13177 13201 W SketcherML: WATCHDOG infer informative timed out after 45s [java=27/512MB native=151MB]
-11-29 16:19:11.018 13177 13201 I SketcherML: stage "Vectorising lines" at 50179 ms (progress 40%) [java=59/512MB native=62MB]
-11-29 16:19:11.460 13177 13201 I SketcherML: stage "Colour fill" at 50621 ms (progress 80%) [java=79/512MB native=62MB]
-11-29 16:19:12.421 13177 13201 I SketcherML: stage "Pencil texture" at 51582 ms (progress 95%) [java=33/512MB native=62MB]
-11-29 16:19:12.714 13177 13201 I SketcherML: stage "Done" at 51875 ms (progress 100%) [java=42/512MB native=62MB]
-11-29 16:19:12.926 13177 13177 I SketcherGen: GEN_DONE ms=52087 outline=111 shading=0 fill=38 size=745x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=FLAT_CEL, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-11-29 16:19:14.275 13177 13201 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_cel_svg
-11-29 16:19:14.441 13177 13177 I SketcherML: generate done in 53602 ms source=CARTOON timings={prep=0, crop=698, cartoonInk=1973, model=45634, vectorize=441, cel=961, coverage=114, total=51234} [java=52/512MB native=80MB]
-11-29 16:19:14.768  1473  4842 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Sketcher/.pending-1796573954-Sketcher_drawing_20261129_161914.svg. Uid: 10145
-11-29 16:19:16.370  1473  4842 D MediaProvider: Moving /storage/emulated/0/Pictures/Sketcher/.pending-1796573954-Sketcher_drawing_20261129_161914.svg to /storage/emulated/0/Pictures/Sketcher/Sketcher_drawing_20261129_161914.svg
-11-29 16:19:17.221   522  1763 W NotificationService: Toast already killed. pkg=com.smitnk.sketcher token=android.os.BinderProxy@9468813
-11-29 16:19:27.449  1473  4842 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Sketcher/Sketcher_drawing_20261129_161914.svg. Uid: 10118
-11-29 16:19:27.497  1473  4842 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Sketcher/Sketcher_drawing_20261129_161914.svg. Uid: 10118
-11-29 16:19:40.032 13177 13177 I SketcherGen: ANIM_END progress=1.0 revealedFraction=1.0
-11-29 16:19:46.113   522  1763 I ActivityManager: Force stopping com.smitnk.sketcher appid=10145 user=0: from pid 13429
-11-29 16:19:46.113   522  1763 I ActivityManager: Killing 13177:com.smitnk.sketcher/u0a145 (adj 0): stop com.smitnk.sketcher due to from pid 13429
-11-29 16:19:46.113   522  1763 W ActivityTaskManager: Force removing ActivityRecord{ba43858 u0 com.smitnk.sketcher/.MainActivity t55 f}}: app died, no saved state
-11-29 16:19:46.183   522  2139 W WindowManager: Failed to deliver inset state change to w=Window{e712891 u0 com.smitnk.sketcher/com.smitnk.sketcher.MainActivity}
-11-29 16:19:46.206   522   827 I WindowManager: WIN DEATH: Window{e712891 u0 com.smitnk.sketcher/com.smitnk.sketcher.MainActivity}
-11-29 16:19:46.206   522   827 W InputManager-JNI: Input channel object 'e712891 com.smitnk.sketcher/com.smitnk.sketcher.MainActivity (client)' was disposed without first being removed with the input manager!
-11-29 16:19:46.207   522   692 I WindowManager: WIN DEATH: Window{44c1ac0 u0 com.smitnk.sketcher/com.smitnk.sketcher.MainActivity}
-11-29 16:19:46.207   522   692 W InputManager-JNI: Input channel object '44c1ac0 com.smitnk.sketcher/com.smitnk.sketcher.MainActivity (client)' was disposed without first being removed with the input manager!
-11-29 16:19:46.212   522  2018 V ActivityManager: Got obituary of 13177:com.smitnk.sketcher
-11-29 16:19:46.226   522  2018 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.smitnk.sketcher/.MainActivity (has extras)} from uid 2000
-11-29 16:19:46.231   767   814 D StartingSurfaceDrawer: addSplashScreen com.smitnk.sketcher theme=7f0b000a task=56 suggestType=3
-11-29 16:19:46.247   522  2018 I ActivityTaskManager: Add Task{61d837a #55 type=standard A=10145:com.smitnk.sketcher U=0 visible=false mode=fullscreen translucent=true sz=1} to hidden list because adding Task{caaf7e7 #56 type=standard A=10145:com.smitnk.sketcher U=0 visible=true mode=fullscreen translucent=true sz=1}
-11-29 16:19:46.259   522   568 I ActivityManager: Start proc 13440:com.smitnk.sketcher/u0a145 for pre-top-activity {com.smitnk.sketcher/com.smitnk.sketcher.MainActivity}
-11-29 16:19:46.358 13440 13440 V GraphicsEnvironment: ANGLE Developer option for 'com.smitnk.sketcher' set to: 'default'
-11-29 16:19:48.688   522   556 I ActivityTaskManager: Displayed com.smitnk.sketcher/.MainActivity: +2s460ms
-11-29 16:19:48.932 13440 13440 I SketcherML: generate begin run=1 model=informative accel=cpu src=768x1024 [java=7/512MB native=36MB]
-11-29 16:19:49.064   522   828 W InputManager-JNI: Input channel object '252b83 Splash Screen com.smitnk.sketcher (client)' was disposed without first being removed with the input manager!
-11-29 16:19:49.168 13440 13465 I SketcherML: stage "Preparing image" at 271 ms (progress 2%) [java=11/512MB native=41MB]
-11-29 16:19:49.787 13440 13472 I SketcherML: session create informative accel=CPU [java=13/512MB native=51MB]
-11-29 16:19:50.523 13440 13465 I SketcherML: stage "Analysing image" at 1627 ms (progress 6%) [java=11/512MB native=95MB]
-11-29 16:19:50.791 13440 13472 I SketcherML: session ready informative accel=CPU (wanted CPU) in 1004 ms [java=12/512MB native=76MB]
-11-29 16:19:51.375 13440 13465 I SketcherML: stage "Extracting cartoon lines" at 2478 ms (progress 10%) [java=13/512MB native=77MB]
-11-29 16:19:51.394 13440 13447 I smitnk.sketche: JIT allocated 97KB for compiled code of void com.smitnk.sketcher.ui.editor.EditorScreenKt.EditorScreen(com.smitnk.sketcher.ui.SketchViewModel, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
-11-29 16:19:51.394 13440 13447 I smitnk.sketche: JIT allocated 54KB for stack maps of void com.smitnk.sketcher.ui.editor.EditorScreenKt.EditorScreen(com.smitnk.sketcher.ui.SketchViewModel, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
-11-29 16:19:51.394 13440 13447 I smitnk.sketche: Compiler allocated 13MB to compile void com.smitnk.sketcher.ui.editor.EditorScreenKt.EditorScreen(com.smitnk.sketcher.ui.SketchViewModel, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
-11-29 16:19:52.516 13440 13476 D ProfileInstaller: Installing profile for com.smitnk.sketcher
-11-29 16:19:52.581 13440 13447 I smitnk.sketche: Compiler allocated 5310KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
-11-29 16:19:52.600 13440 13447 I smitnk.sketche: Compiler allocated 5390KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
-11-29 16:19:52.604 13440 13465 I SketcherML: stage "Running AI line-art model" at 3707 ms (progress 20%) [java=61/512MB native=62MB]
-11-29 16:19:52.635 13440 13477 I SketcherML: infer start informative 375x768 -> 376x768 (288768 px, cap 589824) fp16=false [java=51/512MB native=62MB]
-11-29 16:19:52.944 13440 13477 I SketcherML: infer preprocessed in 309 ms [java=54/512MB native=62MB]
-11-29 16:19:52.945 13440 13477 I SketcherML: run begin informative accel=CPU [java=55/512MB native=62MB]
-11-29 16:20:12.147   522   958 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.smitnk.sketcher/.MainActivity (has extras)} from uid 2000
-11-29 16:20:13.541 13440 13440 I SketcherML: generate begin run=2 model=informative accel=cpu src=768x1024 [java=23/512MB native=81MB]
-11-29 16:20:13.683 13440 13466 I SketcherML: stage "Preparing image" at 852 ms (progress 2%) [java=26/512MB native=81MB]
-11-29 16:20:14.023 13440 13466 I SketcherML: stage "Analysing image" at 1191 ms (progress 6%) [java=29/512MB native=81MB]
-11-29 16:20:14.536 13440 13466 I SketcherML: stage "Extracting cartoon lines" at 1704 ms (progress 10%) [java=31/512MB native=81MB]
-11-29 16:20:15.838 13440 13447 I smitnk.sketche: Compiler allocated 5307KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
-11-29 16:20:15.857 13440 13447 I smitnk.sketche: Compiler allocated 5387KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
-11-29 16:20:15.861 13440 13466 I SketcherML: stage "Running AI line-art model" at 3029 ms (progress 20%) [java=44/512MB native=63MB]
-11-29 16:20:15.901 13440 13488 I SketcherML: infer start informative 375x768 -> 376x768 (288768 px, cap 589824) fp16=false [java=47/512MB native=63MB]
-11-29 16:20:15.961 13440 13488 I SketcherML: infer preprocessed in 59 ms [java=47/512MB native=63MB]
-11-29 16:20:15.961 13440 13488 I SketcherML: run begin informative accel=CPU [java=48/512MB native=63MB]
-11-29 16:20:44.784 13440 13488 I SketcherML: infer done informative 375x768 -> 376x768 accel=CPU pre=59ms run=28715ms post=107ms total=28883ms [java=23/512MB native=63MB]
-11-29 16:20:47.295 13440 13466 I SketcherML: stage "Vectorising lines" at 34463 ms (progress 40%) [java=59/512MB native=63MB]
-11-29 16:20:47.851 13440 13466 I SketcherML: stage "Pencil texture" at 35019 ms (progress 95%) [java=56/512MB native=62MB]
-11-29 16:20:48.438 13440 13466 I SketcherML: stage "Done" at 35606 ms (progress 100%) [java=83/512MB native=63MB]
-11-29 16:20:48.573 13440 13440 I SketcherGen: GEN_DONE ms=35741 outline=112 shading=0 fill=0 size=768x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-11-29 16:20:49.957 13440 13466 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/run
-11-29 16:20:50.109 13440 13440 I SketcherML: generate done in 37277 ms source=CARTOON timings={prep=0, crop=339, analyse=511, cartoonInk=1286, model=28888, vectorize=1229, coverage=358, total=34757} [java=36/512MB native=82MB]
-11-29 16:20:50.879  1473  4842 I MediaProvider: Open with lower FS for /storage/emulated/0/Movies/Sketcher/.pending-1796574050-Sketcher_animation_20261129_162050.mp4. Uid: 10145
-11-29 16:20:52.913   522   692 W NotificationService: Toast already killed. pkg=com.smitnk.sketcher token=android.os.BinderProxy@9f045d6
+11-29 17:10:47.155   520  2613 V ActivityManager: Got obituary of 13467:com.smitnk.sketcher
+11-29 17:10:47.230   520  2615 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.smitnk.sketcher/.MainActivity (has extras)} from uid 2000
+11-29 17:10:47.242   761   815 D StartingSurfaceDrawer: addSplashScreen com.smitnk.sketcher theme=7f0b000a task=55 suggestType=3
+11-29 17:10:47.251   520   564 I ActivityManager: Start proc 13712:com.smitnk.sketcher/u0a145 for pre-top-activity {com.smitnk.sketcher/com.smitnk.sketcher.MainActivity}
+11-29 17:10:47.768 13712 13712 V GraphicsEnvironment: ANGLE Developer option for 'com.smitnk.sketcher' set to: 'default'
+11-29 17:10:50.233   520   552 I ActivityTaskManager: Displayed com.smitnk.sketcher/.MainActivity: +3s5ms
+11-29 17:10:50.576 13712 13712 W smitnk.sketche: Verification of java.lang.Object com.smitnk.sketcher.ui.SketchViewModel$generate$1.invokeSuspend(java.lang.Object) took 184.879ms (9681.98 bytecodes/s) (34904B approximate peak alloc)
+11-29 17:10:50.585   520   974 W InputManager-JNI: Input channel object '2db27ff Splash Screen com.smitnk.sketcher (client)' was disposed without first being removed with the input manager!
+11-29 17:10:51.410 13712 13753 I SketcherML: session create informative accel=CPU [java=9/512MB native=58MB]
+11-29 17:10:51.687 13712 13753 I SketcherML: session ready informative accel=CPU (wanted CPU) in 276 ms [java=9/512MB native=76MB]
+11-29 17:10:51.773 13712 13712 I SketcherML: generate begin run=1 model=informative accel=cpu src=745x1024 [java=9/512MB native=75MB]
+11-29 17:10:51.782 13712 13750 I SketcherML: stage "Preparing image" at 1391 ms (progress 2%) [java=12/512MB native=75MB]
+11-29 17:10:52.356 13712 13750 I SketcherML: stage "Extracting cartoon lines" at 1964 ms (progress 10%) [java=11/512MB native=62MB]
+11-29 17:10:53.804 13712 13721 I smitnk.sketche: JIT allocated 97KB for compiled code of void com.smitnk.sketcher.ui.editor.EditorScreenKt.EditorScreen(com.smitnk.sketcher.ui.SketchViewModel, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
+11-29 17:10:53.804 13712 13721 I smitnk.sketche: JIT allocated 54KB for stack maps of void com.smitnk.sketcher.ui.editor.EditorScreenKt.EditorScreen(com.smitnk.sketcher.ui.SketchViewModel, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
+11-29 17:10:53.805 13712 13721 I smitnk.sketche: Compiler allocated 13MB to compile void com.smitnk.sketcher.ui.editor.EditorScreenKt.EditorScreen(com.smitnk.sketcher.ui.SketchViewModel, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
+11-29 17:10:54.123 13712 13768 D ProfileInstaller: Installing profile for com.smitnk.sketcher
+11-29 17:10:54.179 13712 13750 I SketcherML: stage "Running AI line-art model" at 3788 ms (progress 20%) [java=40/512MB native=62MB]
+11-29 17:10:54.188 13712 13721 I smitnk.sketche: Compiler allocated 5319KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
+11-29 17:10:54.274 13712 13721 I smitnk.sketche: Compiler allocated 5397KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
+11-29 17:10:54.497 13712 13769 I SketcherML: infer start informative 614x768 -> 616x768 (473088 px, cap 589824) fp16=false [java=44/512MB native=62MB]
+11-29 17:10:55.443 13712 13769 I SketcherML: infer preprocessed in 946 ms [java=50/512MB native=62MB]
+11-29 17:10:55.443 13712 13769 I SketcherML: run begin informative accel=CPU [java=52/512MB native=62MB]
+11-29 17:11:39.474 13712 13750 W SketcherML: WATCHDOG infer informative timed out after 45s [java=27/512MB native=151MB]
+11-29 17:11:40.963 13712 13750 I SketcherML: stage "Vectorising lines" at 50572 ms (progress 40%) [java=59/512MB native=62MB]
+11-29 17:11:41.834 13712 13750 I SketcherML: stage "Colour fill" at 51442 ms (progress 80%) [java=62/512MB native=62MB]
+11-29 17:11:42.791 13712 13750 I SketcherML: stage "Pencil texture" at 52400 ms (progress 95%) [java=51/512MB native=62MB]
+11-29 17:11:43.407 13712 13750 I SketcherML: stage "Done" at 53016 ms (progress 100%) [java=55/512MB native=62MB]
+11-29 17:11:43.515 13712 13712 I SketcherGen: GEN_DONE ms=53123 outline=111 shading=0 fill=38 size=745x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=FLAT_CEL, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+11-29 17:11:44.649 13712 13750 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_cel_svg
+11-29 17:11:44.856 13712 13712 I SketcherML: generate done in 54465 ms source=CARTOON timings={prep=0, crop=573, cartoonInk=1807, model=45194, vectorize=868, cel=954, coverage=290, total=51627} [java=27/512MB native=80MB]
+11-29 17:11:44.975  1474  3045 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Sketcher/.pending-1796577104-Sketcher_drawing_20261129_171144.svg. Uid: 10145
+11-29 17:11:47.819  1474  3045 D MediaProvider: Moving /storage/emulated/0/Pictures/Sketcher/.pending-1796577104-Sketcher_drawing_20261129_171144.svg to /storage/emulated/0/Pictures/Sketcher/Sketcher_drawing_20261129_171144.svg
+11-29 17:11:47.875   520  1057 W NotificationService: Toast already killed. pkg=com.smitnk.sketcher token=android.os.BinderProxy@703b997
+11-29 17:11:58.400  1474  3045 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Sketcher/Sketcher_drawing_20261129_171144.svg. Uid: 10116
+11-29 17:11:58.433  1474  3045 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Sketcher/Sketcher_drawing_20261129_171144.svg. Uid: 10116
+11-29 17:12:14.143 13712 13712 I SketcherGen: ANIM_END progress=1.0 revealedFraction=1.0
+11-29 17:12:19.110   520  1057 I ActivityManager: Force stopping com.smitnk.sketcher appid=10145 user=0: from pid 13967
+11-29 17:12:19.112   520  1057 I ActivityManager: Killing 13712:com.smitnk.sketcher/u0a145 (adj 0): stop com.smitnk.sketcher due to from pid 13967
+11-29 17:12:19.113   520  1057 W ActivityTaskManager: Force removing ActivityRecord{f9a3b2b u0 com.smitnk.sketcher/.MainActivity t55 f}}: app died, no saved state
+11-29 17:12:19.168   520  1811 V ActivityManager: Got obituary of 13712:com.smitnk.sketcher
+11-29 17:12:19.185   520  2600 I WindowManager: WIN DEATH: Window{5984b32 u0 com.smitnk.sketcher/com.smitnk.sketcher.MainActivity}
+11-29 17:12:19.185   520  2600 W InputManager-JNI: Input channel object '5984b32 com.smitnk.sketcher/com.smitnk.sketcher.MainActivity (client)' was disposed without first being removed with the input manager!
+11-29 17:12:19.207   520   550 I WindowManager: WIN DEATH: Window{3c0428d u0 com.smitnk.sketcher/com.smitnk.sketcher.MainActivity}
+11-29 17:12:19.207   520   550 W InputManager-JNI: Input channel object '3c0428d com.smitnk.sketcher/com.smitnk.sketcher.MainActivity (client)' was disposed without first being removed with the input manager!
+11-29 17:12:19.209   520  2600 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.smitnk.sketcher/.MainActivity (has extras)} from uid 2000
+11-29 17:12:19.214   761   815 D StartingSurfaceDrawer: addSplashScreen com.smitnk.sketcher theme=7f0b000a task=56 suggestType=3
+11-29 17:12:19.218   520  2600 I ActivityTaskManager: Add Task{1c4451b #55 type=standard A=10145:com.smitnk.sketcher U=0 visible=false mode=fullscreen translucent=true sz=1} to hidden list because adding Task{94efabf #56 type=standard A=10145:com.smitnk.sketcher U=0 visible=true mode=fullscreen translucent=true sz=1}
+11-29 17:12:19.235   520   564 I ActivityManager: Start proc 13978:com.smitnk.sketcher/u0a145 for pre-top-activity {com.smitnk.sketcher/com.smitnk.sketcher.MainActivity}
+11-29 17:12:19.362 13978 13978 V GraphicsEnvironment: ANGLE Developer option for 'com.smitnk.sketcher' set to: 'default'
+11-29 17:12:21.932   520   552 I ActivityTaskManager: Displayed com.smitnk.sketcher/.MainActivity: +2s722ms
+11-29 17:12:22.321 13978 13978 I SketcherML: generate begin run=1 model=informative accel=cpu src=768x1024 [java=6/512MB native=30MB]
+11-29 17:12:22.382   520  2600 W InputManager-JNI: Input channel object 'b42b4ea Splash Screen com.smitnk.sketcher (client)' was disposed without first being removed with the input manager!
+11-29 17:12:22.453 13978 13999 W smitnk.sketche: Verification of void com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend$runAi(com.smitnk.sketcher.image.pipeline.LineArtModel, kotlinx.coroutines.CoroutineScope, kotlin.jvm.functions.Function2, int[], int, int, int, int, com.smitnk.sketcher.image.pipeline.SubjectCrop$Result, boolean[], com.smitnk.sketcher.image.pipeline.PipelineSettings, com.smitnk.sketcher.image.pipeline.SketchPipeline$Timer, kotlin.jvm.internal.Ref$ObjectRef, kotlin.jvm.internal.Ref$ObjectRef, kotlin.jvm.internal.Ref$ObjectRef, kotlin.coroutines.CoroutineContext) took 117.112ms (862.42 bytecodes/s) (3680B approximate peak alloc)
+11-29 17:12:22.798 13978 13999 I SketcherML: stage "Preparing image" at 525 ms (progress 2%) [java=11/512MB native=42MB]
+11-29 17:12:23.738 13978 13999 I SketcherML: stage "Analysing image" at 1465 ms (progress 6%) [java=10/512MB native=42MB]
+11-29 17:12:24.305 13978 14009 I SketcherML: session create informative accel=CPU [java=11/512MB native=44MB]
+11-29 17:12:24.777 13978 13999 I SketcherML: stage "Extracting cartoon lines" at 2504 ms (progress 10%) [java=12/512MB native=73MB]
+11-29 17:12:25.392 13978 13984 I smitnk.sketche: JIT allocated 97KB for compiled code of void com.smitnk.sketcher.ui.editor.EditorScreenKt.EditorScreen(com.smitnk.sketcher.ui.SketchViewModel, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
+11-29 17:12:25.394 13978 13984 I smitnk.sketche: JIT allocated 54KB for stack maps of void com.smitnk.sketcher.ui.editor.EditorScreenKt.EditorScreen(com.smitnk.sketcher.ui.SketchViewModel, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
+11-29 17:12:25.394 13978 13984 I smitnk.sketche: Compiler allocated 13MB to compile void com.smitnk.sketcher.ui.editor.EditorScreenKt.EditorScreen(com.smitnk.sketcher.ui.SketchViewModel, kotlin.jvm.functions.Function0, java.lang.String, kotlin.jvm.functions.Function0, androidx.compose.runtime.Composer, int, int)
+11-29 17:12:25.631 13978 14013 D ProfileInstaller: Installing profile for com.smitnk.sketcher
+11-29 17:12:25.692 13978 14009 I SketcherML: session ready informative accel=CPU (wanted CPU) in 1387 ms [java=22/512MB native=62MB]
+11-29 17:12:26.189 13978 13984 I smitnk.sketche: Compiler allocated 5310KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
+11-29 17:12:26.200 13978 13999 I SketcherML: stage "Running AI line-art model" at 3927 ms (progress 20%) [java=41/512MB native=62MB]
+11-29 17:12:26.256 13978 13984 I smitnk.sketche: Compiler allocated 5390KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
+11-29 17:12:26.449 13978 14015 I SketcherML: infer start informative 375x768 -> 376x768 (288768 px, cap 589824) fp16=false [java=44/512MB native=62MB]
+11-29 17:12:26.522 13978 13984 I smitnk.sketche: Compiler allocated 5307KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
+11-29 17:12:27.774 13978 14015 I SketcherML: infer preprocessed in 1342 ms [java=47/512MB native=62MB]
+11-29 17:12:27.774 13978 14015 I SketcherML: run begin informative accel=CPU [java=48/512MB native=62MB]
+11-29 17:12:45.311   520  1050 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.smitnk.sketcher/.MainActivity (has extras)} from uid 2000
+11-29 17:12:47.061 13978 13978 I SketcherML: generate begin run=2 model=informative accel=cpu src=768x1024 [java=23/512MB native=81MB]
+11-29 17:12:47.070 13978 14000 I SketcherML: stage "Preparing image" at 1138 ms (progress 2%) [java=26/512MB native=81MB]
+11-29 17:12:47.480 13978 14000 I SketcherML: stage "Analysing image" at 1548 ms (progress 6%) [java=29/512MB native=81MB]
+11-29 17:12:48.238 13978 14000 I SketcherML: stage "Extracting cartoon lines" at 2306 ms (progress 10%) [java=31/512MB native=81MB]
+11-29 17:12:49.308 13978 14000 I SketcherML: stage "Running AI line-art model" at 3376 ms (progress 20%) [java=44/512MB native=63MB]
+11-29 17:12:49.327 13978 13984 I smitnk.sketche: Compiler allocated 5190KB to compile java.lang.Object com.smitnk.sketcher.image.pipeline.SketchPipeline$run$3.invokeSuspend(java.lang.Object)
+11-29 17:12:49.335 13978 14026 I SketcherML: infer start informative 375x768 -> 376x768 (288768 px, cap 589824) fp16=false [java=47/512MB native=63MB]
+11-29 17:12:49.837 13978 14026 I SketcherML: infer preprocessed in 502 ms [java=47/512MB native=63MB]
+11-29 17:12:49.837 13978 14026 I SketcherML: run begin informative accel=CPU [java=48/512MB native=63MB]
+11-29 17:13:34.519 13978 14000 W SketcherML: WATCHDOG infer informative timed out after 45s [java=19/512MB native=196MB]
+11-29 17:13:37.383 13978 14000 I SketcherML: stage "Vectorising lines" at 51450 ms (progress 40%) [java=58/512MB native=63MB]
+11-29 17:13:37.918 13978 14000 I SketcherML: stage "Pencil texture" at 51986 ms (progress 95%) [java=52/512MB native=63MB]
+11-29 17:13:38.279 13978 14000 I SketcherML: stage "Done" at 52346 ms (progress 100%) [java=78/512MB native=63MB]
+11-29 17:13:38.494 13978 13978 I SketcherGen: GEN_DONE ms=52562 outline=53 shading=0 fill=0 size=768x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+11-29 17:13:39.592 13978 14000 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/run
+11-29 17:13:39.754 13978 13978 I SketcherML: generate done in 53822 ms source=CARTOON timings={prep=0, crop=409, analyse=757, cartoonInk=1051, model=46291, vectorize=534, coverage=146, total=51208} [java=37/512MB native=81MB]
+11-29 17:13:40.178  1474  1502 I MediaProvider: Open with lower FS for /storage/emulated/0/Movies/Sketcher/.pending-1796577219-Sketcher_animation_20261129_171339.mp4. Uid: 10145
+11-29 17:13:42.941   520  2617 W NotificationService: Toast already killed. pkg=com.smitnk.sketcher token=android.os.BinderProxy@3bddb0e
