@@ -1,1 +1,0 @@
-SVG_CHECK PASS emu/files/pictures/Sketcher_drawing_20261129_134938.svg 87353 bytes 23 paths
