@@ -107,8 +107,9 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
 ) {
     val safe = WindowInsets.safeDrawing.asPaddingValues()
-    val prefs = remember(LocalContext.current) {
-        LocalContext.current.applicationContext.getSharedPreferences(PREFS_UI, android.content.Context.MODE_PRIVATE)
+    val ctx = LocalContext.current
+    val prefs = remember(ctx) {
+        ctx.applicationContext.getSharedPreferences(PREFS_UI, android.content.Context.MODE_PRIVATE)
     }
     var tipDismissed by remember { mutableStateOf(prefs.getBoolean(PREF_TIP_DISMISSED, false)) }
     Box(
