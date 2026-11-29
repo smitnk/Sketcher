@@ -223,7 +223,7 @@ object SketchPipeline {
             outline = tm.time("vectorize") { LineArtVectorizer.vectorize(inkMap, pw, ph, cleanDetail(settings, settings.detail), lineWidth, settings.maxStrokes) }
         }
         // never keep junk in the backdrop or a frame drawn around the image edge
-        outline = dropBackgroundStrokes(outline, pw, ph, bgMask)
+        outline = dropBackgroundStrokes(outline ?: emptyList(), pw, ph, bgMask)
         check()
 
         var shading: List<Stroke> = emptyList()
