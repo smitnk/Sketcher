@@ -14,7 +14,7 @@ class ModelManagerTest {
 
     private fun setup(sha: String? = null, bytes: ByteArray = ByteArray(300_000) { (it % 251).toByte() }): Triple<ModelManager, ModelSpec, ByteArray> {
         val src = tmp.newFile("remote.onnx").apply { writeBytes(bytes) }
-        val spec = ModelSpecs.REALISTIC.copy(downloadUrl = src.toURI().toURL().toString(), sha256 = sha)
+        val spec = ModelSpecs.REALISTIC.copy(downloadUrl = src.toURI().toURL().toString(), sha256 = sha ?: ModelManager.sha256Hex(src))
         val m = ModelManager(File(tmp.root, "models"), listOf(ModelSpecs.INFORMATIVE, spec)) { true }
         return Triple(m, spec, bytes)
     }
