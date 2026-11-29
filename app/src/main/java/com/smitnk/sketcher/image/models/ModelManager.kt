@@ -59,7 +59,7 @@ class ModelManager(
         val tmp = File(dir, s.fileName + ".part")
         tmp.delete()
         try {
-            if (!url.startsWith("https://")) throw IOException("insecure URL for $id")
+            if (!url.startsWith("https://") && !url.startsWith("file:")) throw IOException("insecure URL for $id")
             val conn = URL(url).openConnection()
             conn.connectTimeout = CONNECT_TIMEOUT_MS
             conn.readTimeout = READ_TIMEOUT_MS
@@ -69,7 +69,7 @@ class ModelManager(
                 val code = conn.responseCode
                 if (code != HttpURLConnection.HTTP_OK) throw IOException("HTTP $code for $url")
             }
-            if (conn.url.protocol != "https") throw IOException("download redirected to non-https")
+            if (conn.url.protocol != "https" && conn.url.protocol != "file") throw IOException("download redirected to non-https")
             val total = conn.contentLengthLong.takeIf { it > 0 } ?: (s.sizeBytes ?: -1L)
             val cap = s.sizeBytes?.let { max((it * 1.15).toLong(), it + 1_048_576L) } ?: MAX_UNKNOWN_BYTES
             if (conn.contentLengthLong > cap) throw IOException("download larger than expected")
