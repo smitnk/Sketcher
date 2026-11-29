@@ -105,3 +105,29 @@ internal val DarkExtraColors = SketcherExtraColors(
     fillTint = Color(0xFFD9785A),
     success = Color(0xFF8CD19A),
 )
+
+// ---- Drafting desk: charcoal studio area around the paper sheet (editor backdrop) ----
+
+internal val DeskDark = Color(0xFF1C1A18)
+internal val DeskDarkRaised = Color(0xFF2A2724)
+internal val OnDesk = Color(0xFFE9E2D6)
+internal val OnDeskSoft = Color(0xFFA9A094)
+internal val DeskLight = Color(0xFFDDD5C2)
+
+/** Colours for the area AROUND the paper sheet. The sheet itself stays cream. */
+@Immutable
+data class StudioDeskColors(
+    /** Fill behind/around the sheet. */
+    val desk: Color,
+    /** Raised desk items (rulers, pills over the desk). */
+    val deskRaised: Color,
+    /** Text/icons drawn on the desk. */
+    val onDesk: Color,
+    val onDeskSoft: Color,
+    /** Soft shadow under the paper sheet. */
+    val sheetShadow: Color,
+    val isDark: Boolean,
+)
+
+internal val DarkDesk = StudioDeskColors(DeskDark, DeskDarkRaised, OnDesk, OnDeskSoft, Color(0x99000000), true)
+internal val LightDesk = StudioDeskColors(DeskLight, Color(0xFFEDE6D6), Ink, InkSoft, Color(0x331B1A17), false)

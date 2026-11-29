@@ -9,7 +9,8 @@ Sources: ui-ux-pro-max search (style: Minimalism/Swiss, type mood: hand-drawn "K
 - Dark = "Studio mode" (warm near-black, chalk text, softened vermilion). Default follows system; Settings may override.
 - One accent only (vermilion) for primary actions and the active tool. Blue graphite (secondary) is used only for the Shading layer; ochre (tertiary) only for the Colour-fill layer. This colour-codes layers consistently across thumbnails, cards, and the layers panel.
 - Never pure white or pure black as UI surfaces (the artboard paper may be white-ish `#FFFDF8`).
-- Rule: no gradients, no glass blur. Flat fills, 1dp pencil-grey outlines, tonal elevation.
+- Rule: no gradients, no glass blur. Flat fills, 1dp pencil-grey outlines, tonal elevation. Subtle elevation (1dp card shadow, page-stack layers) and a 3% paper grain are allowed ("Tactile Sketchbook Studio").
+- Drafting desk: the area AROUND the paper sheet in the editor is charcoal (`DeskDark #1C1A18`) when the system is dark; the sheet always stays cream. Use `LocalStudioDesk.current` (`desk`, `deskRaised`, `onDesk`, `onDeskSoft`, `sheetShadow`, `isDark`). It follows system dark mode only; no setting.
 
 ## 2. Colour tokens
 
@@ -36,18 +37,20 @@ Extra (`SketcherTokens.colors`): `paper`, `ink`, `canvasBackdrop` (light #DDD5C2
 
 Contrast (WCAG, computed): ink on paper ~15:1; onSurfaceVariant on paper ~6:1; white on vermilion ~5.3:1; vermilion on paper ~4.7:1; dark primary on Studio ~8:1; chalk on Studio ~15:1; outline on paper ~3.3:1 (UI components >= 3:1). Never convey layer type by colour alone: always pair with an icon and label.
 
-## 3. Typography (system fonts, no bundling)
+## 3. Typography (bundled fonts, res/font)
 
-- Display/headline: `FontFamily.Serif` (Noto Serif on Android), bold, tight tracking; gives the sketchbook-cover character. headlineLarge is italic for screen titles ("Your sketchbook").
-- Title/body/label: `FontFamily.SansSerif`, with distinctive weights (Bold labels, SemiBold titles, Regular body).
-- Optional later upgrade: bundle Kalam (Google Font, hand-drawn) in `res/font` for display only. Not downloaded now; swap `SketchDisplay` in Type.kt.
+- Display / headline / title large: Fraunces (`DisplayFamily`), Regular + SemiBold. Sketchbook-cover character.
+- Title medium/small, body, label: Plus Jakarta Sans (`BodyFamily`), Regular / Medium / SemiBold.
+- Numbers (FPS, time, size): JetBrains Mono (`MonoFamily`); use the `MonoStyle` TextStyle.
 - Scale: display 52/40/32, headline 30i/26/22, title 20/16/14, body 16/14/12, label 14/12/11 sp. Body line-height >= 1.4. Min text 11sp, only for labels under icons; body never below 12sp. Respect system font scaling; rail labels hide at >1.3x rather than clip.
 
 ## 4. Spacing, shape, elevation
 
 - Spacing: 4dp base; tokens 2/4/8/12/16/20/24/32/48. Screen margin 16dp. Grid 8dp.
 - Shapes: xs 6 (chips, scrubber badge), s 10 (thumbnails, buttons), m 14 (cards), l 20 (sheets top corners, floating bars use full pill), xl 28 (FAB, tool rail).
-- Elevation: tonal by default. Shadow only for floating chrome (6dp) over the canvas so it reads against any artwork. Sheets 3dp tonal.
+- Elevation: tonal by default. Shadow for floating chrome (6dp) over the canvas. Subtle 1dp shadow allowed on cards. Sheets 3dp tonal.
+- Paper grain: `Modifier.paperGrain(alpha = 0.03f)`, a cached procedural noise tile (seed 42). Use on cards and the sheet only.
+- Spine cards: `SketchbookCard` has a 7dp cloth spine on the left (`SpineColors`), warm `#FFFDF9` face with grain, and two thin offset page layers below. Use for projects.
 - Max content width 840dp on tablets; the editor canvas stays full-bleed.
 
 ## 5. Iconography
@@ -83,6 +86,8 @@ Rules: animate transform/alpha only; all interruptible; respect `ANIMATOR_DURATI
 ## 8. Components and wireframes (412dp wide; each char ~ 4dp)
 
 ### 8.1 Home
+
+Canvas-first (current): "Sketcher" title + small "+" (New sketch). "Continue" hero SketchbookCard for the latest project. One row of 3 chips: Import photo / Pose render / Try demo. A dismissible first-run tip chip (remembered in `sketcher_ui` prefs). Other projects as a grid of SketchbookCards. With no projects: big Import photo card + empty drawing. The wireframe below is the older layout.
 
 Surface: background (paper). Header serif headline. Three action tiles (Import photo = primary filled vermilion, Pose render = outlined, Demo = outlined/tonal). Projects grid 2 columns, 16dp gutters, cards `surfaceContainerLowest`, radius 14, thumbnail 4:5 on paper with 1dp outlineVariant, title labelLarge, date bodySmall. Empty state: dotted-outline artboard with "Start with a photo".
 

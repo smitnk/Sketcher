@@ -92,6 +92,9 @@ private val SketcherDarkColors = darkColorScheme(
 
 private val LocalSketcherColors = staticCompositionLocalOf { LightExtraColors }
 
+/** Drafting-desk colours. Follows system dark mode (not the app theme arg). */
+val LocalStudioDesk = staticCompositionLocalOf { LightDesk }
+
 /** Non-colour design tokens plus access to theme-aware extra colours. */
 object SketcherTokens {
     // Spacing (4dp base, 8dp rhythm)
@@ -139,7 +142,8 @@ fun SketcherTheme(
 ) {
     val colorScheme = if (darkTheme) SketcherDarkColors else SketcherLightColors
     val extras = if (darkTheme) DarkExtraColors else LightExtraColors
-    CompositionLocalProvider(LocalSketcherColors provides extras) {
+    val desk = if (isSystemInDarkTheme()) DarkDesk else LightDesk
+    CompositionLocalProvider(LocalSketcherColors provides extras, LocalStudioDesk provides desk) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = SketcherTypography,

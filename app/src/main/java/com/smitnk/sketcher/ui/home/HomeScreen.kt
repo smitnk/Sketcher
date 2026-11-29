@@ -28,9 +28,12 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Accessibility
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.AddPhotoAlternate
 import androidx.compose.material.icons.outlined.Brush
 import androidx.compose.material.icons.outlined.Image
@@ -57,7 +60,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import com.smitnk.sketcher.ui.common.SketchbookCard
+import com.smitnk.sketcher.ui.common.SpineColors
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
@@ -72,6 +82,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.smitnk.sketcher.ui.theme.SketcherTokens
+
+private const val PREFS_UI = "sketcher_ui"
+private const val PREF_TIP_DISMISSED = "home_tip_dismissed"
 
 /** One entry in the "Recent projects" grid. */
 data class RecentProjectUi(
@@ -94,6 +107,10 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
 ) {
     val safe = WindowInsets.safeDrawing.asPaddingValues()
+    val prefs = remember(LocalContext.current) {
+        LocalContext.current.applicationContext.getSharedPreferences(PREFS_UI, android.content.Context.MODE_PRIVATE)
+    }
+    var tipDismissed by remember { mutableStateOf(prefs.getBoolean(PREF_TIP_DISMISSED, false)) }
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -112,38 +129,54 @@ fun HomeScreen(
             horizontalArrangement = Arrangement.spacedBy(SketcherTokens.space16),
             verticalArrangement = Arrangement.spacedBy(SketcherTokens.space16),
         ) {
-            item(span = { GridItemSpan(maxLineSpan) }) { Wordmark() }
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                ImportPhotoCard(onClick = onImportPhoto)
-            }
-            item(span = { GridItemSpan(1) }) {
-                ActionCard(
-                    icon = Icons.Outlined.Accessibility,
-                    title = "Pose render",
-                    onClick = onImportPose,
-                )
-            }
-            item(span = { GridItemSpan(1) }) {
-                ActionCard(
-                    icon = Icons.Outlined.PlayArrow,
-                    title = "Try demo",
-                    onClick = onTryDemo,
-                )
-            }
-            item(span = { GridItemSpan(maxLineSpan) }) { HowItWorks() }
-            item(span = { GridItemSpan(maxLineSpan) }) {
-                SectionTitle("Recent projects", Modifier.padding(top = SketcherTokens.space8))
-            }
-            if (recentProjects.isEmpty()) {
-                item(span = { GridItemSpan(maxLineSpan) }) { EmptyRecent() }
+            item(span = { GridItemSpan(maxLineSpan) }) { Wordmark(onNew = onImportPhoto) }
+            val hero = recentProjects.firstOrNull()
+            if (hero == null) {
+                item(span = { GridItemSpan(maxLineSpan) }) { ImportPhotoCard(onClick = onImportPhoto) }
             } else {
-                items(recentProjects, key = { it.id }) { p ->
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    HeroCard(hero, onClick = { onOpenProject(hero.id) })
+                }
+            }
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                QuickActions(
+                    showImport = hero != null,
+                    onImportPhoto = onImportPhoto,
+                    onImportPose = onImportPose,
+                    onTryDemo = onTryDemo,
+                )
+            }
+            if (!tipDismissed) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    TipChip(onDismiss = {
+                        tipDismissed = true
+                        prefs.edit().putBoolean(PREF_TIP_DISMISSED, true).apply()
+                    })
+                }
+            }
+            if (hero == null) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    SectionTitle("Recent projects", Modifier.padding(top = SketcherTokens.space8))
+                }
+                item(span = { GridItemSpan(maxLineSpan) }) { EmptyRecent() }
+            } else if (recentProjects.size > 1) {
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    SectionTitle("Recent projects", Modifier.padding(top = SketcherTokens.space8))
+                }
+                itemsIndexed(recentProjects.drop(1), key = { _, it -> it.id }) { i, p ->
                     RecentCard(
                         p,
+                        spine = SpineColors[(i + 1) % SpineColors.size],
                         onClick = { onOpenProject(p.id) },
                         onDelete = { onDeleteProject(p.id) },
                         onRename = { onRenameProject(p.id) },
                     )
+                }
+            }
+            if (hero != null) {
+                // Hero has no menu of its own: give rename/delete via a compact row.
+                item(span = { GridItemSpan(maxLineSpan) }) {
+                    HeroActions(hero, onRename = { onRenameProject(hero.id) }, onDelete = { onDeleteProject(hero.id) })
                 }
             }
             if (onAbout != null) {
@@ -158,30 +191,36 @@ fun HomeScreen(
 }
 
 @Composable
-private fun Wordmark() {
+private fun Wordmark(onNew: () -> Unit) {
     val accent = MaterialTheme.colorScheme.primary
-    Column {
-        Text(
-            text = "Sketcher",
-            style = MaterialTheme.typography.displaySmall,
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier.semantics { heading() },
-        )
-        // Hand-drawn pencil underline.
-        Canvas(Modifier.padding(top = SketcherTokens.space4).size(width = 132.dp, height = 12.dp)) {
-            val p = Path().apply {
-                moveTo(2f, size.height * 0.6f)
-                cubicTo(size.width * 0.25f, size.height * 0.1f, size.width * 0.45f, size.height * 1.0f, size.width * 0.7f, size.height * 0.45f)
-                cubicTo(size.width * 0.82f, size.height * 0.2f, size.width * 0.92f, size.height * 0.6f, size.width - 2f, size.height * 0.35f)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = "Sketcher",
+                style = MaterialTheme.typography.displaySmall,
+                color = MaterialTheme.colorScheme.onBackground,
+                modifier = Modifier.semantics { heading() },
+            )
+            Canvas(Modifier.padding(top = SketcherTokens.space4).size(width = 132.dp, height = 12.dp)) {
+                val p = Path().apply {
+                    moveTo(2f, size.height * 0.6f)
+                    cubicTo(size.width * 0.25f, size.height * 0.1f, size.width * 0.45f, size.height * 1.0f, size.width * 0.7f, size.height * 0.45f)
+                    cubicTo(size.width * 0.82f, size.height * 0.2f, size.width * 0.92f, size.height * 0.6f, size.width - 2f, size.height * 0.35f)
+                }
+                drawPath(p, accent, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
             }
-            drawPath(p, accent, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
         }
-        Text(
-            text = "Turn any photo into a drawing",
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = SketcherTokens.space8),
-        )
+        Surface(
+            onClick = onNew,
+            shape = MaterialTheme.shapes.extraLarge,
+            color = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            modifier = Modifier.size(SketcherTokens.minTouchTarget),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(Icons.Outlined.Add, contentDescription = "New sketch")
+            }
+        }
     }
 }
 
@@ -240,100 +279,140 @@ private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun HowItWorks() {
+private fun QuickActions(
+    showImport: Boolean,
+    onImportPhoto: () -> Unit,
+    onImportPose: () -> Unit,
+    onTryDemo: () -> Unit,
+) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(SketcherTokens.space8)) {
+        if (showImport) ActionChip(Icons.Outlined.AddPhotoAlternate, "Import photo", onImportPhoto)
+        ActionChip(Icons.Outlined.Accessibility, "Pose render", onImportPose)
+        ActionChip(Icons.Outlined.PlayArrow, "Try demo", onTryDemo)
+    }
+}
+
+@Composable
+private fun RowScope.ActionChip(icon: ImageVector, title: String, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        shape = MaterialTheme.shapes.large,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.weight(1f).heightIn(min = SketcherTokens.minTouchTarget),
+    ) {
+        Row(
+            Modifier.padding(horizontal = SketcherTokens.space8, vertical = SketcherTokens.space8),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SketcherTokens.space4, Alignment.CenterHorizontally),
+        ) {
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+            Text(title, style = MaterialTheme.typography.labelMedium, maxLines = 2, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        }
+    }
+}
+
+/** First-run tip. Dismiss is remembered. */
+@Composable
+private fun TipChip(onDismiss: () -> Unit) {
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.medium,
+        shape = MaterialTheme.shapes.large,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
-            Modifier.padding(SketcherTokens.space12),
+            Modifier.padding(start = SketcherTokens.space16),
+            verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(SketcherTokens.space8),
         ) {
-            Step(Icons.Outlined.Image, "1", "Pick a photo", Modifier.weight(1f))
-            Step(Icons.Outlined.Brush, "2", "Choose a style", Modifier.weight(1f))
-            Step(Icons.Outlined.Movie, "3", "Watch it draw", Modifier.weight(1f))
+            Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+            Text(
+                "Pick a photo. Choose a style. Watch it draw.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            IconButton(onClick = onDismiss) {
+                Icon(Icons.Outlined.Close, contentDescription = "Dismiss tip")
+            }
         }
     }
 }
 
 @Composable
-private fun Step(icon: ImageVector, number: String, label: String, modifier: Modifier) {
-    Column(
-        modifier.semantics(mergeDescendants = true) { contentDescription = "Step $number: $label" },
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(SketcherTokens.space4),
-    ) {
-        Box(
-            Modifier.size(40.dp).clip(MaterialTheme.shapes.extraLarge)
-                .background(MaterialTheme.colorScheme.primaryContainer),
-            contentAlignment = Alignment.Center,
+private fun HeroCard(p: RecentProjectUi, onClick: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(SketcherTokens.space8)) {
+        SectionTitle("Continue")
+        SketchbookCard(
+            Modifier.fillMaxWidth().clickable(onClickLabel = "Open ${p.name}", onClick = onClick),
+            spineColor = SpineColors[0],
         ) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+            Row(
+                Modifier.padding(start = 7.dp + SketcherTokens.space12, top = SketcherTokens.space12, end = SketcherTokens.space12, bottom = SketcherTokens.space12),
+                horizontalArrangement = Arrangement.spacedBy(SketcherTokens.space16),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Thumb(p, Modifier.weight(1f).aspectRatio(4f / 5f))
+                Column(Modifier.weight(1f)) {
+                    Text(p.name, style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Text(p.updatedLabel, style = MaterialTheme.typography.bodyMedium, color = Color(0xFF5B574E))
+                }
+            }
         }
-        Text(
-            "$number. $label",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-        )
+    }
+}
+
+@Composable
+private fun HeroActions(p: RecentProjectUi, onRename: () -> Unit, onDelete: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        TextButton(onClick = onRename, modifier = Modifier.heightIn(min = SketcherTokens.minTouchTarget)) { Text("Rename") }
+        TextButton(
+            onClick = onDelete,
+            modifier = Modifier.heightIn(min = SketcherTokens.minTouchTarget),
+        ) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+    }
+}
+
+@Composable
+private fun Thumb(p: RecentProjectUi, modifier: Modifier) {
+    Box(
+        modifier
+            .clip(MaterialTheme.shapes.small)
+            .background(SketcherTokens.colors.paper)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.small),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (p.thumbnail != null) {
+            Image(bitmap = p.thumbnail, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        } else {
+            Icon(Icons.Outlined.Brush, contentDescription = null, tint = MaterialTheme.colorScheme.outlineVariant, modifier = Modifier.size(40.dp))
+        }
     }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun RecentCard(p: RecentProjectUi, onClick: () -> Unit, onDelete: () -> Unit, onRename: () -> Unit) {
+private fun RecentCard(p: RecentProjectUi, spine: Color, onClick: () -> Unit, onDelete: () -> Unit, onRename: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLowest,
-        shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).combinedClickable(
+    SketchbookCard(
+        Modifier.fillMaxWidth().combinedClickable(
             onClickLabel = "Open ${p.name}",
             onLongClickLabel = "Project options for ${p.name}",
             onLongClick = { menu = true },
             onClick = onClick,
         ),
+        spineColor = spine,
     ) {
-        Column(Modifier.padding(SketcherTokens.space8)) {
-            Box(
-                Modifier.fillMaxWidth().aspectRatio(4f / 5f)
-                    .clip(MaterialTheme.shapes.small)
-                    .background(SketcherTokens.colors.paper)
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.small),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (p.thumbnail != null) {
-                    Image(
-                        bitmap = p.thumbnail,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                } else {
-                    Icon(
-                        Icons.Outlined.Brush,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.outlineVariant,
-                        modifier = Modifier.size(40.dp),
-                    )
-                }
-            }
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+        Column(Modifier.padding(start = 7.dp + SketcherTokens.space8, top = SketcherTokens.space8, end = SketcherTokens.space8, bottom = SketcherTokens.space4)) {
+            Thumb(p, Modifier.fillMaxWidth().aspectRatio(4f / 5f))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f).padding(top = SketcherTokens.space4)) {
-                    Text(
-                        p.name,
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    Text(p.name, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
                         p.updatedLabel,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = Color(0xFF5B574E),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

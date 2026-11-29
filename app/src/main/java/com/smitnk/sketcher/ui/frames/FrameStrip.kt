@@ -237,7 +237,7 @@ fun FrameStrip(
 }
 
 @Composable
-private fun Thumbnails(
+internal fun Thumbnails(
     project: Project,
     current: Int,
     count: Int,

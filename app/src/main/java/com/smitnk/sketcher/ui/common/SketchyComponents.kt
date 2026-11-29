@@ -10,7 +10,20 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ImageShader
+import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,11 +35,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PointMode
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -214,12 +225,81 @@ fun SketchyProgress(
     }
 }
 
-private fun Modifier.paperGrain(color: Color): Modifier = drawWithCache {
-    val count = (size.width * size.height / 700f).toInt().coerceIn(30, 600)
+private const val GRAIN_TILE = 96
+
+/** One shared, deterministic noise tile (seed 42). Built once per process. */
+private val grainBrush: ShaderBrush by lazy(LazyThreadSafetyMode.PUBLICATION) {
     val rnd = Random(42)
-    val pts = List(count) { Offset(rnd.nextFloat() * size.width, rnd.nextFloat() * size.height) }
-    onDrawBehind {
-        drawPoints(pts, PointMode.Points, color, 1.2.dp.toPx(), StrokeCap.Round)
+    val px = IntArray(GRAIN_TILE * GRAIN_TILE) {
+        val a = (rnd.nextInt(256) * rnd.nextInt(256)) / 255 // skew toward faint
+        val dark = 0x3B + rnd.nextInt(0x20)
+        (a shl 24) or (dark shl 16) or ((dark - 8) shl 8) or (dark - 16)
+    }
+    val bmp = android.graphics.Bitmap.createBitmap(px, GRAIN_TILE, GRAIN_TILE, android.graphics.Bitmap.Config.ARGB_8888)
+    ShaderBrush(ImageShader(bmp.asImageBitmap(), TileMode.Repeated, TileMode.Repeated))
+}
+
+/** Faint tiled paper noise (default 3%). Procedural, cached tile, no per-frame allocation. */
+fun Modifier.paperGrain(alpha: Float = 0.03f): Modifier = drawBehind {
+    drawRect(grainBrush, alpha = alpha)
+}
+
+/** Cloth spine colours for [SketchbookCard]. Pick by index so projects look different. */
+val SpineColors: List<Color> = listOf(
+    Color(0xFF8C4A2F), Color(0xFF3E6A8F), Color(0xFF5E7B4F), Color(0xFF8A6A12), Color(0xFF7A4B66),
+)
+
+/**
+ * Sketchbook with a 7dp cloth spine on the left, warm paper face with grain,
+ * and two thin offset page layers under the bottom edge.
+ */
+@Composable
+fun SketchbookCard(
+    modifier: Modifier = Modifier,
+    spineColor: Color = SpineColors[0],
+    shape: Shape = RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp, topEnd = 12.dp, bottomEnd = 12.dp),
+    content: @Composable BoxScope.() -> Unit,
+) {
+    val edge = MaterialTheme.colorScheme.outlineVariant
+    Box(
+        modifier
+            .drawBehind {
+                // page stack: two thin layers peeking below
+                val r = 10.dp.toPx()
+                for (i in 2 downTo 1) {
+                    val o = i * 2.dp.toPx()
+                    drawRoundRect(
+                        Color(0xFFFFFDF9).copy(alpha = 1f),
+                        topLeft = Offset(o + 3.dp.toPx(), o),
+                        size = Size(size.width - o - 3.dp.toPx(), size.height - 4.dp.toPx()),
+                        cornerRadius = CornerRadius(r),
+                    )
+                    drawRoundRect(
+                        edge,
+                        topLeft = Offset(o + 3.dp.toPx(), o),
+                        size = Size(size.width - o - 3.dp.toPx(), size.height - 4.dp.toPx()),
+                        cornerRadius = CornerRadius(r),
+                        style = Stroke(1.dp.toPx()),
+                    )
+                }
+            }
+            .padding(bottom = 4.dp),
+    ) {
+        Surface(
+            shape = shape,
+            color = Color(0xFFFFFDF9),
+            contentColor = Color(0xFF1B1A17),
+            shadowElevation = 1.dp,
+            border = BorderStroke(1.dp, edge),
+        ) {
+            Box(Modifier.paperGrain()) {
+                content()
+                Box(
+                    Modifier.align(Alignment.CenterStart).fillMaxHeight().width(7.dp)
+                        .background(spineColor),
+                )
+            }
+        }
     }
 }
 
@@ -231,7 +311,6 @@ fun PaperCard(
     contentPadding: Dp = 16.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val grain = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f)
     Surface(
         modifier = modifier,
         shape = shape,
@@ -239,7 +318,7 @@ fun PaperCard(
         contentColor = MaterialTheme.colorScheme.onSurface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Box(Modifier.paperGrain(grain)) {
+        Box(Modifier.paperGrain()) {
             Column(Modifier.padding(contentPadding), content = content)
         }
     }

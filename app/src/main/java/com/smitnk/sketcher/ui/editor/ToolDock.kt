@@ -1,29 +1,31 @@
 package com.smitnk.sketcher.ui.editor
 
+import android.content.Context
 import android.graphics.Color as AndroidColor
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -31,22 +33,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Redo
-import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material.icons.filled.BlurOn
-import androidx.compose.material.icons.filled.Brush
-import androidx.compose.material.icons.filled.Draw
-import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Gradient
+import androidx.compose.material.icons.filled.PanToolAlt
 import androidx.compose.material.icons.filled.Texture
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import com.smitnk.sketcher.ui.canvas.BrushSizeMath
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,32 +47,39 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.smitnk.sketcher.image.BrushType
 import com.smitnk.sketcher.model.Layer
 import com.smitnk.sketcher.ui.Tool
+import com.smitnk.sketcher.ui.canvas.BrushSizeMath
+import com.smitnk.sketcher.ui.icons.NibIcons
 import com.smitnk.sketcher.ui.theme.SketcherTokens
 import kotlin.math.roundToInt
 
@@ -90,28 +90,38 @@ private val INK_PALETTE: List<Int> = listOf(
 ).map { it.toInt() }
 
 private const val MAX_RECENT = 6
+private const val UI_PREFS = "sketcher_ui"
+private const val KEY_RIGHT_HAND = "right_hand_rail"
 
-private enum class DockPanel { NONE, OPTIONS, COLOR }
+/** Reads the persisted "Right hand" rail side (app SharedPreferences). */
+fun loadRightHand(context: Context): Boolean =
+    context.applicationContext.getSharedPreferences(UI_PREFS, Context.MODE_PRIVATE).getBoolean(KEY_RIGHT_HAND, false)
 
-private class DockTool(val label: String, val icon: ImageVector?, val brush: BrushType?)
+fun saveRightHand(context: Context, value: Boolean) {
+    context.applicationContext.getSharedPreferences(UI_PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_RIGHT_HAND, value).apply()
+}
+
+private class DockTool(val label: String, val icon: ImageVector, val brush: BrushType?)
 
 private val DOCK_TOOLS: List<DockTool> = listOf(
-    DockTool("Pen", Icons.Default.Draw, BrushType.PEN),
-    DockTool("Pencil", Icons.Default.Edit, BrushType.PENCIL),
-    DockTool("Marker", Icons.Default.Brush, BrushType.MARKER),
-    DockTool("Soft", Icons.Default.BlurOn, BrushType.SOFT),
+    DockTool("Pen", NibIcons.FountainNib, BrushType.PEN),
+    DockTool("Pencil", NibIcons.Pencil2B, BrushType.PENCIL),
+    DockTool("Marker", NibIcons.ChiselMarker, BrushType.MARKER),
+    DockTool("Soft", NibIcons.SoftStump, BrushType.SOFT),
     DockTool("Hatch", Icons.Default.Texture, BrushType.HATCH),
-    DockTool("Eraser", null, null),
+    DockTool("Eraser", NibIcons.RubberEraser, null),
 )
 
-private val EnterEasing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
-private val ExitEasing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+private val RAIL_WIDTH = 48.dp
+private val LIFT = 6.dp
+private val FRINGE = 8.dp // transparent room inside the scroll area for the lift and shadows
 
 /**
- * Compact floating tool dock. Emits one floating surface; call inside a Column.
- * Tap the active tool to show/hide size + opacity; tap the colour swatch for the colour panel.
+ * Vertical pill tool rail docked to the left edge (or the right when [rightHand]).
+ * Active tool lifts toward the canvas; compact size / opacity scrubbers sit under the tools.
+ * The colour panel opens as a flyout beside the rail. Place it aligned CenterStart / CenterEnd; the rail scrolls
+ * when the screen is short, and consumes only its own touches.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ToolDock(
     tool: Tool,
@@ -127,16 +137,12 @@ fun ToolDock(
     onSizeDragging: (Boolean) -> Unit,
     brushAlpha: Float,
     onBrushAlphaChange: (Float) -> Unit,
-    canUndo: Boolean,
-    canRedo: Boolean,
-    onUndo: () -> Unit,
-    onRedo: () -> Unit,
-    onLayers: () -> Unit,
     onAddShadingLayer: () -> Unit,
-    selectedLayer: Layer?,
+    rightHand: Boolean,
+    onRightHandChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var panel by rememberSaveable { mutableStateOf(DockPanel.NONE) }
+    var colorOpen by rememberSaveable { mutableStateOf(false) }
     val recent: SnapshotStateList<Int> = remember { mutableStateListOf() }
     val erasing = tool == Tool.ERASER
 
@@ -146,150 +152,247 @@ fun ToolDock(
         while (recent.size > MAX_RECENT) recent.removeAt(recent.size - 1)
     }
 
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        color = SketcherTokens.colors.floatingSurface,
-        contentColor = SketcherTokens.colors.onFloatingSurface,
-        shadowElevation = SketcherTokens.elevationFloating,
-    ) {
-        Column(Modifier.padding(horizontal = SketcherTokens.space8, vertical = SketcherTokens.space4)) {
-            // Row A: tool toggles (icon + label).
-            Row(
-                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(SketcherTokens.space4),
-            ) {
-                DOCK_TOOLS.forEach { t ->
-                    val selected = if (t.brush == null) erasing else (!erasing && brushType == t.brush)
-                    ToolToggle(t, selected) {
-                        if (selected) {
-                            panel = if (panel == DockPanel.OPTIONS) DockPanel.NONE else DockPanel.OPTIONS
-                        } else {
-                            if (t.brush == null) {
-                                onToolChange(Tool.ERASER)
-                            } else {
-                                onToolChange(Tool.BRUSH)
-                                onSelectBrush(t.brush)
-                            }
-                        }
-                    }
+    val rail: @Composable () -> Unit = {
+        Rail(
+            erasing = erasing,
+            brushType = brushType,
+            brushColor = brushColor,
+            colorOpen = colorOpen,
+            onColorToggle = { colorOpen = !colorOpen },
+            onPick = { t ->
+                if (t.brush == null) {
+                    onToolChange(Tool.ERASER)
+                } else {
+                    onToolChange(Tool.BRUSH)
+                    onSelectBrush(t.brush)
                 }
-            }
-
-            // Row B: undo / redo, colour swatch, shading chip, layers.
-            Row(
-                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(SketcherTokens.space4),
-            ) {
-                IconButton(onClick = onUndo, enabled = canUndo) {
-                    Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = "Undo")
-                }
-                IconButton(onClick = onRedo, enabled = canRedo) {
-                    Icon(Icons.AutoMirrored.Filled.Redo, contentDescription = "Redo")
-                }
-                ColorSwatchButton(
-                    argb = brushColor,
-                    open = panel == DockPanel.COLOR,
-                    onClick = { panel = if (panel == DockPanel.COLOR) DockPanel.NONE else DockPanel.COLOR },
-                )
-                AssistChip(
-                    onClick = onAddShadingLayer,
-                    label = { Text("+ Shading layer", style = MaterialTheme.typography.labelLarge) },
-                    leadingIcon = {
-                        Icon(Icons.Default.Texture, contentDescription = null, modifier = Modifier.size(18.dp))
-                    },
-                    colors = AssistChipDefaults.assistChipColors(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        labelColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                        leadingIconContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    ),
-                    border = null,
-                    modifier = Modifier.semantics { contentDescription = "Add shading layer" },
-                )
-            }
-
-            AnimatedVisibility(
-                visible = panel == DockPanel.OPTIONS,
-                enter = expandVertically(tween(240, easing = EnterEasing)) + fadeIn(tween(240)),
-                exit = shrinkVertically(tween(170, easing = ExitEasing)) + fadeOut(tween(120)),
-            ) {
-                OptionsPanel(
-                    erasing = erasing,
-                    brushColor = brushColor,
-                    brushSize = if (erasing) eraserSize else brushSize,
-                    onBrushSizeChange = if (erasing) onEraserSizeChange else onBrushSizeChange,
-                    onSizeDragging = onSizeDragging,
-                    brushAlpha = brushAlpha,
-                    onBrushAlphaChange = onBrushAlphaChange,
-                )
-            }
-
-            AnimatedVisibility(
-                visible = panel == DockPanel.COLOR,
-                enter = expandVertically(tween(240, easing = EnterEasing)) + fadeIn(tween(240)),
-                exit = shrinkVertically(tween(170, easing = ExitEasing)) + fadeOut(tween(120)),
-            ) {
-                ColorPanel(
-                    brushColor = brushColor,
-                    recent = recent,
-                    onColorSelected = onColorSelected,
-                    onCommit = { pushRecent(it) },
-                )
-            }
-
-            val layer = selectedLayer
-            if (layer != null && (layer.locked || !layer.visible)) {
-                Text(
-                    "\"${layer.name}\" is ${if (layer.locked) "locked" else "hidden"} - drawing disabled",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(horizontal = SketcherTokens.space8, vertical = SketcherTokens.space4),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ToolToggle(t: DockTool, selected: Boolean, onClick: () -> Unit) {
-    val fg = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
-    Column(
-        modifier = Modifier
-            .defaultMinSize(minWidth = SketcherTokens.minTouchTarget, minHeight = SketcherTokens.minTouchTarget)
-            .clip(MaterialTheme.shapes.medium)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .semantics { contentDescription = t.label }
-            .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        if (t.icon != null) {
-            Icon(t.icon, contentDescription = null, tint = fg, modifier = Modifier.size(22.dp))
-        } else {
-            EraserGlyph(fg)
-        }
-        Text(
-            t.label,
-            color = fg,
-            style = MaterialTheme.typography.labelSmall,
-            maxLines = 1,
+            },
+            size = if (erasing) eraserSize else brushSize,
+            onSizeChange = if (erasing) onEraserSizeChange else onBrushSizeChange,
+            onSizeDragging = onSizeDragging,
+            alpha = brushAlpha,
+            onAlphaChange = onBrushAlphaChange,
+            onAddShadingLayer = onAddShadingLayer,
+            rightHand = rightHand,
+            onRightHandChange = onRightHandChange,
         )
     }
+    val flyout: @Composable () -> Unit = {
+        AnimatedVisibility(
+            visible = colorOpen,
+            enter = expandHorizontally(tween(SketcherTokens.MotionMedium)) + fadeIn(tween(SketcherTokens.MotionMedium)),
+            exit = shrinkHorizontally(tween(170)) + fadeOut(tween(120)),
+        ) {
+            Surface(
+                shape = RoundedCornerShape(24.dp),
+                color = SketcherTokens.colors.floatingSurface,
+                contentColor = SketcherTokens.colors.onFloatingSurface,
+                shadowElevation = SketcherTokens.elevationFloating,
+                modifier = Modifier.padding(vertical = FRINGE).width(288.dp),
+            ) {
+                Box(Modifier.verticalScroll(rememberScrollState()).padding(SketcherTokens.space8)) {
+                    ColorPanel(
+                        brushColor = brushColor,
+                        recent = recent,
+                        onColorSelected = onColorSelected,
+                        onCommit = { pushRecent(it) },
+                    )
+                }
+            }
+        }
+    }
+
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        if (rightHand) { flyout(); rail() } else { rail(); flyout() }
+    }
 }
 
-/** Simple eraser block drawn with Canvas (no icon dependency). */
 @Composable
-private fun EraserGlyph(tint: Color) {
-    Canvas(Modifier.size(22.dp)) {
-        rotate(-45f) {
-            val w = size.width * 0.95f
-            val h = size.height * 0.5f
-            val tl = Offset((size.width - w) / 2f, (size.height - h) / 2f)
-            drawRoundRect(tint, tl, Size(w, h), CornerRadius(3.dp.toPx()), style = Stroke(2.dp.toPx()))
-            drawRect(tint, tl, Size(w * 0.42f, h))
+private fun Rail(
+    erasing: Boolean,
+    brushType: BrushType,
+    brushColor: Int,
+    colorOpen: Boolean,
+    onColorToggle: () -> Unit,
+    onPick: (DockTool) -> Unit,
+    size: Float,
+    onSizeChange: (Float) -> Unit,
+    onSizeDragging: (Boolean) -> Unit,
+    alpha: Float,
+    onAlphaChange: (Float) -> Unit,
+    onAddShadingLayer: () -> Unit,
+    rightHand: Boolean,
+    onRightHandChange: (Boolean) -> Unit,
+) {
+    val colors = SketcherTokens.colors
+    val pill = RoundedCornerShape(24.dp)
+    val towardCanvas = if (rightHand) -1 else 1
+    // The scroll viewport is wider than the pill so lifted tools and shadows are not clipped.
+    Column(
+        Modifier
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = FRINGE + 2.dp, vertical = FRINGE),
+    ) {
+        Column(
+            Modifier
+                .width(RAIL_WIDTH)
+                .shadow(SketcherTokens.elevationFloating, pill)
+                .background(colors.floatingSurface, pill)
+                .padding(vertical = SketcherTokens.space4),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            DOCK_TOOLS.forEach { t ->
+                val selected = if (t.brush == null) erasing else (!erasing && brushType == t.brush)
+                RailTool(t.label, t.icon, selected, towardCanvas) { if (!selected) onPick(t) }
+            }
+            RailDivider()
+            // Compact scrubbers for the active tool: size always, opacity for drawing tools.
+            VerticalScrubber(
+                label = "Size",
+                value = BrushSizeMath.toSlider(size),
+                onValueChange = { onSizeChange(BrushSizeMath.toPx(it)) },
+                onDragging = onSizeDragging,
+                stateText = "Size ${size.roundToInt()}",
+                tint = StudioTerracotta,
+            )
+            if (!erasing) {
+                VerticalScrubber(
+                    label = "Opacity",
+                    value = ((alpha - 0.05f) / 0.95f).coerceIn(0f, 1f),
+                    onValueChange = { onAlphaChange(0.05f + it * 0.95f) },
+                    onDragging = {},
+                    stateText = "Opacity ${(alpha * 100).roundToInt()} percent",
+                    tint = Color(brushColor).copy(alpha = 1f),
+                )
+            }
+            RailDivider()
+            ColorSwatchButton(argb = brushColor, open = colorOpen, onClick = onColorToggle)
+            Box(
+                Modifier
+                    .size(SketcherTokens.minTouchTarget)
+                    .clickable(role = Role.Button, onClick = onAddShadingLayer)
+                    .semantics { contentDescription = "Add shading layer" },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(Icons.Default.Gradient, contentDescription = null, modifier = Modifier.size(24.dp))
+            }
+            Box(
+                Modifier
+                    .size(SketcherTokens.minTouchTarget)
+                    .selectable(selected = rightHand, role = Role.Switch) { onRightHandChange(!rightHand) }
+                    .semantics {
+                        contentDescription = "Right hand"
+                        stateDescription = if (rightHand) "On" else "Off"
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    Icons.Default.PanToolAlt,
+                    contentDescription = null,
+                    modifier = Modifier.size(22.dp),
+                    tint = if (rightHand) StudioTerracotta else androidx.compose.material3.LocalContentColor.current,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RailDivider() {
+    Box(
+        Modifier
+            .padding(vertical = SketcherTokens.space4)
+            .width(24.dp)
+            .height(1.dp)
+            .background(MaterialTheme.colorScheme.outlineVariant),
+    )
+}
+
+@Composable
+private fun RailTool(label: String, icon: ImageVector, selected: Boolean, towardCanvas: Int, onClick: () -> Unit) {
+    val lift by animateDpAsState(if (selected) LIFT else 0.dp, tween(SketcherTokens.MotionMedium), label = "lift")
+    val elevation by animateDpAsState(if (selected) 6.dp else 0.dp, tween(SketcherTokens.MotionMedium), label = "liftShadow")
+    val chip = RoundedCornerShape(14.dp)
+    Box(
+        Modifier
+            .size(SketcherTokens.minTouchTarget)
+            .offset { IntOffset((lift.roundToPx() * towardCanvas), 0) }
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .size(40.dp)
+                .shadow(elevation, chip)
+                .background(if (selected) StudioTerracotta else Color.Transparent, chip),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                icon,
+                contentDescription = null,
+                modifier = Modifier.size(24.dp),
+                tint = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+/**
+ * Compact vertical scrubber (48dp wide, 104dp tall): drag or tap; top = max. Consumes its own pointer events so
+ * neither the rail scroll nor the canvas sees them.
+ */
+@Composable
+private fun VerticalScrubber(
+    label: String,
+    value: Float,
+    onValueChange: (Float) -> Unit,
+    onDragging: (Boolean) -> Unit,
+    stateText: String,
+    tint: Color,
+) {
+    val track = MaterialTheme.colorScheme.outlineVariant
+    val onValue by rememberUpdatedState(onValueChange)
+    val onDrag by rememberUpdatedState(onDragging)
+    Box(
+        Modifier
+            .size(SketcherTokens.minTouchTarget, 104.dp)
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    val pad = 12.dp.toPx()
+                    fun at(y: Float) = (1f - ((y - pad) / (size.height - 2 * pad))).coerceIn(0f, 1f)
+                    down.consume()
+                    onDrag(true)
+                    onValue(at(down.position.y))
+                    do {
+                        val event = awaitPointerEvent()
+                        val c = event.changes.firstOrNull { it.id == down.id } ?: break
+                        if (c.pressed) {
+                            onValue(at(c.position.y))
+                            c.consume()
+                        }
+                    } while (c.pressed)
+                    onDrag(false)
+                }
+            }
+            .semantics {
+                contentDescription = label
+                stateDescription = stateText
+                setProgress { v -> onValue(v.coerceIn(0f, 1f)); true }
+            },
+    ) {
+        Canvas(Modifier.fillMaxSize()) {
+            val pad = 12.dp.toPx()
+            val x = this.size.width / 2f
+            val top = pad
+            val bottom = this.size.height - pad
+            val y = bottom - (bottom - top) * value.coerceIn(0f, 1f)
+            val w = 4.dp.toPx()
+            drawLine(track, Offset(x, top), Offset(x, bottom), strokeWidth = w, cap = StrokeCap.Round)
+            drawLine(tint, Offset(x, bottom), Offset(x, y), strokeWidth = w, cap = StrokeCap.Round)
+            drawCircle(Color.White, radius = 9.dp.toPx(), center = Offset(x, y))
+            drawCircle(tint, radius = 9.dp.toPx(), center = Offset(x, y), style = Stroke(2.dp.toPx()))
         }
     }
 }
@@ -308,109 +411,15 @@ private fun ColorSwatchButton(argb: Int, open: Boolean, onClick: () -> Unit) {
     ) {
         Box(
             Modifier
-                .size(32.dp)
+                .size(30.dp)
                 .clip(CircleShape)
                 .background(Color(argb))
                 .border(
                     width = if (open) 3.dp else 1.5.dp,
-                    color = if (open) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                    color = if (open) StudioTerracotta else MaterialTheme.colorScheme.outline,
                     shape = CircleShape,
                 ),
         )
-    }
-}
-
-@Composable
-private fun OptionsPanel(
-    erasing: Boolean,
-    brushColor: Int,
-    brushSize: Float,
-    onBrushSizeChange: (Float) -> Unit,
-    onSizeDragging: (Boolean) -> Unit,
-    brushAlpha: Float,
-    onBrushAlphaChange: (Float) -> Unit,
-) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = SketcherTokens.space8),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        BrushPreviewDot(erasing, brushColor, brushSize, brushAlpha)
-        Column(Modifier.weight(1f).padding(start = SketcherTokens.space8)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "Size ${brushSize.roundToInt()}",
-                    style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.width(60.dp),
-                )
-                Slider(
-                    value = BrushSizeMath.toSlider(brushSize),
-                    onValueChange = { onSizeDragging(true); onBrushSizeChange(BrushSizeMath.toPx(it)) },
-                    onValueChangeFinished = { onSizeDragging(false) },
-                    modifier = Modifier.weight(1f).semantics { stateDescription = "Size ${brushSize.roundToInt()}" },
-                )
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Quick", style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(60.dp))
-                listOf("Small" to 4f, "Medium" to 16f, "Large" to 60f).forEachIndexed { i, (name, px) ->
-                    val picked = brushSize.roundToInt() == px.roundToInt()
-                    Box(
-                        Modifier
-                            .size(SketcherTokens.minTouchTarget)
-                            .clickable(role = Role.Button, onClickLabel = "Size $name") { onBrushSizeChange(px) }
-                            .semantics { contentDescription = "$name size"; stateDescription = if (picked) "Selected" else "" },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Box(
-                            Modifier
-                                .size((10 + i * 8).dp)
-                                .clip(CircleShape)
-                                .background(if (picked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline),
-                        )
-                    }
-                }
-                Text("Pixels on the page", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            if (!erasing) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "Opacity ${(brushAlpha * 100).roundToInt()}%",
-                        style = MaterialTheme.typography.labelMedium,
-                        modifier = Modifier.width(60.dp),
-                    )
-                    Slider(
-                        value = brushAlpha,
-                        onValueChange = onBrushAlphaChange,
-                        valueRange = 0.05f..1f,
-                        modifier = Modifier.weight(1f)
-                            .semantics { stateDescription = "Opacity ${(brushAlpha * 100).roundToInt()} percent" },
-                    )
-                }
-            }
-        }
-    }
-}
-
-/** Live preview of the current brush: size, colour and opacity over a paper swatch. */
-@Composable
-private fun BrushPreviewDot(erasing: Boolean, argb: Int, size: Float, alpha: Float) {
-    val paper = SketcherTokens.colors.paper
-    val outline = MaterialTheme.colorScheme.outlineVariant
-    val ring = MaterialTheme.colorScheme.outline
-    Canvas(
-        Modifier
-            .size(56.dp)
-            .clip(MaterialTheme.shapes.small)
-            .background(paper)
-            .border(1.dp, outline, MaterialTheme.shapes.small)
-            .semantics { contentDescription = "Brush preview" },
-    ) {
-        val d = 6.dp.toPx() + BrushSizeMath.toSlider(size) * 42.dp.toPx()
-        val c = Offset(this.size.width / 2f, this.size.height / 2f)
-        if (erasing) {
-            drawCircle(ring, radius = d / 2f, center = c, style = Stroke(1.5.dp.toPx()))
-        } else {
-            drawCircle(Color(argb).copy(alpha = alpha), radius = d / 2f, center = c)
-        }
     }
 }
 

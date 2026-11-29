@@ -39,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.smitnk.sketcher.ui.theme.SketcherTokens
@@ -72,6 +73,36 @@ fun PlaybackBar(
     onSeek: (Float) -> Unit = {},
     onSeekEnd: () -> Unit = {},
 ) {
+    Surface(
+        modifier = modifier.fillMaxWidth().padding(horizontal = SketcherTokens.space8),
+        shape = CircleShape,
+        color = SketcherTokens.colors.floatingSurface,
+        contentColor = SketcherTokens.colors.onFloatingSurface,
+        shadowElevation = SketcherTokens.elevationFloating,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        PlaybackControls(
+            durationSec, onDurationChange, onRestart, onShowFinished,
+            playing = playing, onTogglePlay = onTogglePlay, progress = progress, onSeek = onSeek, onSeekEnd = onSeekEnd,
+        )
+    }
+}
+
+/** The play / restart / scrubber / length / finished row, shared by [PlaybackBar] and StudioTimelineDrawer. */
+@Composable
+internal fun PlaybackControls(
+    durationSec: Float,
+    onDurationChange: (Float) -> Unit,
+    onRestart: () -> Unit,
+    onShowFinished: () -> Unit,
+    playing: Boolean = false,
+    onTogglePlay: () -> Unit = {},
+    progress: Float = 0f,
+    onSeek: (Float) -> Unit = {},
+    onSeekEnd: () -> Unit = {},
+    timeStyle: TextStyle = MaterialTheme.typography.labelMedium,
+    trailing: @Composable () -> Unit = {},
+) {
     var menuOpen by remember { mutableStateOf(false) }
     var wasPlaying by remember { mutableStateOf(false) }
     var scrubbing by remember { mutableStateOf(false) }
@@ -91,110 +122,103 @@ fun PlaybackBar(
         }
     }
 
-    Surface(
-        modifier = modifier.fillMaxWidth().padding(horizontal = SketcherTokens.space8),
-        shape = CircleShape,
-        color = SketcherTokens.colors.floatingSurface,
-        contentColor = SketcherTokens.colors.onFloatingSurface,
-        shadowElevation = SketcherTokens.elevationFloating,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    Row(
+        Modifier.padding(horizontal = SketcherTokens.space4, vertical = SketcherTokens.space4),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            Modifier.padding(horizontal = SketcherTokens.space4, vertical = SketcherTokens.space4),
-            verticalAlignment = Alignment.CenterVertically,
+        FilledIconButton(
+            onClick = onTogglePlay,
+            modifier = Modifier.size(56.dp),
+            colors = IconButtonDefaults.filledIconButtonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+            ),
         ) {
-            FilledIconButton(
-                onClick = onTogglePlay,
-                modifier = Modifier.size(56.dp),
-                colors = IconButtonDefaults.filledIconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                ),
-            ) {
-                Icon(
-                    if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
-                    contentDescription = if (playing) "Pause" else "Play",
-                    modifier = Modifier.size(32.dp),
-                )
-            }
-            IconButton(onClick = onRestart, modifier = Modifier.size(SketcherTokens.minTouchTarget)) {
-                Icon(Icons.Default.Replay, contentDescription = "Restart")
-            }
-            Column(Modifier.weight(1f).padding(horizontal = SketcherTokens.space4)) {
-                Slider(
-                    value = p,
-                    onValueChange = {
-                        if (!scrubbing) {
-                            scrubbing = true
-                            wasPlaying = playing
-                        }
-                        onSeek(it)
-                    },
-                    onValueChangeFinished = {
-                        scrubbing = false
-                        onSeekEnd()
-                        if (wasPlaying && p < 1f) onTogglePlay()
-                        wasPlaying = false
-                    },
-                    modifier = Modifier
-                        .heightIn(min = 32.dp)
-                        .semantics { contentDescription = "Animation progress" },
-                    colors = SliderDefaults.colors(
-                        thumbColor = MaterialTheme.colorScheme.primary,
-                        activeTrackColor = MaterialTheme.colorScheme.primary,
-                        inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                    ),
-                )
-                Text(
-                    formatTime(p * durationSec),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.align(Alignment.CenterHorizontally)
-                        .semantics { contentDescription = "Elapsed ${formatTime(p * durationSec)} of ${formatTime(durationSec)}" },
-                )
-            }
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                FilterChip(
-                    selected = menuOpen,
-                    onClick = { menuOpen = true },
-                    label = { Text("${durationSec.roundToInt()}s", fontWeight = FontWeight.Bold) },
-                    leadingIcon = { Icon(Icons.Default.Timer, contentDescription = "Animation length", modifier = Modifier.size(18.dp)) },
-                    shape = RoundedCornerShape(50),
-                    modifier = Modifier.heightIn(min = SketcherTokens.minTouchTarget),
-                )
-                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                    Column(Modifier.widthIn(min = 240.dp).padding(horizontal = SketcherTokens.space12)) {
-                        Text("Animation length", style = MaterialTheme.typography.titleSmall)
-                        Row(
-                            Modifier.fillMaxWidth().padding(top = SketcherTokens.space8),
-                            horizontalArrangement = Arrangement.spacedBy(SketcherTokens.space4),
-                        ) {
-                            DurationPresets.forEach { s ->
-                                FilterChip(
-                                    selected = durationSec.roundToInt() == s,
-                                    onClick = { onDurationChange(s.toFloat()) },
-                                    label = { Text("${s}s") },
-                                    modifier = Modifier.weight(1f),
-                                )
-                            }
-                        }
-                        Slider(
-                            value = durationSec,
-                            onValueChange = onDurationChange,
-                            valueRange = 2f..60f,
-                            modifier = Modifier.semantics { contentDescription = "Animation duration" },
-                        )
-                        Text(
-                            "${durationSec.roundToInt()} seconds",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+            Icon(
+                if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+                contentDescription = if (playing) "Pause" else "Play",
+                modifier = Modifier.size(32.dp),
+            )
+        }
+        IconButton(onClick = onRestart, modifier = Modifier.size(SketcherTokens.minTouchTarget)) {
+            Icon(Icons.Default.Replay, contentDescription = "Restart")
+        }
+        Column(Modifier.weight(1f).padding(horizontal = SketcherTokens.space4)) {
+            Slider(
+                value = p,
+                onValueChange = {
+                    if (!scrubbing) {
+                        scrubbing = true
+                        wasPlaying = playing
                     }
+                    onSeek(it)
+                },
+                onValueChangeFinished = {
+                    scrubbing = false
+                    onSeekEnd()
+                    if (wasPlaying && p < 1f) onTogglePlay()
+                    wasPlaying = false
+                },
+                modifier = Modifier
+                    .heightIn(min = 32.dp)
+                    .semantics { contentDescription = "Animation progress" },
+                colors = SliderDefaults.colors(
+                    thumbColor = MaterialTheme.colorScheme.primary,
+                    activeTrackColor = MaterialTheme.colorScheme.primary,
+                    inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                ),
+            )
+            Text(
+                formatTime(p * durationSec),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+                    .semantics { contentDescription = "Elapsed ${formatTime(p * durationSec)} of ${formatTime(durationSec)}" },
+            )
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            FilterChip(
+                selected = menuOpen,
+                onClick = { menuOpen = true },
+                label = { Text("${durationSec.roundToInt()}s", fontWeight = FontWeight.Bold) },
+                leadingIcon = { Icon(Icons.Default.Timer, contentDescription = "Animation length", modifier = Modifier.size(18.dp)) },
+                shape = RoundedCornerShape(50),
+                modifier = Modifier.heightIn(min = SketcherTokens.minTouchTarget),
+            )
+            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                Column(Modifier.widthIn(min = 240.dp).padding(horizontal = SketcherTokens.space12)) {
+                    Text("Animation length", style = MaterialTheme.typography.titleSmall)
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = SketcherTokens.space8),
+                        horizontalArrangement = Arrangement.spacedBy(SketcherTokens.space4),
+                    ) {
+                        DurationPresets.forEach { s ->
+                            FilterChip(
+                                selected = durationSec.roundToInt() == s,
+                                onClick = { onDurationChange(s.toFloat()) },
+                                label = { Text("${s}s") },
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                    Slider(
+                        value = durationSec,
+                        onValueChange = onDurationChange,
+                        valueRange = 2f..60f,
+                        modifier = Modifier.semantics { contentDescription = "Animation duration" },
+                    )
+                    Text(
+                        "${durationSec.roundToInt()} seconds",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
-            IconButton(onClick = onShowFinished, modifier = Modifier.size(SketcherTokens.minTouchTarget)) {
-                Icon(Icons.Default.SkipNext, contentDescription = "Show finished")
-            }
         }
+        IconButton(onClick = onShowFinished, modifier = Modifier.size(SketcherTokens.minTouchTarget)) {
+            Icon(Icons.Default.SkipNext, contentDescription = "Show finished")
+        }
+        trailing()
     }
+
 }

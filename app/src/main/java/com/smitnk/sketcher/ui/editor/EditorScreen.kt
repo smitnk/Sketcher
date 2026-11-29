@@ -18,7 +18,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.navigationBarsPadding
+import com.smitnk.sketcher.ui.theme.LocalStudioDesk
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.Row
@@ -215,10 +222,20 @@ fun EditorScreen(
     var bottomBasePx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     val colors = SketcherTokens.colors
+    // Area around the paper sheet: warm desk colour (dark "desk" in dark mode); the cream sheet itself is drawn by the canvas.
+    val deskColor = LocalStudioDesk.current.desk
+    var rightHand by remember { mutableStateOf(loadRightHand(context)) }
+    // Auto-save dot: amber for ~2.3s after any edit (autosave delay is 2s), green otherwise.
+    var saved by remember { mutableStateOf(true) }
+    LaunchedEffect(vm.canUndo, vm.canRedo, vm.projectName, vm.generationCount) {
+        saved = false
+        delay(2300)
+        saved = true
+    }
     val tapSlop = LocalViewConfiguration.current.touchSlop
     BackHandler(enabled = !chromeVisible) { chromeVisible = true }
 
-    Box(Modifier.fillMaxSize().background(colors.canvasBackdrop)) {
+    Box(Modifier.fillMaxSize().background(deskColor)) {
         // Chrome toggle observes (never consumes) pointer events above the canvas, so drawing keeps
         // working: only a two-finger tap, or a single tap in the outer side margins, toggles chrome.
         Box(
@@ -301,10 +318,17 @@ fun EditorScreen(
                 onLook = { showLook = true },
                 canAdjust = vm.canReopenAdjust,
                 onAdjust = { vm.reopenAdjust() },
+                canUndo = vm.canUndo,
+                canRedo = vm.canRedo,
+                onUndo = { vm.undo() },
+                onRedo = { vm.redo() },
+                layerCount = vm.project.layers.size,
+                saved = saved,
                 modifier = Modifier
                     .onSizeChanged { topBarPx = it.height }
                     .statusBarsPadding()
-                    .padding(horizontal = SketcherTokens.space12, vertical = SketcherTokens.space8),
+                    .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal))
+                    .padding(horizontal = SketcherTokens.space8, vertical = SketcherTokens.space2),
             )
         }
 
@@ -360,6 +384,42 @@ fun EditorScreen(
             )
         }
 
+        // Tool rail floats on the canvas edge between the top capsules and the timeline; hidden while playing.
+        AnimatedVisibility(
+            visible = chromeVisible && !anim.playing && !vm.flipbookPlaying,
+            enter = fadeIn(tween(SketcherTokens.MotionMedium)),
+            exit = fadeOut(tween(200)),
+            modifier = Modifier
+                .align(if (rightHand) Alignment.CenterEnd else Alignment.CenterStart)
+                .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal))
+                .padding(top = with(density) { topBarPx.toDp() }, bottom = with(density) { bottomBasePx.toDp() }),
+        ) {
+            ToolDock(
+                tool = vm.tool,
+                onToolChange = { vm.tool = it },
+                brushType = vm.brushType,
+                onSelectBrush = { vm.selectBrush(it) },
+                brushColor = vm.brushColor,
+                onColorSelected = {
+                    vm.brushColor = it
+                    vm.tool = Tool.BRUSH
+                },
+                brushSize = vm.brushSize,
+                onBrushSizeChange = { vm.brushSize = it },
+                eraserSize = vm.eraserSize,
+                onEraserSizeChange = { vm.eraserSize = it },
+                onSizeDragging = { sizeDragging = it },
+                brushAlpha = vm.brushAlpha,
+                onBrushAlphaChange = { vm.brushAlpha = it },
+                onAddShadingLayer = { vm.addShadingLayer() },
+                rightHand = rightHand,
+                onRightHandChange = {
+                    rightHand = it
+                    saveRightHand(context, it)
+                },
+            )
+        }
+
         Column(
             Modifier
                 .align(Alignment.BottomCenter)
@@ -373,44 +433,32 @@ fun EditorScreen(
                 .padding(horizontal = SketcherTokens.space12, vertical = SketcherTokens.space8),
             verticalArrangement = Arrangement.spacedBy(SketcherTokens.space8),
         ) {
-            // Tools auto-hide while the animation plays for a clean view.
-            AnimatedVisibility(
-                visible = chromeVisible && !anim.playing && !vm.flipbookPlaying,
-                enter = fadeIn(tween(SketcherTokens.MotionMedium)),
-                exit = fadeOut(tween(200)),
-            ) {
-                ToolDock(
-                    tool = vm.tool,
-                    onToolChange = { vm.tool = it },
-                    brushType = vm.brushType,
-                    onSelectBrush = { vm.selectBrush(it) },
-                    brushColor = vm.brushColor,
-                    onColorSelected = {
-                        vm.brushColor = it
-                        vm.tool = Tool.BRUSH
-                    },
-                    brushSize = vm.brushSize,
-                    onBrushSizeChange = { vm.brushSize = it },
-                    eraserSize = vm.eraserSize,
-                    onEraserSizeChange = { vm.eraserSize = it },
-                    onSizeDragging = { sizeDragging = it },
-                    brushAlpha = vm.brushAlpha,
-                    onBrushAlphaChange = { vm.brushAlpha = it },
-                    canUndo = vm.canUndo,
-                    canRedo = vm.canRedo,
-                    onUndo = { vm.undo() },
-                    onRedo = { vm.redo() },
-                    onLayers = { openLayers() },
-                    onAddShadingLayer = { vm.addShadingLayer() },
-                    selectedLayer = vm.project.selectedLayer,
-                )
+            val lockedLayer = vm.project.selectedLayer?.takeIf { chromeVisible && (it.locked || !it.visible) }
+            if (lockedLayer != null) {
+                Surface(
+                    shape = CircleShape,
+                    color = colors.floatingSurface,
+                    contentColor = MaterialTheme.colorScheme.error,
+                    shadowElevation = SketcherTokens.elevationFloating,
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                ) {
+                    Text(
+                        "\"${lockedLayer.name}\" is ${if (lockedLayer.locked) "locked" else "hidden"} - drawing disabled",
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(horizontal = SketcherTokens.space16, vertical = SketcherTokens.space8),
+                    )
+                }
             }
             AnimatedVisibility(
-                visible = chromeVisible && !anim.playing,
+                visible = chromeVisible,
                 enter = fadeIn(tween(SketcherTokens.MotionShort)),
                 exit = fadeOut(tween(200)),
             ) {
-                FrameStrip(
+                StudioTimelineDrawer(
+                    durationSec = anim.durationSec,
+                    onDurationChange = { anim.durationSec = it },
+                    onRestart = { vm.stopFlipbook(); anim.restart() },
+                    onShowFinished = { anim.showFinished() },
                     project = vm.project,
                     expanded = stripExpanded,
                     onExpandedChange = { stripExpanded = it },
@@ -436,18 +484,6 @@ fun EditorScreen(
                         framePicker.launch(imageOnly)
                     },
                     onAddSeveral = { multiPicker.launch(imageOnly) },
-                )
-            }
-            AnimatedVisibility(
-                visible = chromeVisible,
-                enter = fadeIn(tween(SketcherTokens.MotionShort)),
-                exit = fadeOut(tween(200)),
-            ) {
-                PlaybackBar(
-                    durationSec = anim.durationSec,
-                    onDurationChange = { anim.durationSec = it },
-                    onRestart = { vm.stopFlipbook(); anim.restart() },
-                    onShowFinished = { anim.showFinished() },
                     playing = anim.playing,
                     onTogglePlay = togglePlay,
                     progress = anim.progress,
@@ -488,7 +524,7 @@ fun EditorScreen(
             Box(
                 Modifier
                     .fillMaxSize()
-                    .background(colors.canvasBackdrop)
+                    .background(deskColor)
                     .pointerInput(Unit) {
                         awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } }
                     },
