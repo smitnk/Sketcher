@@ -1,4 +1,2 @@
-ModelManagerTest > cancelRemovesTemp FAILED
-ModelManagerTest > downloadWritesFileReportsProgressAndDeletes FAILED
-> Task :app:testDebugUnitTest FAILED
-BUILD FAILED in 1m 38s
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
+BUILD SUCCESSFUL in 1m 21s

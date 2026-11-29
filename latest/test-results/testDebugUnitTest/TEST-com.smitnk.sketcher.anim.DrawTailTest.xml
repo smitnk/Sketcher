@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.anim.DrawTailTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-29T12:50:44" hostname="runnervm3lb7s" time="0.086">
+<testsuite name="com.smitnk.sketcher.anim.DrawTailTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-29T12:59:49" hostname="runnervm3lb7s" time="0.104">
   <properties/>
-  <testcase name="noEarlyFinishAndNoPopAtTheEnd" classname="com.smitnk.sketcher.anim.DrawTailTest" time="0.061"/>
-  <testcase name="pausesNeverExceedQuarterOfTimeline" classname="com.smitnk.sketcher.anim.DrawTailTest" time="0.001"/>
-  <testcase name="interleavingFixesTheCoverageTail" classname="com.smitnk.sketcher.anim.DrawTailTest" time="0.009"/>
+  <testcase name="noEarlyFinishAndNoPopAtTheEnd" classname="com.smitnk.sketcher.anim.DrawTailTest" time="0.076"/>
+  <testcase name="pausesNeverExceedQuarterOfTimeline" classname="com.smitnk.sketcher.anim.DrawTailTest" time="0.0"/>
+  <testcase name="interleavingFixesTheCoverageTail" classname="com.smitnk.sketcher.anim.DrawTailTest" time="0.011"/>
   <testcase name="interleavePlacesHairsNextToNeighbourAndKeepsAll" classname="com.smitnk.sketcher.anim.DrawTailTest" time="0.001"/>
-  <testcase name="revealMonotonicAndExactAtEnd" classname="com.smitnk.sketcher.anim.DrawTailTest" time="0.013"/>
+  <testcase name="revealMonotonicAndExactAtEnd" classname="com.smitnk.sketcher.anim.DrawTailTest" time="0.015"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
