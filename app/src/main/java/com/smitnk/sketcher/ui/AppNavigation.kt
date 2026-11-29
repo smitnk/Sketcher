@@ -54,6 +54,12 @@ fun AppNavigation(
         }
     }
 
+    // A failed open must not strand the user in an empty editor with loadInFlight stuck on.
+    LaunchedEffect(vm.projectLoad) {
+        if (vm.projectLoad == com.smitnk.sketcher.data.ProjectLoad.Failed && screen == Screen.EDITOR) screen = Screen.HOME
+        if (vm.projectLoad == com.smitnk.sketcher.data.ProjectLoad.Failed) loadInFlight = false
+    }
+
     LaunchedEffect(editorRequest) {
         if (editorRequest > 0) screen = Screen.EDITOR
     }

@@ -49,13 +49,15 @@ object Renderer {
         override fun initialValue() = Scratch()
     }
 
+    private fun scratch(): Scratch = scratchTl.get() ?: Scratch().also { scratchTl.set(it) }
+
     fun drawBackground(canvas: Canvas, project: Project) =
         drawBackground(canvas, project.background, project.backgroundVisible, project.backgroundOpacity, project.width, project.height)
 
     /** Reference photo of any frame (never part of exports). */
     fun drawBackground(canvas: Canvas, bmp: Bitmap?, visible: Boolean, opacity: Float, width: Int, height: Int) {
         if (bmp == null || bmp.isRecycled || !visible) return
-        val sc = scratchTl.get()!!
+        val sc = scratch()
         sc.bgPaint.alpha = (opacity * 255f).roundToInt().coerceIn(0, 255)
         sc.rect.set(0f, 0f, width.toFloat(), height.toFloat())
         canvas.drawBitmap(bmp, null, sc.rect, sc.bgPaint)
@@ -67,7 +69,7 @@ object Renderer {
      */
     fun drawOnion(canvas: Canvas, width: Int, height: Int, layers: List<Layer>, tint: Int, alpha: Int) {
         if (alpha <= 0) return
-        val sc = scratchTl.get()!!
+        val sc = scratch()
         sc.onionPaint.colorFilter = android.graphics.PorterDuffColorFilter(tint, android.graphics.PorterDuff.Mode.SRC_IN)
         sc.onionPaint.alpha = alpha.coerceIn(0, 255)
         val sv = canvas.saveLayer(0f, 0f, width.toFloat(), height.toFloat(), sc.onionPaint)
@@ -109,7 +111,7 @@ object Renderer {
         look: LookSettings = NO_LOOK,
         drawing: Int = 0,
     ) {
-        val sc = scratchTl.get()!!
+        val sc = scratch()
         val misreg = if (look.misregisterColour) Misregister.offset(look.seed) else null
         val paint = sc.paint
         val path = sc.path
@@ -277,13 +279,13 @@ object Renderer {
             val sc = canvas.save()
             if (usable) {
                 canvas.clipRect(0f, 0f, pw * s, ph * s)
-                canvas.drawBitmap(bmp!!, 0f, 0f, bmpPaint)
+                bmp?.let { canvas.drawBitmap(it, 0f, 0f, bmpPaint) }
                 canvas.scale(s, s)
                 if (live != null && liveIdx in 0 until k) {
                     val l = layers[liveIdx]
                     val alpha = (l.opacity * 255f).roundToInt().coerceIn(0, 255)
                     val sv = if (alpha < 255) canvas.saveLayerAlpha(0f, 0f, pw.toFloat(), ph.toFloat(), alpha) else -1
-                    val sk = scratchTl.get()!!
+                    val sk = scratch()
                     drawStroke(canvas, sk.paint, sk.path, live, Float.MAX_VALUE, look, drawing)
                     if (sv >= 0) canvas.restoreToCount(sv)
                 }
@@ -351,7 +353,7 @@ object Renderer {
             val st = l.strokes
             if (!l.visible || l.inkTexture != null || (l.opacity * 255f).roundToInt() < 255 || oldSize <= 0 || st.size <= oldSize) return false
             if (System.identityHashCode(st[oldSize - 1]).toLong() != sig[top + 4]) return false
-            val sc = scratchTl.get()!!
+            val sc = scratch()
             sc.paint.style = Paint.Style.STROKE
             bmpCanvas.setBitmap(bmp)
             bmpCanvas.save()
@@ -364,6 +366,8 @@ object Renderer {
         private fun swapSig() { val t = sig; sig = tmp; tmp = t }
 
         private fun ensureBitmap(w: Int, h: Int): Bitmap? {
+            // The 1.15x over-allocation below is intentional: reconfigure() can then grow in place during pinch zoom
+            // without reallocating a new bitmap on every scale step. Keep it.
             var b = bmp
             if (b != null && !b.isRecycled && b.allocationByteCount >= w * h * 4) {
                 b.reconfigure(w, h, Bitmap.Config.ARGB_8888)

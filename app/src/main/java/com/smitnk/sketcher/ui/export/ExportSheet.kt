@@ -274,7 +274,8 @@ fun ExportDialog(
                         FramesExportKind.PNG_SEQUENCE -> "One transparent PNG per frame, numbered frame_0001, frame_0002, ... in a folder named after the project"
                         FramesExportKind.GIF -> "Flipbook: each frame's finished drawing for 1/$framesFps s, looping, on paper"
                         FramesExportKind.VIDEO -> "Flipbook: each frame's finished drawing for 1/$framesFps s, paper background"
-                    } + ". For the draw-along time-lapse of the open frame choose Video or GIF.",
+                    } + (if (framesKind == FramesExportKind.GIF && framesFps > 50) " (GIF max 50 FPS)" else "") +
+                        ". For the draw-along time-lapse of the open frame choose Video or GIF.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

@@ -9,6 +9,7 @@ import android.graphics.RectF
 import android.graphics.RuntimeShader
 import android.graphics.Shader
 import android.os.Build
+import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.getValue
@@ -42,9 +43,52 @@ object ArrivalReveal {
         if (path != lastPath) { lastPath = path; Log.i(TAG, "REVEAL_PATH=$path") }
     }
 
-    private class Entry(val sig: Long) { @Volatile var bitmap: Bitmap? = null; var shader: Any? = null }
+    private class Entry(val sig: Long) { @Volatile var bitmap: Bitmap? = null; var shader: Any? = null; @Volatile var dead = false }
+
+    // Superseded/evicted arrival bitmaps may still be referenced by a recorded draw, so they are recycled only after a
+    // grace period (checked at the start of tryDraw), never immediately. All access under synchronized(cache).
+    private const val MAX_BYTES = 24 * 1024 * 1024
+    private const val RECYCLE_DELAY_MS = 1500L
+    private val retired = ArrayList<Pair<Bitmap, Long>>()
+
+    private fun retire(e: Entry) {
+        e.dead = true
+        val b = e.bitmap ?: return
+        e.bitmap = null
+        retired.add(b to SystemClock.uptimeMillis())
+    }
+
     private val cache = object : LinkedHashMap<Long, Entry>(8, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Long, Entry>?) = size > MAX_ENTRIES
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Long, Entry>?): Boolean {
+            val evict = size > MAX_ENTRIES
+            if (evict && eldest != null) retire(eldest.value)
+            return evict
+        }
+    }
+
+    /** Caller holds the cache lock. Evicts least-recently-used entries (never [keep]) until under the byte cap. */
+    private fun trimBytes(keep: Entry?) {
+        var total = 0L
+        for (v in cache.values) total += v.bitmap?.allocationByteCount ?: 0
+        if (total <= MAX_BYTES) return
+        val it = cache.values.iterator()
+        while (it.hasNext() && total > MAX_BYTES) {
+            val v = it.next()
+            if (v === keep) continue
+            total -= v.bitmap?.allocationByteCount ?: 0
+            retire(v); it.remove()
+        }
+    }
+
+    private fun recycleRetired() {
+        val now = SystemClock.uptimeMillis()
+        synchronized(cache) {
+            val it = retired.iterator()
+            while (it.hasNext()) {
+                val (b, t) = it.next()
+                if (now - t >= RECYCLE_DELAY_MS) { it.remove(); if (!b.isRecycled) b.recycle() }
+            }
+        }
     }
     private val pool = Executors.newSingleThreadExecutor { r -> Thread(r, "arrival-bake").apply { isDaemon = true } }
     private val rt = object : ThreadLocal<Holder>() { override fun initialValue() = Holder() }
@@ -71,16 +115,28 @@ object ArrivalReveal {
         }
         val total = layer.totalLength()
         if (total <= 0f) return false
+        recycleRetired()
         val sig = signature(layer, width, height)
         var e: Entry?
         synchronized(cache) {
             e = cache[layer.id]
             if (e == null || e!!.sig != sig) {
-                val ne = Entry(sig); cache[layer.id] = ne; e = ne
+                val ne = Entry(sig)
+                cache.put(layer.id, ne)?.let { retire(it) } // superseded bake: skipped if queued, bitmap recycled later
+                e = ne
                 val pts = ArrayList<FloatArray>(layer.strokes.size); val lens = FloatArray(layer.strokes.size)
                 for ((i, st) in layer.strokes.withIndex()) { pts.add(st.points); lens[i] = st.length }
                 val radius = max(1f, layer.revealWidthPx) / 2f
-                pool.execute { runCatching { ne.bitmap = bakeBitmap(width, height, pts, lens, radius) }.onFailure { Log.w(TAG, "bake failed", it) } }
+                pool.execute {
+                    if (ne.dead) return@execute // superseded before it started
+                    runCatching {
+                        val bmp = bakeBitmap(width, height, pts, lens, radius)
+                        synchronized(cache) {
+                            if (ne.dead) bmp.recycle() // superseded while baking; never handed to a draw
+                            else { ne.bitmap = bmp; trimBytes(ne) }
+                        }
+                    }.onFailure { Log.w(TAG, "bake failed", it) }
+                }
             }
         }
         val arrival = e!!.bitmap ?: run { notePath("cpu"); return false }
@@ -94,10 +150,10 @@ object ArrivalReveal {
         val gw = max(1, ceil(w * s).toInt()); val gh = max(1, ceil(h * s).toInt())
         val m = ArrivalBaker.bake(gw, gh, gw.toFloat() / w, pts, lens, radius)
         val px = IntArray(gw * gh)
-        val k = 65534f / m.total
+        val k = if (m.total > 0f) 65534f / m.total else 0f
         for (i in px.indices) {
             val a = m.data[i]
-            val q = if (a == ArrivalMap.NEVER) 65535 else (a * k).roundToInt().coerceIn(0, 65534)
+            val q = if (a == ArrivalMap.NEVER || a.isNaN() || k == 0f) 65535 else (a * k).roundToInt().coerceIn(0, 65534)
             px[i] = (255 shl 24) or ((q ushr 8) shl 16) or ((q and 255) shl 8)
         }
         return Bitmap.createBitmap(gw, gh, Bitmap.Config.ARGB_8888).also { it.setPixels(px, 0, gw, 0, 0, gw, gh) }

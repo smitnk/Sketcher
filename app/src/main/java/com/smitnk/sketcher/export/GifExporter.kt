@@ -30,6 +30,7 @@ object GifExporter {
         checkCancel: () -> Unit,
         look: LookSettings = LookSettings(),
     ): String? {
+        if (width <= 0 || height <= 0) return null
         val (w, h) = fitSize(width, height, MAX_LONG_SIDE, 1)
         val target = OutputTarget.create(context, false, exportFileName(baseName, "gif"), "image/gif") ?: return null
         val s = min(w.toFloat() / width, h.toFloat() / height)
@@ -107,6 +108,7 @@ object GifExporter {
     ): String? {
         if (frames.isEmpty()) return null
         val rate = fps.coerceIn(1, 60)
+        if (width <= 0 || height <= 0) return null
         val (w, h) = fitSize(width, height, MAX_LONG_SIDE, 1)
         val target = OutputTarget.create(context, false, exportFileName(baseName, "gif"), "image/gif") ?: return null
         val s = min(w.toFloat() / width, h.toFloat() / height)
@@ -131,11 +133,15 @@ object GifExporter {
         try {
             // One global palette from up to 8 evenly spaced frames (they share the paper and the ink colours).
             val sample = minOf(8, frames.size)
-            val joined = IntArray(w * h * sample)
+            val stride = 4 // every 4th pixel is plenty for a palette; cuts memory 4x
+            val per = (w * h + stride - 1) / stride
+            val joined = IntArray(per * sample)
             for (k in 0 until sample) {
                 checkCancel()
                 render(frames[(k.toLong() * frames.size / sample).toInt()])
-                System.arraycopy(pixels, 0, joined, k * w * h, w * h)
+                var j = k * per
+                var q = 0
+                while (q < w * h) { joined[j++] = pixels[q]; q += stride }
             }
             val palette = GifQuantizer.palette(joined)
             val lut = IntArray(32768) { -1 }
@@ -325,7 +331,7 @@ internal object GifQuantizer {
 }
 
 /** Variable-width GIF LZW writer (min code size 8) emitting data sub-blocks. */
-private class GifLzw(private val out: OutputStream) {
+internal class GifLzw(private val out: OutputStream) {
     private val block = ByteArray(255)
     private var blockLen = 0
     private var accum = 0
@@ -343,6 +349,14 @@ private class GifLzw(private val out: OutputStream) {
         accum = 0; accBits = 0; blockLen = 0
         hashKeys.fill(-1)
         emit(CLEAR)
+        if (idx.isEmpty()) {
+            emit(EOI)
+            if (accBits > 0) putByte(accum and 0xFF)
+            accum = 0; accBits = 0
+            flushBlock()
+            out.write(0)
+            return
+        }
         var ent = idx[0].toInt() and 0xFF
         for (i in 1 until idx.size) {
             val c = idx[i].toInt() and 0xFF

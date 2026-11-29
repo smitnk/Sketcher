@@ -7,6 +7,7 @@ import java.io.InterruptedIOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
+import kotlin.math.max
 
 /**
  * Tracks which line-art models are usable and downloads the optional ones into [dir].
@@ -53,10 +54,12 @@ class ModelManager(
         val s = spec(id) ?: throw IOException("unknown model $id")
         val url = s.downloadUrl ?: throw IOException("model $id is bundled")
         if (!dir.isDirectory && !dir.mkdirs()) throw IOException("cannot create $dir")
+        val want = s.sha256 ?: throw IOException("model $id has no pinned sha256")
         val dest = File(dir, s.fileName)
         val tmp = File(dir, s.fileName + ".part")
         tmp.delete()
         try {
+            if (!url.startsWith("https://")) throw IOException("insecure URL for $id")
             val conn = URL(url).openConnection()
             conn.connectTimeout = CONNECT_TIMEOUT_MS
             conn.readTimeout = READ_TIMEOUT_MS
@@ -66,7 +69,10 @@ class ModelManager(
                 val code = conn.responseCode
                 if (code != HttpURLConnection.HTTP_OK) throw IOException("HTTP $code for $url")
             }
+            if (conn.url.protocol != "https") throw IOException("download redirected to non-https")
             val total = conn.contentLengthLong.takeIf { it > 0 } ?: (s.sizeBytes ?: -1L)
+            val cap = s.sizeBytes?.let { max((it * 1.15).toLong(), it + 1_048_576L) } ?: MAX_UNKNOWN_BYTES
+            if (conn.contentLengthLong > cap) throw IOException("download larger than expected")
             var done = 0L
             onProgress(0L, total)
             conn.getInputStream().use { input ->
@@ -81,15 +87,14 @@ class ModelManager(
                         if (n < 0) break
                         out.write(buf, 0, n)
                         done += n
+                        if (done > cap) throw IOException("download exceeds size cap")
                         if (done - lastReport >= 256 * 1024) { lastReport = done; onProgress(done, total) }
                     }
                 }
             }
             if (done == 0L) throw IOException("empty download")
-            s.sha256?.let { want ->
-                val got = sha256Hex(tmp)
-                if (!got.equals(want, ignoreCase = true)) throw IOException("sha256 mismatch (got $got)")
-            }
+            val got = sha256Hex(tmp)
+            if (!got.equals(want, ignoreCase = true)) throw IOException("sha256 mismatch (got $got)")
             if (dest.exists() && !dest.delete()) throw IOException("cannot replace $dest")
             if (!tmp.renameTo(dest)) throw IOException("cannot move download into place")
             onProgress(done, if (total > 0) total else done)
@@ -110,6 +115,7 @@ class ModelManager(
     companion object {
         const val CONNECT_TIMEOUT_MS = 15_000
         const val READ_TIMEOUT_MS = 15_000
+        private const val MAX_UNKNOWN_BYTES = 512L * 1024 * 1024
 
         fun sha256Hex(f: File): String {
             val md = MessageDigest.getInstance("SHA-256")

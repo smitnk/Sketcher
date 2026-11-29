@@ -290,7 +290,8 @@ private fun FrameThumb(
 ) {
     val scheme = MaterialTheme.colorScheme
     // Re-render when the frame's drawing changes; the open frame waits a moment so a stroke in progress is not repainted.
-    val sig = frame.contentSignature(withPhoto = true)
+    // derivedStateOf: still observes the frame's state, but only recomposes this thumb when the signature value changes.
+    val sig by remember(frame) { androidx.compose.runtime.derivedStateOf { frame.contentSignature(withPhoto = true) } }
     LaunchedEffect(sig, canvasW, canvasH) {
         if (selected && frame.thumbnail != null) delay(300)
         FrameThumbs.refresh(frame, canvasW, canvasH)

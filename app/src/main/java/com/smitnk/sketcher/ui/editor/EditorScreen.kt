@@ -184,7 +184,7 @@ fun EditorScreen(
             var last = withFrameNanos { it }
             while (anim.playing) {
                 val now = withFrameNanos { it }
-                anim.advance((now - last) / 1_000_000_000f)
+                anim.advance(((now - last) / 1_000_000_000f).coerceIn(0f, 0.1f))
                 last = now
             }
         }
@@ -198,7 +198,7 @@ fun EditorScreen(
             while (vm.flipbookPlaying) {
                 val now = withFrameNanos { it }
                 clock.fps = vm.flipbookFps
-                vm.flipbookAdvance(clock.advance((now - last) / 1_000_000_000f))
+                vm.flipbookAdvance(clock.advance(((now - last) / 1_000_000_000f).coerceIn(0f, 0.1f)))
                 last = now
             }
         }

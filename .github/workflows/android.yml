@@ -27,6 +27,8 @@ jobs:
           set -o pipefail
           mkdir -p out
           gradle assembleDebug assembleDebugAndroidTest testDebugUnitTest --stacktrace 2>&1 | tee out/build.log
+      - name: Build release APK (R8 check)
+        run: gradle assembleRelease --stacktrace
       - name: Collect reports
         if: always()
         run: |

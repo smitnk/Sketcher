@@ -128,10 +128,12 @@ class ProjectRepository(context: Context) : ProjectStore {
         dirs.mapNotNull { d ->
             val proj = File(d, "project.skch")
             if (!proj.exists()) return@mapNotNull null
-            val nameFile = File(d, "name.txt")
-            val name = if (nameFile.exists()) nameFile.readText() else "Untitled"
-            val thumb = File(d, "thumb.png")
-            ProjectMeta(d.name, name, proj.lastModified(), if (thumb.exists()) thumb.absolutePath else null)
+            runCatching {
+                val nameFile = File(d, "name.txt")
+                val name = if (nameFile.exists()) nameFile.readText().ifBlank { "Untitled" } else "Untitled"
+                val thumb = File(d, "thumb.png")
+                ProjectMeta(d.name, name, proj.lastModified(), if (thumb.exists()) thumb.absolutePath else null)
+            }.getOrElse { ProjectMeta(d.name, "Untitled", 0L, null) }
         }.sortedByDescending { it.updatedAt }
     }
 
@@ -161,14 +163,16 @@ class ProjectRepository(context: Context) : ProjectStore {
     }
 
     private fun writeThumb(d: File, s: ProjectSnapshot, source: Bitmap?) {
+        var bmp: Bitmap? = null
         try {
-            val f0 = s.frames.first() // the first frame is the project's cover
+            val f0 = s.frames.firstOrNull() ?: return // the first frame is the project's cover
             val photo = f0.source ?: if (s.currentFrameIndex == 0) source else null
             val scale = 360f / max(s.width, s.height).coerceAtLeast(1)
             val tw = max(1, (s.width * scale).roundToInt())
             val th = max(1, (s.height * scale).roundToInt())
-            val bmp = Bitmap.createBitmap(tw, th, Bitmap.Config.ARGB_8888)
-            val c = Canvas(bmp)
+            val b = Bitmap.createBitmap(tw, th, Bitmap.Config.ARGB_8888)
+            bmp = b
+            val c = Canvas(b)
             c.drawColor(Color.WHITE)
             c.scale(scale, scale)
             if (photo != null && !photo.isRecycled && f0.backgroundVisible) {
@@ -193,10 +197,13 @@ class ProjectRepository(context: Context) : ProjectStore {
                 }
             }
             Renderer.drawLayers(c, s.width, s.height, layers)
-            FileOutputStream(File(d, "thumb.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
-            bmp.recycle()
+            val tmp = File(d, "thumb.png.tmp")
+            FileOutputStream(tmp).use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            moveReplace(tmp, File(d, "thumb.png"))
         } catch (e: Throwable) {
             // thumbnail is best-effort
+        } finally {
+            bmp?.recycle()
         }
     }
 }

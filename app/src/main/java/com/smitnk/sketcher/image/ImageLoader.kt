@@ -17,10 +17,18 @@ object ImageLoader {
         val decoded = context.assets.open(name).use { BitmapFactory.decodeStream(it) }
         if (decoded == null) null else {
             val scale = minOf(1f, maxSide.toFloat() / max(decoded.width, decoded.height))
-            if (scale < 1f) Bitmap.createScaledBitmap(
-                decoded, (decoded.width * scale).toInt().coerceAtLeast(1),
-                (decoded.height * scale).toInt().coerceAtLeast(1), true,
-            ) else decoded
+            if (scale < 1f) {
+                var result: Bitmap? = null
+                try {
+                    result = Bitmap.createScaledBitmap(
+                        decoded, (decoded.width * scale).toInt().coerceAtLeast(1),
+                        (decoded.height * scale).toInt().coerceAtLeast(1), true,
+                    )
+                    result
+                } finally {
+                    if (result !== decoded) decoded.recycle()
+                }
+            } else decoded
         }
     } catch (e: Exception) {
         null
@@ -67,7 +75,15 @@ object ImageLoader {
             }
             if (scale < 1f) matrix.postScale(scale, scale)
             if (matrix.isIdentity) decoded
-            else Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true)
+            else {
+                var result: Bitmap? = null
+                try {
+                    result = Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true)
+                    result
+                } finally {
+                    if (result !== decoded) decoded.recycle()
+                }
+            }
         } catch (e: Exception) {
             null
         }

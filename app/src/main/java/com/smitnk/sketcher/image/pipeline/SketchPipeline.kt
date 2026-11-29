@@ -96,9 +96,10 @@ object SketchPipeline {
         var aiStrokes: List<Stroke>? = null
         var fusedInk = false
         fun runAi() {
+            val m = model ?: run { source = LineSource.CLASSIC; return }
             progress("Running AI line-art model", 0.10f)
             try {
-                val r = runModelOnSubject(argb, w, h, pw, ph, sub, bgMask, settings, model!!, tm)
+                val r = runModelOnSubject(argb, w, h, pw, ph, sub, bgMask, settings, m, tm)
                 ink = r.first
                 aiStrokes = r.second
                 source = LineSource.AI
@@ -215,10 +216,11 @@ object SketchPipeline {
             )
             outline = tm.time("vectorize") { StrokeGenerator.generateBlocking(px, pw, ph, gs).outline }
         } else if (aiStrokes != null) {
-            outline = aiStrokes!!
+            outline = aiStrokes
         } else {
             progress("Vectorising lines", 0.40f)
-            outline = tm.time("vectorize") { LineArtVectorizer.vectorize(ink!!, pw, ph, cleanDetail(settings, settings.detail), lineWidth, settings.maxStrokes) }
+            val inkMap = ink ?: FloatArray(pw * ph)
+            outline = tm.time("vectorize") { LineArtVectorizer.vectorize(inkMap, pw, ph, cleanDetail(settings, settings.detail), lineWidth, settings.maxStrokes) }
         }
         // never keep junk in the backdrop or a frame drawn around the image edge
         outline = dropBackgroundStrokes(outline, pw, ph, bgMask)
@@ -254,10 +256,11 @@ object SketchPipeline {
         // Pencil reveal: keep the exact ink raster; the strokes become reveal paths (+ coverage strokes for dropped ink).
         var inkArgb: IntArray? = null
         var revealWidth = 0f
-        val usesInk = (source == LineSource.AI || source == LineSource.CARTOON || classicInk) && ink != null
+        val finalInk = ink
+        val usesInk = (source == LineSource.AI || source == LineSource.CARTOON || classicInk) && finalInk != null
         if (settings.outlineStyle == OutlineStyle.PENCIL_REVEAL && usesInk && !(settings.colourFill && source != LineSource.CARTOON && !classicInk)) {
             progress("Pencil texture", 0.95f)
-            val vis = inkVisibility(ink!!, pw, ph, sub, bgMask, normalised = source == LineSource.AI || fusedInk || classicNormalised)
+            val vis = inkVisibility(finalInk ?: FloatArray(pw * ph), pw, ph, sub, bgMask, normalised = source == LineSource.AI || fusedInk || classicNormalised)
             val r = revealRadius(settings.lineWidth, pw, ph)
             val base = outline
             val cover = tm.time("coverage") { InkCoverage.coverageStrokes(vis, pw, ph, base, r, COVER_THRESHOLD, settings.lineWidth) }
@@ -272,7 +275,7 @@ object SketchPipeline {
         // ink it left uncovered so faces survive; the same normalised ink drives both styles.
         if (settings.outlineStyle == OutlineStyle.CLEAN_VECTOR && usesInk) {
             progress("Face detail", 0.95f)
-            val vis = inkVisibility(ink!!, pw, ph, sub, bgMask, normalised = source == LineSource.AI || fusedInk || classicNormalised)
+            val vis = inkVisibility(finalInk ?: FloatArray(pw * ph), pw, ph, sub, bgMask, normalised = source == LineSource.AI || fusedInk || classicNormalised)
             val base = outline
             val r = CLEAN_COVER_RADIUS * settings.lineWidth * (max(pw, ph) / 1024f).coerceIn(0.6f, 2.2f)
             val cover = tm.time("coverage") { InkCoverage.coverageStrokes(vis, pw, ph, base, r, CLEAN_COVER_THRESHOLD, settings.lineWidth * 0.6f) }
@@ -318,7 +321,7 @@ object SketchPipeline {
         val n = w * h
         val useInk = ink != null && ink.size == n
         val mask = BooleanArray(n) {
-            if (useInk) ink!![it] > 0.5f else {
+            if (ink != null && useInk) ink[it] > 0.5f else {
                 val c = argb[it]
                 ((c shr 16) and 255) * 299 + ((c shr 8) and 255) * 587 + (c and 255) * 114 < 80_000
             }

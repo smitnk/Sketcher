@@ -143,6 +143,10 @@ object VideoExporter {
         checkCancel: () -> Unit,
         look: LookSettings = LookSettings(),
     ): String? {
+        if (width <= 0 || height <= 0) {
+            android.util.Log.w("VideoExporter", "invalid size ${width}x$height")
+            return null
+        }
         val (outW, outH) = fitSize(width, height, MAX_LONG_SIDE, 16)
         val lookFrame = LookFrame(outW, outH, look)
         val target = OutputTarget.create(context, true, exportFileName(baseName, "mp4"), "video/mp4") ?: return null
@@ -190,9 +194,11 @@ object VideoExporter {
                         if (!endOfStream) return
                         if (++idle > 1000) throw IOException("Video encoder timed out")
                     } else if (idx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                        track = mux.addTrack(enc.outputFormat)
-                        mux.start()
-                        muxerStarted = true
+                        if (!muxerStarted) {
+                            track = mux.addTrack(enc.outputFormat)
+                            mux.start()
+                            muxerStarted = true
+                        }
                     } else if (idx >= 0) {
                         idle = 0
                         val buf = enc.getOutputBuffer(idx)
@@ -251,7 +257,12 @@ object VideoExporter {
             try { muxer?.release() } catch (e: Exception) { }
             try { pfd?.close() } catch (e: Exception) { }
             lookFrame.release()
-            if (ok) target.commit() else target.abort()
+            if (ok) {
+                val committed = runCatching { target.commit() }.isSuccess
+                if (!committed) { ok = false; target.abort() }
+            } else {
+                target.abort()
+            }
         }
         return if (ok) target.displayPath else null
     }
@@ -273,6 +284,10 @@ object VideoExporter {
     ): String? {
         if (frames.isEmpty()) return null
         val rate = fps.coerceIn(1, 60)
+        if (width <= 0 || height <= 0) {
+            android.util.Log.w("VideoExporter", "invalid size ${width}x$height")
+            return null
+        }
         val (outW, outH) = fitSize(width, height, MAX_LONG_SIDE, 16)
         val lookFrame = LookFrame(outW, outH, look)
         val target = OutputTarget.create(context, true, exportFileName(baseName, "mp4"), "video/mp4") ?: return null
@@ -320,9 +335,11 @@ object VideoExporter {
                         if (!endOfStream) return
                         if (++idle > 1000) throw IOException("Video encoder timed out")
                     } else if (idx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
-                        track = mux.addTrack(enc.outputFormat)
-                        mux.start()
-                        muxerStarted = true
+                        if (!muxerStarted) {
+                            track = mux.addTrack(enc.outputFormat)
+                            mux.start()
+                            muxerStarted = true
+                        }
                     } else if (idx >= 0) {
                         idle = 0
                         val buf = enc.getOutputBuffer(idx)
@@ -379,7 +396,12 @@ object VideoExporter {
             try { muxer?.release() } catch (e: Exception) { }
             try { pfd?.close() } catch (e: Exception) { }
             lookFrame.release()
-            if (ok) target.commit() else target.abort()
+            if (ok) {
+                val committed = runCatching { target.commit() }.isSuccess
+                if (!committed) { ok = false; target.abort() }
+            } else {
+                target.abort()
+            }
         }
         return if (ok) target.displayPath else null
     }

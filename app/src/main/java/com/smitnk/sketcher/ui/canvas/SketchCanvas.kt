@@ -117,6 +117,7 @@ fun SketchCanvas(
                         slopPx,
                     ).first
                     var session: StrokeSession? = null
+                    var latestEventUptime = down.uptimeMillis
 
                     fun perform(action: GestureAction, x: Float, y: Float) {
                         when (action) {
@@ -149,8 +150,8 @@ fun SketchCanvas(
                         do {
                             val pending = gesture as? Gesture.Pending
                             val event = if (pending != null) {
-                                val wait = GestureReducer.COMMIT_DELAY_MS - (down.uptimeMillis - pending.downTimeMs)
-                                withTimeoutOrNull(wait.coerceAtLeast(1L)) { awaitPointerEvent() }
+                                val wait = GestureReducer.COMMIT_DELAY_MS - (latestEventUptime - pending.downTimeMs)
+                                withTimeoutOrNull(wait.coerceAtLeast(0L)) { awaitPointerEvent() }
                             } else {
                                 awaitPointerEvent()
                             }
@@ -170,6 +171,7 @@ fun SketchCanvas(
                                 ?: event.changes.firstOrNull { it.pressed }
                             val pos = primary?.position ?: down.position
                             val time = event.changes.firstOrNull()?.uptimeMillis ?: down.uptimeMillis
+                            latestEventUptime = maxOf(latestEventUptime, time)
                             val (g, action) = GestureReducer.reduce(
                                 gesture,
                                 GestureEvent.Move(pressed, pos.x, pos.y, time),

@@ -10,6 +10,7 @@ import android.util.Log
 import com.smitnk.sketcher.image.models.ModelSpec
 import com.smitnk.sketcher.image.models.ModelSpecs
 import java.io.File
+import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer
@@ -79,8 +80,9 @@ class OnnxLineArtModel(
 
     private val appContext = context.applicationContext
     private val prefs = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-    private var env: OrtEnvironment? = null
-    private var session: OrtSession? = null
+    // Mutated only under the global engine lock (or the breaker's synchronized block); @Volatile for the unlocked peeks.
+    @Volatile private var env: OrtEnvironment? = null
+    @Volatile private var session: OrtSession? = null
     private val failedAtRuntime = EnumSet.noneOf(Accel::class.java)
     @Volatile private var runOptions: OrtSession.RunOptions? = null
     @Volatile private var closed = false
@@ -213,12 +215,24 @@ class OnnxLineArtModel(
             }
             return when {
                 modelFile != null -> e.createSession(modelFile.absolutePath, opts)
-                spec.assetPath != null -> e.createSession(appContext.assets.open(spec.assetPath).use { it.readBytes() }, opts)
+                spec.assetPath != null -> e.createSession(assetFile(spec.assetPath).absolutePath, opts)
                 else -> throw IllegalStateException("model ${spec.id} has no file")
             }
         } finally {
             opts.close()
         }
+    }
+
+    /** Copies a bundled asset once to noBackupFilesDir (skipped when a same-size copy exists) so ORT can mmap it. */
+    private fun assetFile(assetPath: String): File {
+        val dir = File(appContext.noBackupFilesDir, "bundled_models").also { it.mkdirs() }
+        val dest = File(dir, spec.fileName)
+        val size = appContext.assets.openFd(assetPath).use { it.length }
+        if (dest.isFile && dest.length() == size) return dest
+        val tmp = File(dir, spec.fileName + ".tmp")
+        appContext.assets.open(assetPath).use { i -> tmp.outputStream().use { o -> i.copyTo(o) } }
+        if (!tmp.renameTo(dest)) { tmp.delete(); throw IOException("cannot stage $assetPath") }
+        return dest
     }
 
     private fun chain(skipNnapi: Boolean): List<Accel> {
@@ -352,8 +366,9 @@ class OnnxLineArtModel(
                     val (env, session) = ensureSession(epoch)
                     val name = session.inputNames.iterator().next()
                     val side = max(64, spec.sizeMultiple)
-                    val buf = ByteBuffer.allocateDirect(3 * side * side * 4).order(ByteOrder.nativeOrder()).asFloatBuffer()
-                    OnnxTensor.createTensor(env, buf, longArrayOf(1, 3, side.toLong(), side.toLong())).use { t ->
+                    val ch = if (spec.grayPlusSobel) 2 else 3
+                    val buf = ByteBuffer.allocateDirect(ch * side * side * 4).order(ByteOrder.nativeOrder()).asFloatBuffer()
+                    OnnxTensor.createTensor(env, buf, longArrayOf(1, ch.toLong(), side.toLong(), side.toLong())).use { t ->
                         session.run(mapOf(name to t)).close()
                     }
                 }

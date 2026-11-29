@@ -158,7 +158,8 @@ object ColorStrokeGenerator {
         }
         val n0 = compArea.size
         val keep = BooleanArray(n0) { compArea[it] >= minArea }
-        if (keep.none { it }) keep[compArea.indices.maxByOrNull { compArea[it] }!!] = true
+        if (n0 == 0) return emptyList()
+        if (keep.none { it }) compArea.indices.maxByOrNull { compArea[it] }?.let { keep[it] = true }
         var pass = 0
         while (pass++ < 40) {
             var missing = 0
@@ -280,7 +281,7 @@ object ColorStrokeGenerator {
         val pts = FloatArraySink()
         val tmp = FloatArray(3)
         for (c in order) {
-            val list = perComp[c]!!
+            val list = perComp[c] ?: continue
             for (pi in list.indices) {
                 if (used[list[pi]]) continue
                 pts.clear()

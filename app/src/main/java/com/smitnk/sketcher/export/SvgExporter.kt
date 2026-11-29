@@ -29,8 +29,17 @@ object SvgExporter {
         layers: List<Layer>,
         fills: Map<Long, FillData> = emptyMap(),
         rasterPng: (Layer) -> ByteArray? = { layerPng(width, height, it) },
-    ): String {
-        val sb = StringBuilder()
+    ): String = java.io.StringWriter().also { write(it, width, height, layers, fills, rasterPng) }.toString()
+
+    /** Streams the SVG to [sb] (see [build]). */
+    fun write(
+        sb: Appendable,
+        width: Int,
+        height: Int,
+        layers: List<Layer>,
+        fills: Map<Long, FillData> = emptyMap(),
+        rasterPng: (Layer) -> ByteArray? = { layerPng(width, height, it) },
+    ) {
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
         sb.append("<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" ")
             .append("width=\"$width\" height=\"$height\" viewBox=\"0 0 $width $height\">\n")
@@ -66,13 +75,25 @@ object SvgExporter {
                     }
                 else -> rasterPng(layer)?.let { png ->
                     sb.append("<image x=\"0\" y=\"0\" width=\"$width\" height=\"$height\" xlink:href=\"data:image/png;base64,")
-                        .append(Base64.getEncoder().encodeToString(png)).append("\"/>\n")
+                    appendBase64(sb, png)
+                    sb.append("\"/>\n")
                 }
             }
             sb.append("</g>\n")
         }
         sb.append("</svg>\n")
-        return sb.toString()
+    }
+
+    /** Base64 in slices (multiple of 3 bytes, so no padding mid-stream) to avoid one huge String. */
+    private fun appendBase64(sb: Appendable, data: ByteArray) {
+        val enc = Base64.getEncoder()
+        val step = 3 * 16384
+        var i = 0
+        while (i < data.size) {
+            val end = minOf(data.size, i + step)
+            sb.append(enc.encodeToString(data.copyOfRange(i, end)))
+            i = end
+        }
     }
 
     /**
@@ -88,12 +109,16 @@ object SvgExporter {
         baseName: String,
     ): ExportResult {
         val reason = try {
-            val svg = build(width, height, layers, fills).toByteArray(Charsets.UTF_8)
             val target = OutputTarget.create(context, false, exportFileName(baseName, ExportFormat.SVG.extension), ExportFormat.SVG.mime)
                 ?: throw IllegalStateException("cannot create output file")
             var ok = false
             try {
-                target.openStream()?.use { it.write(svg); ok = true }
+                target.openStream()?.let { os ->
+                    java.io.BufferedWriter(java.io.OutputStreamWriter(os, Charsets.UTF_8), 1 shl 16).use { w ->
+                        write(w, width, height, layers, fills)
+                    }
+                    ok = true
+                }
             } finally {
                 if (ok) target.commit() else target.abort()
             }
@@ -125,7 +150,7 @@ object SvgExporter {
         }
     }
 
-    private fun alphaAttr(sb: StringBuilder, name: String, a: Float) {
+    private fun alphaAttr(sb: Appendable, name: String, a: Float) {
         if (a < 1f) sb.append(' ').append(name).append("=\"").append(VectorTrace.f(a.toDouble())).append('"')
     }
 

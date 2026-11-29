@@ -485,9 +485,23 @@ class SketchViewModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** One bounded worker (queue 16) so model closes never spawn a thread each; daemon so it never blocks exit. */
+    private val modelCloser = java.util.concurrent.ThreadPoolExecutor(
+        1, 1, 30L, java.util.concurrent.TimeUnit.SECONDS,
+        java.util.concurrent.LinkedBlockingQueue(16),
+        { r -> Thread(r, "model-close").apply { isDaemon = true } },
+        java.util.concurrent.ThreadPoolExecutor.CallerRunsPolicy(),
+    ).apply { allowCoreThreadTimeOut(true) }
+
     private fun closeInBackground(m: OnnxLineArtModel?) {
         // close() is terminal and bounded (waits <= 10 s, then trips the breaker); never block the main thread on it.
-        if (m != null) Thread({ try { m.close() } catch (e: Throwable) { android.util.Log.w("SketcherModel", "close failed", e) } }, "model-close").start()
+        if (m != null) {
+            try {
+                modelCloser.execute { try { m.close() } catch (e: Throwable) { android.util.Log.w("SketcherModel", "close failed", e) } }
+            } catch (e: java.util.concurrent.RejectedExecutionException) {
+                android.util.Log.w("SketcherModel", "close rejected", e)
+            }
+        }
     }
 
     private fun buildModel(): OnnxLineArtModel {
@@ -729,6 +743,10 @@ class SketchViewModel(private val app: Application) : AndroidViewModel(app) {
         runFallback = null
         retiredModels.forEach { closeInBackground(it) }
         retiredModels.clear()
+        // The final save already holds its own snapshot; drop our references (not recycled: the saver may still read them).
+        sourceThumbnail = null
+        sourceBitmap = null
+        project.background = null
         super.onCleared()
     }
 
@@ -1076,7 +1094,7 @@ class SketchViewModel(private val app: Application) : AndroidViewModel(app) {
         val token = session.beginLoad() // editing is blocked until Ready; a newer open/reset makes this one stale
         viewModelScope.launch {
             if (!session.flush()) toast("Could not save the previous project yet; will keep retrying")
-            val loaded = repo.load(id)
+            val loaded = try { repo.load(id) } catch (e: CancellationException) { throw e } catch (t: Throwable) { null }
             val name = if (loaded != null) repo.list().firstOrNull { it.id == id }?.name ?: DEFAULT_PROJECT_NAME else null
             if (!session.isCurrentLoad(token)) return@launch // stale: something newer won
             if (loaded == null) {
@@ -1097,8 +1115,8 @@ class SketchViewModel(private val app: Application) : AndroidViewModel(app) {
             sourceThumbnail = loaded.source?.let { makeThumbnail(it) }
             if (snap.animationSeconds > 0f) anim.durationSec = snap.animationSeconds
             hasProject = true
-            session.completeLoad(token, id, name!!)
-            projectName = name
+            session.completeLoad(token, id, name ?: DEFAULT_PROJECT_NAME)
+            projectName = name ?: DEFAULT_PROJECT_NAME
             dirty = false
             lastFingerprint = layerFingerprint()
             anim.showFinished()

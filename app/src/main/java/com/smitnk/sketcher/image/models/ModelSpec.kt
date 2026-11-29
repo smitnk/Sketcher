@@ -16,8 +16,8 @@ enum class InkPolarity { INK_IS_LOW, INK_IS_HIGH }
 /**
  * One line-art ONNX model and the exact pre/post-processing it needs.
  * Exactly one of [assetPath] (bundled) or [downloadUrl] must be set.
- * [sha256] (lower/upper hex) is verified after download when present; [sizeBytes] is only
- * an estimate for progress UI when the server sends no Content-Length.
+ * [sha256] (hex) is mandatory for every downloadable spec and verified after download; [sizeBytes] is the exact
+ * size, used for progress UI and as the basis of the download byte cap.
  */
 data class ModelSpec(
     val id: String,
@@ -50,9 +50,12 @@ data class ModelSpec(
     init {
         require(sizeMultiple > 0) { "sizeMultiple" }
         require((assetPath != null) != (downloadUrl != null)) { "exactly one of assetPath/downloadUrl" }
+        require(downloadUrl == null || (sha256 != null && SHA256_RE.matches(sha256))) { "downloadable model needs a sha256" }
     }
 
     val isBundled: Boolean get() = assetPath != null
+
+    private companion object { val SHA256_RE = Regex("[0-9a-fA-F]{64}") }
 
     /** Model input = byte * [inputScale] + [inputOffset]. */
     val inputScale: Float get() = if (inputNorm == InputNorm.ZERO_ONE) 1f / 255f else 1f / 127.5f
@@ -119,6 +122,7 @@ object ModelSpecs {
         inputNorm = InputNorm.ZERO_ONE, outputRange = OutputRange.ZERO_ONE,
         inkPolarity = InkPolarity.INK_IS_LOW, sizeMultiple = 8,
         downloadUrl = "$BASE/lineart_realistic_fp16.onnx",
+        sha256 = "8f55ccc1a8763d4a56886178be7e52ec601046eb5a4bc84fe39e991a8541d6ff", sizeBytes = 8641428L,
         fp16 = true,
     )
     val COARSE = ModelSpec(
@@ -128,6 +132,7 @@ object ModelSpecs {
         inputNorm = InputNorm.ZERO_ONE, outputRange = OutputRange.ZERO_ONE,
         inkPolarity = InkPolarity.INK_IS_LOW, sizeMultiple = 8,
         downloadUrl = "$BASE/lineart_coarse_fp16.onnx",
+        sha256 = "a15e24bb799a452c79738c56bc14b5de4feaa3dca7878545acfccd9c23c7af60", sizeBytes = 8641428L,
         fp16 = true,
     )
     val ANIME = ModelSpec(
@@ -137,6 +142,7 @@ object ModelSpecs {
         inputNorm = InputNorm.MINUS_ONE_ONE, outputRange = OutputRange.MINUS_ONE_ONE,
         inkPolarity = InkPolarity.INK_IS_LOW, sizeMultiple = 256,
         downloadUrl = "https://github.com/smitnk/Sketcher/releases/download/models-v1/lineart_anime_fp16.onnx",
+        sha256 = "e5ec2d9d9b680bc495a6e1c25f20dcba810c38cc8dee56b95d70decb983e9cbd", sizeBytes = 108869804L,
         fp16 = true, maxPixels = 512 * 768,
     )
 
@@ -162,7 +168,8 @@ object ModelSpecs {
         fileName = "mteed.onnx",
         inputNorm = InputNorm.ZERO_ONE, outputRange = OutputRange.ZERO_ONE,
         inkPolarity = InkPolarity.INK_IS_HIGH, sizeMultiple = 8,
-        downloadUrl = "$BASE/mteed.onnx", sizeBytes = 250_000L,
+        downloadUrl = "$BASE/mteed.onnx",
+        sha256 = "b382cb9ab9c14efd6b26c49d5ac07d1e7047b6ed57db04c1a96ed5d83de000d4", sizeBytes = 249_862L,
         maxPixels = 1024 * 1024, fast = true, licence = "OpenRAIL++ (TheMistoAI/MistoLine)",
     )
 
@@ -177,7 +184,8 @@ object ModelSpecs {
         inputNorm = InputNorm.MINUS_ONE_ONE, outputRange = OutputRange.MINUS_ONE_ONE,
         inkPolarity = InkPolarity.INK_IS_LOW, sizeMultiple = 256,
         downloadUrl = "https://github.com/smitnk/Sketcher/releases/download/models-v1/anime2sketch_improved_fp16.onnx",
-        sizeBytes = 96_114_890L,
+        sha256 = "22a3679c571f1570770544d75261dcbe1dc84b56862ecf2a725fb88080203cd3",
+        sizeBytes = 96_174_509L,
         fp16 = true, maxPixels = 768 * 768, cartoon = true, licence = "MIT (Mukosame/Anime2Sketch)",
     )
 
