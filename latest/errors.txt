@@ -1,6 +1,4 @@
-ModelManagerTest > shaMatchAccepted FAILED
-ModelManagerTest > shaMismatchFailsAndLeavesNothing FAILED
 ModelManagerTest > cancelRemovesTemp FAILED
 ModelManagerTest > downloadWritesFileReportsProgressAndDeletes FAILED
 > Task :app:testDebugUnitTest FAILED
-BUILD FAILED in 1m 17s
+BUILD FAILED in 1m 38s
