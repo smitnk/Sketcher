@@ -1,0 +1,4 @@
+--------- beginning of main
+11-29 13:18:39.435  6776  6776 I SketcherGen: GEN_DONE ms=12780 outline=574 shading=0 fill=0 size=516x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+11-29 13:18:40.989  6776  6801 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/beard_coarse_ai_pencil
+11-29 13:19:00.758  6776  6776 I SketcherGen: ANIM_END progress=1.0 revealedFraction=1.0
