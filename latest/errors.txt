@@ -1,3 +1,6 @@
-e: file:///home/runner/work/Sketcher/Sketcher/app/src/main/java/com/smitnk/sketcher/image/pipeline/SketchPipeline.kt:226:41 Argument type mismatch: actual type is 'kotlin.collections.List<com.smitnk.sketcher.image.Stroke>?', but 'kotlin.collections.List<com.smitnk.sketcher.image.Stroke>' was expected.
-> Task :app:compileDebugKotlin FAILED
-BUILD FAILED in 59s
+ModelManagerTest > shaMatchAccepted FAILED
+ModelManagerTest > shaMismatchFailsAndLeavesNothing FAILED
+ModelManagerTest > cancelRemovesTemp FAILED
+ModelManagerTest > downloadWritesFileReportsProgressAndDeletes FAILED
+> Task :app:testDebugUnitTest FAILED
+BUILD FAILED in 1m 17s
