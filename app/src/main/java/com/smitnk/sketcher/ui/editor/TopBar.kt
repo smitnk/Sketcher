@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Palette
@@ -156,6 +157,9 @@ fun TopBar(
                     }
                 }
             }
+            IconButton(onClick = onStyle, modifier = Modifier.size(btnW, 48.dp).semantics { text = AnnotatedString("Style") }) {
+                Icon(Icons.Default.Palette, contentDescription = "Style")
+            }
             IconButton(onClick = onExport, modifier = Modifier.size(btnW, 48.dp).semantics { text = AnnotatedString("Export") }) {
                 Icon(Icons.Default.FileDownload, contentDescription = "Export", tint = StudioTerracotta)
             }
@@ -216,7 +220,7 @@ private fun OverflowMenu(
     }
     DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
         DropdownMenuItem(
-            text = { Text("Style") },
+            text = { Text("Style options") },
             leadingIcon = { Icon(Icons.Default.Palette, contentDescription = null) },
             onClick = { open = false; onStyle() },
         )
