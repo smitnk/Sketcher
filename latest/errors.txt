@@ -1,4 +1,1 @@
-e: file:///home/runner/work/Sketcher/Sketcher/app/src/main/java/com/smitnk/sketcher/ui/editor/TopBar.kt:12:43 Unresolved reference 'matchParentSize'.
-e: file:///home/runner/work/Sketcher/Sketcher/app/src/main/java/com/smitnk/sketcher/ui/home/HomeScreen.kt:111:22 @Composable invocations can only happen from the context of a @Composable function
-> Task :app:compileDebugKotlin FAILED
-BUILD FAILED in 52s
+BUILD SUCCESSFUL in 1m 21s
