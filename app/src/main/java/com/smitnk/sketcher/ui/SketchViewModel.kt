@@ -1782,6 +1782,9 @@ class SketchViewModel(private val app: Application) : AndroidViewModel(app) {
                 refreshMlStatus()
                 runFallbackReason?.let { fallbackReason = it }
                 applyDrawing(drawing, scaledBg)
+                if (SketchPipeline.lastFallbackReason != null) {
+                    toast(if (SketchPipeline.lastFallbackWasTimeout) "AI was too slow \u2014 used Classic lines. Try a smaller size." else "AI failed \u2014 used Classic lines.")
+                }
                 android.util.Log.i(
                     "SketcherGen",
                     "GEN_DONE ms=${android.os.SystemClock.elapsedRealtime() - genStart} " +

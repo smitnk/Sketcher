@@ -38,6 +38,9 @@ enum class Accel(val label: String) {
     NNAPI_NPU(NNAPI_LABEL),
 }
 
+/** What made the engine consider tripping the circuit breaker. */
+enum class BreakerCause { TIMEOUT, CANCEL, CRASH }
+
 /** Honest name for the NNAPI provider: which hardware actually runs it is up to the phone's driver. */
 const val NNAPI_LABEL = "NNAPI accelerator (GPU/NPU)"
 
@@ -140,6 +143,11 @@ class OnnxLineArtModel(
         private set
 
     @Volatile private var warming = false
+    /** Measured run time per megapixel of the last successful run (device speed); null until one ran. */
+    @Volatile private var lastMsPerMp: Long? = null
+
+    /** One-shot inference long side used by the timeout retry; null = [longSide]. */
+    @Volatile private var sideOverride: Int? = null
 
     private var inBuf: ByteBuffer? = null
     private var xi0 = IntArray(0)
@@ -321,13 +329,19 @@ class OnnxLineArtModel(
                         MlLog.w("WATCHDOG $what ${spec.id} timed out after ${timeoutMs / 1000}s")
                         terminateRun()
                         fut.cancel(true)
-                        releaseOrTrip(worker, ex)
+                        // A plain timeout does NOT open the breaker unless the engine stays held (see shouldTripBreaker).
+                        releaseOrTrip(worker, ex, BreakerCause.TIMEOUT)
                         throw InferenceTimeoutException("${spec.name} model timed out after ${timeoutMs / 1000}s")
                     }
                 }
             }
         } catch (e: ExecutionException) {
-            throw e.cause ?: e
+            val c = e.cause
+            if (c is OutOfMemoryError || c is LinkageError) { // crash class: the session state is not trustworthy
+                MlLog.w("native/OOM failure in $what: tripping circuit breaker", c)
+                if (shouldTripBreaker(BreakerCause.CRASH, released = true)) tripBreaker(this)
+            }
+            throw c ?: e
         } catch (e: InterruptedException) {
             terminateRun()
             fut.cancel(true)
@@ -337,9 +351,10 @@ class OnnxLineArtModel(
     }
 
     /** Waits briefly for the engine to be released after a terminate; else trips the circuit breaker. */
-    private fun releaseOrTrip(worker: Worker, ex: ExecutorService) {
-        if (!awaitRelease(GRACE_MS)) {
-            MlLog.w("engine still held after terminate: tripping circuit breaker")
+    private fun releaseOrTrip(worker: Worker, ex: ExecutorService, cause: BreakerCause = BreakerCause.CANCEL) {
+        val released = awaitRelease(if (cause == BreakerCause.TIMEOUT) TIMEOUT_GRACE_MS else GRACE_MS)
+        if (shouldTripBreaker(cause, released)) {
+            MlLog.w("engine still held after terminate ($cause): tripping circuit breaker")
             tripBreaker(this)
         }
         worker.replace(ex)
@@ -383,7 +398,46 @@ class OnnxLineArtModel(
     override fun infer(argb: IntArray, w: Int, h: Int): FloatArray {
         if (closed) throw ModelClosedException()
         if (cancelRequested) throw CancellationException("cancelled")
-        return guarded(INFER, TIMEOUT_MS, "infer") { locked { inferLocked(argb, w, h) } }
+        val first = longSide
+        var attempts = 1
+        try {
+            return timedInfer(argb, w, h, first)
+        } catch (e: InferenceTimeoutException) {
+            val small = min(first, RETRY_LONG_SIDE)
+            if (small >= first || closed || cancelRequested) { noteAttempts(attempts, first); throw e }
+            // Retry ONCE at a smaller inference size; the ink is upsampled back to w x h as usual.
+            attempts = 2
+            MlLog.w("AI timeout at long side $first: retrying once at $small")
+            try {
+                return timedInfer(argb, w, h, small)
+            } finally {
+                noteAttempts(attempts, small)
+            }
+        }
+    }
+
+    private fun noteAttempts(n: Int, side: Int) { lastAiAttempts = n; lastAiInferSize = side }
+
+    private fun timedInfer(argb: IntArray, w: Int, h: Int, side: Int): FloatArray {
+        val px = plannedPixels(w, h, side)
+        val ms = watchdogMs(px, lastMsPerMp)
+        sideOverride = side
+        try {
+            val r = guarded(INFER, ms, "infer") { locked { inferLocked(argb, w, h) } }
+            noteAttempts(if (side == longSide) 1 else 2, side)
+            return r
+        } finally {
+            sideOverride = null
+        }
+    }
+
+    /** Model input pixels (tw*th) for a [w]x[h] image at long side [side]; what the watchdog scales with. */
+    private fun plannedPixels(w: Int, h: Int, side: Int): Long {
+        val (tw, th) = if (spec.grayPlusSobel) {
+            val (rw, rh) = AniLinesPrep.fitSize(w, h, side, spec.maxPixels)
+            AniLinesPrep.padded(rw) to AniLinesPrep.padded(rh)
+        } else spec.targetSize(w, h, side)
+        return tw.toLong() * th
     }
 
     private fun inferLocked(argb: IntArray, w: Int, h: Int): FloatArray {
@@ -403,8 +457,9 @@ class OnnxLineArtModel(
         if (cancelRequested) throw CancellationException("cancelled")
         val tStart = System.nanoTime()
         val ani = spec.grayPlusSobel
-        val (rw, rh) = if (ani) AniLinesPrep.fitSize(w, h, longSide, spec.maxPixels) else (0 to 0)
-        val (tw, th) = if (ani) AniLinesPrep.padded(rw) to AniLinesPrep.padded(rh) else spec.targetSize(w, h, longSide)
+        val side = sideOverride ?: longSide
+        val (rw, rh) = if (ani) AniLinesPrep.fitSize(w, h, side, spec.maxPixels) else (0 to 0)
+        val (tw, th) = if (ani) AniLinesPrep.padded(rw) to AniLinesPrep.padded(rh) else spec.targetSize(w, h, side)
         MlLog.i("infer start ${spec.id} ${w}x$h -> ${tw}x$th (${tw.toLong() * th} px, cap ${spec.maxPixels}) fp16=${spec.fp16}")
         val skipNnapi = spec.fp16 || spec.int8 || tw.toLong() * th > NNAPI_MAX_PIXELS
         val fb = if (ani) aniInput(argb, w, h, rw, rh) else fillInput(argb, w, h, tw, th)
@@ -449,6 +504,7 @@ class OnnxLineArtModel(
         val totalMs = (System.nanoTime() - tStart) / 1_000_000
         lastInferenceMs = totalMs
         lastRunMs = (tRun - tPre) / 1_000_000
+        lastMsPerMp = ((tRun - tPre) / 1_000_000) * 1_000_000L / max(1L, tw.toLong() * th)
         MlLog.i(
             "infer done ${spec.id} ${w}x$h -> ${tw}x$th accel=$activeAccel pre=${(tPre - tStart) / 1_000_000}ms " +
                 "run=${(tRun - tPre) / 1_000_000}ms post=${(System.nanoTime() - tRun) / 1_000_000}ms total=${totalMs}ms",
@@ -626,8 +682,38 @@ class OnnxLineArtModel(
         private const val KEY_PREFS_VERSION = "prefs_version"
         private const val PREFS_VERSION = 2
 
-        /** Inference watchdog (session creation + run). */
+        /** Inference watchdog floor (session creation + run); the real limit is [watchdogMs]. */
         const val TIMEOUT_MS = 45_000L
+        const val TIMEOUT_MAX_MS = 120_000L
+        /** Covers lock wait + asset copy + session creation + warm-up overlap. */
+        const val TIMEOUT_BASE_MS = 30_000L
+        /** Cold estimate (no measurement yet): slow CI emulator needs ~70 s per megapixel. */
+        const val COLD_MS_PER_MP = 70_000L
+        /** Safety factor on the measured ms/MP of the previous run. */
+        const val SPEED_MARGIN = 3.0
+        /** Long side of the single retry after a timeout. */
+        const val RETRY_LONG_SIDE = 512
+        private const val TIMEOUT_GRACE_MS = 15_000L
+
+        /** Last AI attempt count (1 or 2) and inference long side used; read by the pipeline/debug dump. */
+        @Volatile var lastAiAttempts: Int = 0
+        @Volatile var lastAiInferSize: Int = 0
+
+        /** Watchdog for an input of [pixels] model pixels: base + per-megapixel (measured or cold), clamped 45..120 s. */
+        fun watchdogMs(pixels: Long, msPerMp: Long?): Long {
+            val mp = pixels / 1_000_000.0
+            val perMp = if (msPerMp != null) msPerMp * SPEED_MARGIN else COLD_MS_PER_MP.toDouble()
+            return (TIMEOUT_BASE_MS + perMp * mp).toLong().coerceIn(TIMEOUT_MS, TIMEOUT_MAX_MS)
+        }
+
+        /**
+         * Circuit-breaker rule. Crashes (OOM / native errors) always trip. A plain timeout or cancel trips only if the
+         * engine is STILL held after terminate + grace (a genuinely hung native run), never merely because it was slow.
+         */
+        fun shouldTripBreaker(cause: BreakerCause, released: Boolean): Boolean = when (cause) {
+            BreakerCause.CRASH -> true
+            BreakerCause.TIMEOUT, BreakerCause.CANCEL -> !released
+        }
         private const val BENCH_TIMEOUT_MS = 60_000L
         private const val LOCK_WAIT_MS = 8_000L
         private const val CLOSE_WAIT_MS = 10_000L

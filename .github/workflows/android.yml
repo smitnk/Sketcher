@@ -84,7 +84,7 @@ jobs:
           git config --global user.email "ci@users.noreply.github.com"
           git clone --depth 1 --branch ci-results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" res 2>/dev/null || { git init res; cd res; git checkout -b ci-results; git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; cd ..; }
           cd res
-          git rm -rq . 2>/dev/null || true
+          git rm -rq latest SUMMARY.md 2>/dev/null || true
           mkdir -p latest
           cp -r ../arts/build-out/* latest/ 2>/dev/null || true
           rm -f latest/*.apk

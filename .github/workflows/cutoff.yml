@@ -1,0 +1,93 @@
+name: Cutoff matrix
+
+# Emulator test that detects "engine cutoff" (missing arms/hands/feet/head, clipped crop) per engine and mode.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [ci-results]
+    paths:
+      - '.github/scripts/cutoff*'
+      - '.github/workflows/cutoff.yml'
+      - 'app/src/debug/assets/testimages/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cutoff-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.10.2 }
+      - name: Build debug APK
+        run: |
+          set -o pipefail
+          mkdir -p out
+          gradle assembleDebug --stacktrace 2>&1 | tee out/build.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sketcher-debug
+          path: app/build/outputs/apk/debug/*.apk
+
+  emulator:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: Sketcher-debug, path: apk }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 31
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash .github/scripts/cutoff_matrix.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: cutoff-out, path: cutoff }
+
+  publish:
+    needs: [build, emulator]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: cutoff-out, path: cutoff }
+      - name: Analyse
+        run: |
+          pip install numpy pillow
+          python3 .github/scripts/cutoff_check.py cutoff --images app/src/debug/assets/testimages | tee cutoff/check_stdout.txt
+      - name: Push results to ci-results branch (cutoff/ only)
+        run: |
+          git config --global user.name "sketcher-ci"
+          git config --global user.email "ci@users.noreply.github.com"
+          URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone --depth 1 --branch ci-results "$URL" res 2>/dev/null || { git init res; cd res; git checkout -b ci-results; git remote add origin "$URL"; cd ..; }
+          cd res
+          rm -rf cutoff; mkdir -p cutoff
+          cp -r ../cutoff/. cutoff/
+          cat > cutoff/SUMMARY.md <<EOS
+          commit: ${{ github.sha }}
+          run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          build: ${{ needs.build.result }}
+          emulator: ${{ needs.emulator.result }}
+          EOS
+          git add -A
+          git commit -qm "cutoff results for ${{ github.sha }}" || true
+          for i in 1 2 3; do git push -q origin ci-results && break; git pull -q --rebase origin ci-results; done

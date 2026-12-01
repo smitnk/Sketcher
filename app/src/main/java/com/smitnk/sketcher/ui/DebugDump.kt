@@ -104,8 +104,10 @@ object DebugDump {
                 cropInfo = "x0=${s.x0} y0=${s.y0} x1=${s.x1} y1=${s.y1} of ${s.w}x${s.h} bgFraction=${s.bgFraction}"
             } catch (t: Throwable) { cropInfo = "failed: $t" }
 
+            writeSubject(source, dw, dh, dir)
+
             File(dir, "crop.txt").writeText(
-                "crop: $cropInfo\nlineSource=$lineSource\nmodel=$modelId\naccelActive=$accelLabel fallback=$fallback\n" +
+                "crop: $cropInfo\nlineSource=$lineSource\nmodel=$modelId\naccelActive=$accelLabel fallback=$fallback\naiAttempts=${com.smitnk.sketcher.image.pipeline.SketchPipeline.lastAiAttempts} aiInferSize=${com.smitnk.sketcher.image.pipeline.SketchPipeline.lastAiInferSize} fallbackReason=${com.smitnk.sketcher.image.pipeline.SketchPipeline.lastFallbackReason}\n" +
                     "inferenceMs=$vmInferMs (wrapped=$inferMs) genMs=$genMs\nink: $stats\n" +
                     "strokes: outline=${drawing.outline.size} shading=${drawing.shading.size} fill=${drawing.fill.size}\n" +
                     "look=${look}\n" +
@@ -123,6 +125,29 @@ object DebugDump {
             android.util.Log.i(TAG, "DEBUG_DUMP dir=${dir.absolutePath}")
         } catch (t: Throwable) {
             android.util.Log.w(TAG, "DEBUG_DUMP failed", t)
+        }
+    }
+
+    /**
+     * source.png = the working source scaled to the drawing size; subject_mask.png = SubjectCrop subject (white = subject,
+     * black = backdrop) in the SAME coordinates as final_render.png; subject.txt says how the mask was derived
+     * (bg = flat-backdrop mask, rect = crop rectangle only, none = whole frame / no backdrop found).
+     */
+    private fun writeSubject(source: Bitmap, dw: Int, dh: Int, dir: File) {
+        try {
+            val sb = if (source.width == dw && source.height == dh) source else Bitmap.createScaledBitmap(source, dw, dh, true)
+            save(sb, File(dir, "source.png"))
+            val px = IntArray(dw * dh)
+            sb.getPixels(px, 0, dw, 0, 0, dw, dh)
+            val alphaBg = if (source.hasAlpha()) BooleanArray(px.size) { (px[it] ushr 24) < 16 } else null
+            val s = SubjectCrop.detect(px, dw, dh, alphaBg = alphaBg)
+            val subj = com.smitnk.sketcher.image.pipeline.BackgroundSplit.subjectMask(s)
+            val kind = if (s.bgMask != null) "bg" else if (subj != null) "rect" else "none"
+            val m = IntArray(dw * dh) { if (subj == null || subj[it]) Color.WHITE else Color.BLACK }
+            save(Bitmap.createBitmap(m, dw, dh, Bitmap.Config.ARGB_8888), File(dir, "subject_mask.png"))
+            File(dir, "subject.txt").writeText("kind=$kind box=${s.x0},${s.y0},${s.x1},${s.y1} size=${dw}x$dh bgFraction=${s.bgFraction}\n")
+        } catch (t: Throwable) {
+            android.util.Log.w(TAG, "DEBUG_DUMP subject failed", t)
         }
     }
 

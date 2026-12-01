@@ -39,6 +39,14 @@ object SketchPipeline {
     /** Last model/extractor failure that caused a fallback (null if the last run had none). */
     @Volatile var lastError: Throwable? = null
 
+    /** Why the last run left AI for CLASSIC (null = it did not); a timeout reads "timeout ...". For the user notice + debug dump. */
+    @Volatile var lastFallbackReason: String? = null
+    /** True when [lastFallbackReason] came from the AI watchdog (user hint: pick a smaller size). */
+    @Volatile var lastFallbackWasTimeout: Boolean = false
+    /** AI inference attempts (1, or 2 after a timeout retry) and long side of the last attempt, last run. */
+    @Volatile var lastAiAttempts: Int = 0
+    @Volatile var lastAiInferSize: Int = 0
+
     /**
      * @param alphaMask optional known background (w*h, true = transparent/background). When null it is derived from
      * [argbIn]'s alpha channel (transparent pixels). Either way the image is flattened onto white, the mask is used
@@ -59,6 +67,10 @@ object SketchPipeline {
         cartoonModel: LineArtModel? = null,
     ): GeneratedDrawing = withContext(Dispatchers.Default) {
         lastError = null
+        lastFallbackReason = null
+        lastFallbackWasTimeout = false
+        lastAiAttempts = 0
+        lastAiInferSize = 0
         val fastSel = settings.lineSource == LineSource.FAST_EDGES
         @Suppress("NAME_SHADOWING")
         val model = if (fastSel && fastModel != null) FastEdgesModel(fastModel) { settings.detail } else model
@@ -107,9 +119,19 @@ object SketchPipeline {
                 throw e
             } catch (t: Throwable) {
                 lastError = t
+                val timeout = t is InferenceTimeoutException
+                val reason = (if (timeout) "timeout" else t.javaClass.simpleName) + ": " + (t.message ?: "").take(100)
+                lastFallbackReason = reason
+                lastFallbackWasTimeout = timeout
+                runCatching {
+                    android.util.Log.w("SketcherGen", "AI_FALLBACK reason=$reason attempts=${OnnxLineArtModel.lastAiAttempts} inferSize=${OnnxLineArtModel.lastAiInferSize}")
+                }
                 source = LineSource.CLASSIC
                 ink = null
                 aiStrokes = null
+            } finally {
+                lastAiAttempts = OnnxLineArtModel.lastAiAttempts
+                lastAiInferSize = OnnxLineArtModel.lastAiInferSize
             }
             check()
         }
