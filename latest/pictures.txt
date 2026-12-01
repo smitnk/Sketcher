@@ -1,15 +1,6 @@
 + adb shell ls -lR /sdcard/Movies
 /sdcard/Movies:
-total 8
-drwxrws--- 2 u0_a142 media_rw 4096 2026-11-29 17:13 Sketcher
-
-/sdcard/Movies/Sketcher:
 total 0
 + adb shell ls -lR /sdcard/Pictures
 /sdcard/Pictures:
-total 8
-drwxrws--- 2 u0_a142 media_rw 4096 2026-11-29 17:11 Sketcher
-
-/sdcard/Pictures/Sketcher:
-total 56
--rwxrwx--- 1 u0_a142 media_rw 51751 2026-11-29 17:11 Sketcher_drawing_20261129_171144.svg
+total 0

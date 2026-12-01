@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T06:30:38" hostname="runnervm3lb7s" time="1.832">
+  <properties/>
+  <testcase name="extractCoversSilhouetteDespiteBrightFace" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.606"/>
+  <testcase name="fragmentsDoNotCountAsSilhouette" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.489"/>
+  <testcase name="classicInkDensityIsCapped" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.419"/>
+  <testcase name="classicCoversDarkFigureSilhouette" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.318"/>
+  <testcase name="capDensityKeepsStrongestOnly" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.0"/>
+  <system-out><![CDATA[extract silhouette coverage = 1.0
+total stroke length = 6537.24
+silhouette coverage = 0.9830139 strokes=82
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
