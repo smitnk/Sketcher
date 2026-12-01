@@ -1,379 +1,376 @@
-+ echo '== tpose2_auto seen=1 waited=26s'
-== tpose2_auto seen=1 waited=26s
++ echo '== tpose2_auto seen=1 waited=52s'
+== tpose2_auto seen=1 waited=52s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:47:19.615  2862  2862 I SketcherGen: GEN_DONE ms=26041 outline=42 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:47:26.022  2862  2957 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_auto
-+ echo '== tpose2_ai seen=1 waited=28s'
-== tpose2_ai seen=1 waited=28s
+12-01 06:33:09.017  2779  2779 I SketcherGen: GEN_DONE ms=60436 outline=96 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:33:11.859  2779  2860 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_auto
++ echo '== tpose2_ai seen=1 waited=44s'
+== tpose2_ai seen=1 waited=44s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:47:58.894  4082  4082 I SketcherGen: GEN_DONE ms=27666 outline=42 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:48:01.075  4082  4107 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_ai
-+ echo '== tpose2_cartoon seen=1 waited=28s'
-== tpose2_cartoon seen=1 waited=28s
+12-01 06:34:15.208  4790  4790 I SketcherGen: GEN_DONE ms=50620 outline=96 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:34:18.059  4790  4879 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_ai
++ echo '== tpose2_cartoon seen=1 waited=55s'
+== tpose2_cartoon seen=1 waited=55s
 + tail -n 12
 + adb logcat -d -s SketcherGen
 --------- beginning of main
-12-01 05:48:38.406  5638  5638 I SketcherGen: GEN_DONE ms=28169 outline=62 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:48:40.545  5638  5699 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_cartoon
-+ echo '== tpose2_classic seen=1 waited=8s'
-== tpose2_classic seen=1 waited=8s
+12-01 06:35:27.978  6633  6633 I SketcherGen: GEN_DONE ms=55991 outline=134 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:35:29.625  6633  6683 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_cartoon
++ echo '== tpose2_classic seen=1 waited=7s'
+== tpose2_classic seen=1 waited=7s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:48:54.850  6664  6664 I SketcherGen: GEN_DONE ms=3940 outline=62 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:48:58.152  6664  6769 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_classic
-+ echo '== tpose2_fast seen=1 waited=10s'
-== tpose2_fast seen=1 waited=10s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 05:49:10.753  6877  6877 I SketcherGen: GEN_DONE ms=6566 outline=18 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:49:11.626  6877  6919 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_fast
-+ echo '== tpose2_flow seen=1 waited=6s'
-== tpose2_flow seen=1 waited=6s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 05:49:22.482  7089  7089 I SketcherGen: GEN_DONE ms=3186 outline=12 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:49:23.806  7089  7112 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_flow
-+ echo '== robot_auto seen=1 waited=40s'
-== robot_auto seen=1 waited=40s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 05:50:10.170  7175  7175 I SketcherGen: GEN_DONE ms=39529 outline=297 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:50:12.145  7175  7200 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_auto
-+ echo '== robot_ai seen=1 waited=39s'
-== robot_ai seen=1 waited=39s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 05:50:58.330  7390  7390 I SketcherGen: GEN_DONE ms=37765 outline=297 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:51:00.365  7390  7425 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_ai
-+ echo '== robot_cartoon seen=1 waited=36s'
-== robot_cartoon seen=1 waited=36s
+12-01 06:35:42.035  7471  7471 I SketcherGen: GEN_DONE ms=3892 outline=77 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:35:44.131  7471  7497 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_classic
++ echo '== tpose2_fast seen=1 waited=11s'
+== tpose2_fast seen=1 waited=11s
 + tail -n 12
 + adb logcat -d -s SketcherGen
 --------- beginning of main
-12-01 05:51:42.345  7597  7597 I SketcherGen: GEN_DONE ms=34905 outline=303 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:51:43.753  7597  7626 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_cartoon
-+ echo '== robot_classic seen=1 waited=6s'
-== robot_classic seen=1 waited=6s
+12-01 06:35:59.589  7554  7554 I SketcherGen: GEN_DONE ms=8443 outline=26 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:36:01.060  7554  7595 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_fast
++ echo '== tpose2_flow seen=1 waited=8s'
+== tpose2_flow seen=1 waited=8s
 + tail -n 12
 + adb logcat -d -s SketcherGen
 --------- beginning of main
-12-01 05:51:55.108  7791  7791 I SketcherGen: GEN_DONE ms=3247 outline=420 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:51:56.820  7791  7815 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_classic
-+ echo '== robot_fast seen=1 waited=8s'
-== robot_fast seen=1 waited=8s
+12-01 06:36:12.414  7661  7661 I SketcherGen: GEN_DONE ms=4212 outline=16 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:36:14.862  7661  7688 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_flow
++ echo '== robot_auto seen=1 waited=54s'
+== robot_auto seen=1 waited=54s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:52:08.248  7872  7872 I SketcherGen: GEN_DONE ms=4900 outline=133 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:52:10.197  7872  7902 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_fast
-+ echo '== robot_flow seen=1 waited=7s'
-== robot_flow seen=1 waited=7s
+12-01 06:37:16.596  7782  7782 I SketcherGen: GEN_DONE ms=54492 outline=273 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:37:20.229  7782  7809 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_auto
++ echo '== robot_ai seen=1 waited=53s'
+== robot_ai seen=1 waited=53s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:52:21.089  7967  7967 I SketcherGen: GEN_DONE ms=4180 outline=120 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:52:22.843  7967  8003 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_flow
-+ echo '== elf2_auto seen=1 waited=39s'
-== elf2_auto seen=1 waited=39s
+12-01 06:38:20.398  8039  8039 I SketcherGen: GEN_DONE ms=52668 outline=273 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:38:23.219  8039  8063 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_ai
++ echo '== robot_cartoon seen=1 waited=55s'
+== robot_cartoon seen=1 waited=55s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:53:08.011  8052  8052 I SketcherGen: GEN_DONE ms=38463 outline=726 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:53:10.983  8052  8076 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_auto
-+ echo '== elf2_ai seen=1 waited=33s'
-== elf2_ai seen=1 waited=33s
-+ tail -n 12
+12-01 06:39:25.693  8270  8270 I SketcherGen: GEN_DONE ms=55391 outline=315 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:39:28.161  8270  8290 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_cartoon
++ echo '== robot_classic seen=1 waited=8s'
+== robot_classic seen=1 waited=8s
 + adb logcat -d -s SketcherGen
---------- beginning of main
-12-01 05:53:49.926  8264  8264 I SketcherGen: GEN_DONE ms=31897 outline=726 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:53:52.065  8264  8286 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_ai
-+ echo '== elf2_cartoon seen=1 waited=39s'
-== elf2_cartoon seen=1 waited=39s
 + tail -n 12
-+ adb logcat -d -s SketcherGen
 --------- beginning of main
-12-01 05:54:37.798  8459  8459 I SketcherGen: GEN_DONE ms=38900 outline=725 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:54:39.657  8459  8489 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_cartoon
+12-01 06:39:40.801  8536  8536 I SketcherGen: GEN_DONE ms=4850 outline=434 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:39:44.142  8536  8571 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_classic
++ echo '== robot_fast seen=1 waited=10s'
+== robot_fast seen=1 waited=10s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 06:39:56.193  8623  8623 I SketcherGen: GEN_DONE ms=6643 outline=129 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:39:58.850  8623  8650 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_fast
++ echo '== robot_flow seen=1 waited=8s'
+== robot_flow seen=1 waited=8s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 06:40:10.279  8720  8720 I SketcherGen: GEN_DONE ms=5018 outline=123 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:40:12.928  8720  8746 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_flow
++ echo '== elf2_auto seen=1 waited=57s'
+== elf2_auto seen=1 waited=57s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 06:41:18.255  8835  8835 I SketcherGen: GEN_DONE ms=58387 outline=720 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:41:21.341  8835  8910 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_auto
++ echo '== elf2_ai seen=1 waited=52s'
+== elf2_ai seen=1 waited=52s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 06:42:20.127  9118  9118 I SketcherGen: GEN_DONE ms=50756 outline=720 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:42:23.517  9118  9156 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_ai
++ echo '== elf2_cartoon seen=1 waited=61s'
+== elf2_cartoon seen=1 waited=61s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 06:43:33.602  9431  9431 I SketcherGen: GEN_DONE ms=61107 outline=710 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:43:36.610  9431  9464 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_cartoon
 + echo '== elf2_classic seen=1 waited=7s'
 == elf2_classic seen=1 waited=7s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 05:54:50.091  8650  8650 I SketcherGen: GEN_DONE ms=3859 outline=618 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:54:52.298  8650  8672 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_classic
-+ echo '== elf2_fast seen=1 waited=7s'
-== elf2_fast seen=1 waited=7s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 05:55:03.046  8733  8733 I SketcherGen: GEN_DONE ms=5080 outline=327 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:55:05.150  8733  8759 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_fast
-+ echo '== elf2_flow seen=1 waited=5s'
-== elf2_flow seen=1 waited=5s
 + tail -n 12
 + adb logcat -d -s SketcherGen
 --------- beginning of main
-12-01 05:55:13.650  8822  8822 I SketcherGen: GEN_DONE ms=3253 outline=189 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:55:15.149  8822  8848 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_flow
-+ echo '== tpose_auto seen=1 waited=35s'
-== tpose_auto seen=1 waited=35s
+12-01 06:43:47.641  9725  9725 I SketcherGen: GEN_DONE ms=4488 outline=622 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:43:50.525  9725  9752 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_classic
++ echo '== elf2_fast seen=1 waited=9s'
+== elf2_fast seen=1 waited=9s
++ tail -n 12
++ adb logcat -d -s SketcherGen
+--------- beginning of main
+12-01 06:44:02.126  9861  9861 I SketcherGen: GEN_DONE ms=6102 outline=339 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:44:05.151  9861  9895 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_fast
++ echo '== elf2_flow seen=1 waited=7s'
+== elf2_flow seen=1 waited=7s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:55:55.260  8905  8905 I SketcherGen: GEN_DONE ms=34211 outline=99 shading=0 fill=0 size=930x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:55:57.201  8905  8929 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose_auto
-+ echo '== tpose_ai seen=1 waited=38s'
-== tpose_ai seen=1 waited=38s
+12-01 06:44:15.936  9965  9965 I SketcherGen: GEN_DONE ms=4844 outline=187 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:44:18.920  9965  9992 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_flow
++ echo '== tpose_auto seen=1 waited=53s'
+== tpose_auto seen=1 waited=53s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:56:41.902  9091  9091 I SketcherGen: GEN_DONE ms=37039 outline=99 shading=0 fill=0 size=930x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:56:44.069  9091  9110 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose_ai
-+ echo '== tpose_cartoon seen=1 waited=39s'
-== tpose_cartoon seen=1 waited=39s
+12-01 06:45:18.161 10053 10053 I SketcherGen: GEN_DONE ms=53954 outline=99 shading=0 fill=0 size=930x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
++ echo '== tpose_ai seen=1 waited=56s'
+== tpose_ai seen=1 waited=56s
++ tail -n 12
++ adb logcat -d -s SketcherGen
+--------- beginning of main
+12-01 06:46:24.077 10276 10276 I SketcherGen: GEN_DONE ms=56883 outline=99 shading=0 fill=0 size=930x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:46:27.004 10276 10304 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose_ai
++ echo '== tpose_cartoon seen=1 waited=58s'
+== tpose_cartoon seen=1 waited=58s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:57:29.453  9270  9270 I SketcherGen: GEN_DONE ms=38918 outline=111 shading=0 fill=0 size=930x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:57:31.513  9270  9290 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose_cartoon
+12-01 06:47:32.192 10515 10515 I SketcherGen: GEN_DONE ms=59133 outline=111 shading=0 fill=0 size=930x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
 + echo '== tpose_classic seen=1 waited=7s'
 == tpose_classic seen=1 waited=7s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:57:41.740  9475  9475 I SketcherGen: GEN_DONE ms=3181 outline=55 shading=0 fill=0 size=930x1024 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:57:44.089  9475  9505 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose_classic
-+ echo '== tpose_fast seen=1 waited=7s'
-== tpose_fast seen=1 waited=7s
-+ tail -n 12
-+ adb logcat -d -s SketcherGen
---------- beginning of main
-12-01 05:57:55.047  9575  9575 I SketcherGen: GEN_DONE ms=5768 outline=27 shading=0 fill=0 size=930x1024 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:57:56.465  9575  9600 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose_fast
-+ echo '== tpose_flow seen=1 waited=6s'
-== tpose_flow seen=1 waited=6s
+12-01 06:47:44.536 10752 10752 I SketcherGen: GEN_DONE ms=3929 outline=57 shading=0 fill=0 size=930x1024 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
++ echo '== tpose_fast seen=1 waited=10s'
+== tpose_fast seen=1 waited=10s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:58:06.246  9676  9676 I SketcherGen: GEN_DONE ms=4026 outline=18 shading=0 fill=0 size=930x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:58:08.714  9676  9702 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose_flow
-+ echo '== elf_auto seen=1 waited=20s'
-== elf_auto seen=1 waited=20s
-+ tail -n 12
-+ adb logcat -d -s SketcherGen
---------- beginning of main
-12-01 05:58:32.250  9759  9759 I SketcherGen: GEN_DONE ms=18472 outline=437 shading=0 fill=0 size=734x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:58:34.499  9759  9782 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf_auto
-+ echo '== elf_ai seen=1 waited=23s'
-== elf_ai seen=1 waited=23s
-+ tail -n 12
-+ adb logcat -d -s SketcherGen
---------- beginning of main
-12-01 05:59:02.282  9891  9891 I SketcherGen: GEN_DONE ms=21816 outline=437 shading=0 fill=0 size=734x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:59:04.570  9891  9910 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf_ai
-+ echo '== elf_cartoon seen=1 waited=26s'
-== elf_cartoon seen=1 waited=26s
+12-01 06:48:00.325 10834 10834 I SketcherGen: GEN_DONE ms=7210 outline=27 shading=0 fill=0 size=930x1024 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:48:03.943 10834 10861 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose_fast
++ echo '== tpose_flow seen=1 waited=8s'
+== tpose_flow seen=1 waited=8s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:59:35.510 10028 10028 I SketcherGen: GEN_DONE ms=25181 outline=457 shading=0 fill=0 size=734x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:59:36.730 10028 10050 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf_cartoon
-+ echo '== elf_classic seen=1 waited=5s'
-== elf_classic seen=1 waited=5s
+12-01 06:48:14.043 10932 10932 I SketcherGen: GEN_DONE ms=5064 outline=18 shading=0 fill=0 size=930x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:48:17.609 10932 10960 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose_flow
++ echo '== elf_auto seen=1 waited=29s'
+== elf_auto seen=1 waited=29s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 05:59:46.866 10168 10168 I SketcherGen: GEN_DONE ms=3121 outline=493 shading=0 fill=0 size=734x1024 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 05:59:48.920 10168 10208 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf_classic
-+ echo '== elf_fast seen=1 waited=8s'
-== elf_fast seen=1 waited=8s
+12-01 06:48:50.181 11025 11025 I SketcherGen: GEN_DONE ms=27495 outline=437 shading=0 fill=0 size=734x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:48:52.320 11025 11052 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf_auto
++ echo '== elf_ai seen=1 waited=27s'
+== elf_ai seen=1 waited=27s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 06:00:00.045 10249 10249 I SketcherGen: GEN_DONE ms=6422 outline=263 shading=0 fill=0 size=734x1024 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:00:01.807 10249 10272 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf_fast
-+ echo '== elf_flow seen=1 waited=8s'
-== elf_flow seen=1 waited=8s
+12-01 06:49:25.110 11247 11247 I SketcherGen: GEN_DONE ms=25123 outline=437 shading=0 fill=0 size=734x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:49:28.709 11247 11270 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf_ai
++ echo '== elf_cartoon seen=1 waited=37s'
+== elf_cartoon seen=1 waited=37s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 06:00:14.029 10368 10368 I SketcherGen: GEN_DONE ms=6412 outline=198 shading=0 fill=0 size=734x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:00:16.135 10368 10393 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf_flow
-+ echo '== cartoon_auto seen=1 waited=37s'
-== cartoon_auto seen=1 waited=37s
+12-01 06:50:11.487 11399 11399 I SketcherGen: GEN_DONE ms=36867 outline=457 shading=0 fill=0 size=734x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:50:14.331 11399 11421 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf_cartoon
++ echo '== elf_classic seen=1 waited=7s'
+== elf_classic seen=1 waited=7s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 06:00:58.480 10460 10460 I SketcherGen: GEN_DONE ms=37376 outline=289 shading=0 fill=0 size=745x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:00:59.954 10460 10493 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_auto
-+ echo '== cartoon_ai seen=1 waited=38s'
-== cartoon_ai seen=1 waited=38s
+12-01 06:50:23.402 11574 11574 I SketcherGen: GEN_DONE ms=3833 outline=496 shading=0 fill=0 size=734x1024 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:50:25.591 11574 11598 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf_classic
++ echo '== elf_fast seen=1 waited=9s'
+== elf_fast seen=1 waited=9s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 06:01:45.241 10696 10696 I SketcherGen: GEN_DONE ms=37953 outline=269 shading=0 fill=0 size=745x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:01:46.773 10696 10718 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_ai
-+ echo '== cartoon_cartoon seen=1 waited=37s'
-== cartoon_cartoon seen=1 waited=37s
+12-01 06:50:39.235 11658 11658 I SketcherGen: GEN_DONE ms=6527 outline=263 shading=0 fill=0 size=734x1024 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:50:41.981 11658 11679 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf_fast
++ echo '== elf_flow seen=1 waited=7s'
+== elf_flow seen=1 waited=7s
 + tail -n 12
 + adb logcat -d -s SketcherGen
 --------- beginning of main
-12-01 06:02:29.586 10876 10876 I SketcherGen: GEN_DONE ms=36761 outline=289 shading=0 fill=0 size=745x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:02:30.857 10876 10897 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_cartoon
-+ echo '== cartoon_classic seen=1 waited=5s'
-== cartoon_classic seen=1 waited=5s
+12-01 06:50:51.905 11754 11754 I SketcherGen: GEN_DONE ms=4700 outline=198 shading=0 fill=0 size=734x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:50:54.604 11754 11778 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf_flow
++ echo '== cartoon_auto seen=1 waited=51s'
+== cartoon_auto seen=1 waited=51s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 06:02:40.421 11050 11050 I SketcherGen: GEN_DONE ms=3121 outline=72 shading=0 fill=0 size=745x1024 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:02:41.438 11050 11075 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_classic
-+ echo '== cartoon_fast seen=1 waited=9s'
-== cartoon_fast seen=1 waited=9s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 06:02:54.536 11128 11128 I SketcherGen: GEN_DONE ms=6704 outline=398 shading=0 fill=0 size=745x1024 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:02:56.047 11128 11151 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_fast
-+ echo '== cartoon_flow seen=1 waited=10s'
-== cartoon_flow seen=1 waited=10s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 06:03:11.005 11224 11224 I SketcherGen: GEN_DONE ms=8509 outline=96 shading=0 fill=0 size=745x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:03:11.926 11224 11247 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_flow
-+ echo '== person1_auto seen=1 waited=21s'
-== person1_auto seen=1 waited=21s
+12-01 06:51:52.422 11837 11837 I SketcherGen: GEN_DONE ms=52160 outline=322 shading=0 fill=0 size=745x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:51:54.685 11837 11865 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_auto
++ echo '== cartoon_ai seen=1 waited=56s'
+== cartoon_ai seen=1 waited=56s
 + tail -n 12
 + adb logcat -d -s SketcherGen
 --------- beginning of main
-12-01 06:03:37.753 11318 11318 I SketcherGen: GEN_DONE ms=20036 outline=550 shading=0 fill=0 size=843x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:03:40.236 11318 11340 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/person1_auto
-+ echo '== person1_ai seen=1 waited=16s'
-== person1_ai seen=1 waited=16s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 06:04:00.311 11449 11449 I SketcherGen: GEN_DONE ms=14442 outline=582 shading=0 fill=0 size=843x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:04:02.830 11449 11473 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/person1_ai
-+ echo '== person1_cartoon seen=1 waited=20s'
-== person1_cartoon seen=1 waited=20s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 06:04:26.501 11560 11560 I SketcherGen: GEN_DONE ms=18610 outline=550 shading=0 fill=0 size=843x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:04:29.379 11560 11588 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/person1_cartoon
-+ echo '== person1_classic seen=1 waited=5s'
-== person1_classic seen=1 waited=5s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 06:04:37.415 11687 11687 I SketcherGen: GEN_DONE ms=3636 outline=261 shading=0 fill=0 size=843x1024 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:04:38.504 11687 11710 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/person1_classic
-+ echo '== person1_fast seen=1 waited=6s'
-== person1_fast seen=1 waited=6s
+12-01 06:52:58.516 12060 12060 I SketcherGen: GEN_DONE ms=57041 outline=322 shading=0 fill=0 size=745x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:53:00.992 12060 12081 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_ai
++ echo '== cartoon_cartoon seen=1 waited=53s'
+== cartoon_cartoon seen=1 waited=53s
 + tail -n 12
 + adb logcat -d -s SketcherGen
 --------- beginning of main
-12-01 06:04:48.159 11768 11768 I SketcherGen: GEN_DONE ms=3712 outline=260 shading=0 fill=0 size=843x1024 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:04:49.947 11768 11793 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/person1_fast
-+ echo '== person1_flow seen=1 waited=5s'
-== person1_flow seen=1 waited=5s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 06:04:58.907 11850 11850 I SketcherGen: GEN_DONE ms=2975 outline=183 shading=0 fill=0 size=843x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:05:01.520 11850 11876 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/person1_flow
-+ echo '== tpose2_m_shading seen=1 waited=18s'
-== tpose2_m_shading seen=1 waited=18s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 06:05:23.102 11930 11930 I SketcherGen: GEN_DONE ms=16774 outline=42 shading=593 fill=0 size=1024x565 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=MEDIUM, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:05:24.548 11930 11952 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_m_shading
-+ echo '== tpose2_m_color seen=1 waited=19s'
-== tpose2_m_color seen=1 waited=19s
+12-01 06:54:01.298 12295 12295 I SketcherGen: GEN_DONE ms=53959 outline=322 shading=0 fill=0 size=745x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:54:02.875 12295 12316 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_cartoon
++ echo '== cartoon_classic seen=1 waited=7s'
+== cartoon_classic seen=1 waited=7s
 + tail -n 12
 + adb logcat -d -s SketcherGen
 --------- beginning of main
-12-01 06:05:48.653 12184 12184 I SketcherGen: GEN_DONE ms=17898 outline=21 shading=0 fill=835 size=1024x565 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:05:49.948 12184 12204 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_m_color
-+ echo '== tpose2_m_cel seen=1 waited=19s'
-== tpose2_m_cel seen=1 waited=19s
+12-01 06:54:13.842 12562 12562 I SketcherGen: GEN_DONE ms=4424 outline=701 shading=0 fill=0 size=745x1024 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:54:15.889 12562 12587 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_classic
++ echo '== cartoon_fast seen=1 waited=10s'
+== cartoon_fast seen=1 waited=10s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 06:06:12.980 12304 12304 I SketcherGen: GEN_DONE ms=17264 outline=21 shading=0 fill=21 size=1024x565 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=FLAT_CEL, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:06:14.251 12304 12328 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_m_cel
-+ echo '== tpose2_m_bg seen=1 waited=18s'
-== tpose2_m_bg seen=1 waited=18s
+12-01 06:54:30.319 12646 12646 I SketcherGen: GEN_DONE ms=7828 outline=475 shading=0 fill=0 size=745x1024 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:54:32.503 12646 12671 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_fast
++ echo '== cartoon_flow seen=1 waited=8s'
+== cartoon_flow seen=1 waited=8s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 06:06:37.224 12453 12453 I SketcherGen: GEN_DONE ms=16791 outline=42 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=WITH_BACKGROUND, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:06:38.573 12453 12475 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_m_bg
-+ echo '== robot_m_shading seen=1 waited=31s'
-== robot_m_shading seen=1 waited=31s
-+ tail -n 12
-+ adb logcat -d -s SketcherGen
---------- beginning of main
-12-01 06:07:15.343 12571 12571 I SketcherGen: GEN_DONE ms=30221 outline=297 shading=23 fill=0 size=888x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=MEDIUM, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:07:16.841 12571 12600 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_m_shading
-+ echo '== robot_m_color seen=1 waited=32s'
-== robot_m_color seen=1 waited=32s
-+ tail -n 12
-+ adb logcat -d -s SketcherGen
---------- beginning of main
-12-01 06:07:54.613 12738 12738 I SketcherGen: GEN_DONE ms=31059 outline=79 shading=0 fill=2076 size=888x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:07:55.909 12738 12761 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_m_color
-+ echo '== robot_m_cel seen=1 waited=29s'
-== robot_m_cel seen=1 waited=29s
+12-01 06:54:43.909 12746 12746 I SketcherGen: GEN_DONE ms=5244 outline=100 shading=0 fill=0 size=745x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:54:46.882 12746 12770 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/cartoon_flow
++ echo '== person1_auto seen=1 waited=33s'
+== person1_auto seen=1 waited=33s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 06:08:30.755 12901 12901 I SketcherGen: GEN_DONE ms=28334 outline=79 shading=0 fill=75 size=888x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=FLAT_CEL, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:08:32.649 12901 12923 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_m_cel
-+ echo '== robot_m_bg seen=1 waited=31s'
-== robot_m_bg seen=1 waited=31s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 06:09:08.193 13056 13056 I SketcherGen: GEN_DONE ms=30288 outline=297 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=WITH_BACKGROUND, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:09:10.262 13056 13077 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_m_bg
-+ echo '== elf2_m_shading seen=1 waited=34s'
-== elf2_m_shading seen=1 waited=34s
+12-01 06:55:24.331 12834 12834 I SketcherGen: GEN_DONE ms=31921 outline=550 shading=0 fill=0 size=843x1024 settings=PipelineSettings(lineSource=AUTO, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:55:26.858 12834 12858 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/person1_auto
++ echo '== person1_ai seen=1 waited=35s'
+== person1_ai seen=1 waited=35s
 + tail -n 12
 + adb logcat -d -s SketcherGen
 --------- beginning of main
-12-01 06:09:49.259 13218 13218 I SketcherGen: GEN_DONE ms=33240 outline=726 shading=65 fill=0 size=943x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=MEDIUM, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:09:51.200 13218 13241 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_m_shading
-+ echo '== elf2_m_color seen=1 waited=31s'
-== elf2_m_color seen=1 waited=31s
+12-01 06:56:07.094 12999 12999 I SketcherGen: GEN_DONE ms=33533 outline=582 shading=0 fill=0 size=843x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:56:10.059 12999 13022 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/person1_ai
++ echo '== person1_cartoon seen=1 waited=37s'
+== person1_cartoon seen=1 waited=37s
 + adb logcat -d -s SketcherGen
 + tail -n 12
 --------- beginning of main
-12-01 06:10:27.988 13403 13403 I SketcherGen: GEN_DONE ms=30909 outline=181 shading=0 fill=2296 size=943x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:10:29.683 13403 13425 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_m_color
-+ echo '== elf2_m_cel seen=1 waited=30s'
-== elf2_m_cel seen=1 waited=30s
-+ adb logcat -d -s SketcherGen
-+ tail -n 12
---------- beginning of main
-12-01 06:11:04.886 13565 13565 I SketcherGen: GEN_DONE ms=29199 outline=181 shading=0 fill=101 size=943x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=FLAT_CEL, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:11:06.586 13565 13584 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_m_cel
-+ echo '== elf2_m_bg seen=1 waited=30s'
-== elf2_m_bg seen=1 waited=30s
+12-01 06:56:52.540 13167 13167 I SketcherGen: GEN_DONE ms=36389 outline=550 shading=0 fill=0 size=843x1024 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:56:56.807 13167 13193 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/person1_cartoon
++ echo '== person1_classic seen=1 waited=8s'
+== person1_classic seen=1 waited=8s
 + tail -n 12
 + adb logcat -d -s SketcherGen
 --------- beginning of main
-12-01 06:11:41.257 13717 13717 I SketcherGen: GEN_DONE ms=28834 outline=726 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=WITH_BACKGROUND, backgroundOrder=FIRST, backgroundColour=false)
-12-01 06:11:43.292 13717 13741 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_m_bg
-total 25 min
+12-01 06:57:06.205 13343 13343 I SketcherGen: GEN_DONE ms=4668 outline=575 shading=0 fill=0 size=843x1024 settings=PipelineSettings(lineSource=CLASSIC, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:57:09.632 13343 13369 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/person1_classic
++ echo '== person1_fast seen=1 waited=9s'
+== person1_fast seen=1 waited=9s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 06:57:21.553 13433 13433 I SketcherGen: GEN_DONE ms=6410 outline=260 shading=0 fill=0 size=843x1024 settings=PipelineSettings(lineSource=FAST_EDGES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:57:24.862 13433 13455 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/person1_fast
++ echo '== person1_flow seen=1 waited=8s'
+== person1_flow seen=1 waited=8s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 06:57:35.107 13525 13525 I SketcherGen: GEN_DONE ms=5165 outline=183 shading=0 fill=0 size=843x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:57:39.575 13525 13551 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/person1_flow
++ echo '== tpose2_m_shading seen=1 waited=53s'
+== tpose2_m_shading seen=1 waited=53s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 06:58:37.011 13618 13618 I SketcherGen: GEN_DONE ms=52577 outline=96 shading=567 fill=0 size=1024x565 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=MEDIUM, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:58:39.487 13618 13640 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_m_shading
++ echo '== tpose2_m_color seen=1 waited=48s'
+== tpose2_m_color seen=1 waited=48s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 06:59:35.717 13847 13847 I SketcherGen: GEN_DONE ms=47680 outline=25 shading=0 fill=835 size=1024x565 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 06:59:37.925 13847 13885 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_m_color
++ echo '== tpose2_m_cel seen=1 waited=51s'
+== tpose2_m_cel seen=1 waited=51s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 07:00:35.647 14063 14063 I SketcherGen: GEN_DONE ms=50932 outline=25 shading=0 fill=21 size=1024x565 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=FLAT_CEL, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 07:00:37.681 14063 14086 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_m_cel
++ echo '== tpose2_m_bg seen=1 waited=47s'
+== tpose2_m_bg seen=1 waited=47s
++ tail -n 12
++ adb logcat -d -s SketcherGen
+--------- beginning of main
+12-01 07:01:33.240 14321 14321 I SketcherGen: GEN_DONE ms=47847 outline=96 shading=0 fill=0 size=1024x565 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=WITH_BACKGROUND, backgroundOrder=FIRST, backgroundColour=false)
+12-01 07:01:35.910 14321 14341 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/tpose2_m_bg
++ echo '== robot_m_shading seen=1 waited=57s'
+== robot_m_shading seen=1 waited=57s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 07:02:39.098 14530 14530 I SketcherGen: GEN_DONE ms=57453 outline=273 shading=18 fill=0 size=888x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=MEDIUM, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 07:02:42.861 14530 14551 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_m_shading
++ echo '== robot_m_color seen=1 waited=57s'
+== robot_m_color seen=1 waited=57s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 07:03:45.739 14766 14766 I SketcherGen: GEN_DONE ms=57693 outline=80 shading=0 fill=2076 size=888x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 07:03:48.545 14766 14787 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_m_color
++ echo '== robot_m_cel seen=1 waited=55s'
+== robot_m_cel seen=1 waited=55s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 07:04:49.222 15005 15005 I SketcherGen: GEN_DONE ms=54905 outline=80 shading=0 fill=58 size=888x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=FLAT_CEL, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 07:04:52.313 15005 15027 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_m_cel
++ echo '== robot_m_bg seen=1 waited=55s'
+== robot_m_bg seen=1 waited=55s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 07:05:54.337 15237 15237 I SketcherGen: GEN_DONE ms=55800 outline=273 shading=0 fill=0 size=888x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=WITH_BACKGROUND, backgroundOrder=FIRST, backgroundColour=false)
+12-01 07:05:57.738 15237 15272 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/robot_m_bg
++ echo '== elf2_m_shading seen=1 waited=62s'
+== elf2_m_shading seen=1 waited=62s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 07:07:06.527 15470 15470 I SketcherGen: GEN_DONE ms=63134 outline=720 shading=63 fill=0 size=943x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=MEDIUM, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 07:07:09.776 15470 15495 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_m_shading
++ echo '== elf2_m_color seen=1 waited=55s'
+== elf2_m_color seen=1 waited=55s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 07:08:11.943 15726 15726 I SketcherGen: GEN_DONE ms=56148 outline=175 shading=0 fill=2296 size=943x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 07:08:14.714 15726 15749 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_m_color
++ echo '== elf2_m_cel seen=1 waited=67s'
+== elf2_m_cel seen=1 waited=67s
++ tail -n 12
++ adb logcat -d -s SketcherGen
+--------- beginning of main
+12-01 07:09:27.978 15964 15964 I SketcherGen: GEN_DONE ms=67836 outline=175 shading=0 fill=87 size=943x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=FLAT_CEL, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-01 07:09:30.224 15964 15984 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_m_cel
++ echo '== elf2_m_bg seen=1 waited=57s'
+== elf2_m_bg seen=1 waited=57s
++ adb logcat -d -s SketcherGen
++ tail -n 12
+--------- beginning of main
+12-01 07:10:34.757 16236 16236 I SketcherGen: GEN_DONE ms=57522 outline=720 shading=0 fill=0 size=943x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=WITH_BACKGROUND, backgroundOrder=FIRST, backgroundColour=false)
+12-01 07:10:39.088 16236 16258 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/elf2_m_bg
+total 38 min

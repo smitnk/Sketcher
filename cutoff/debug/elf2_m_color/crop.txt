@@ -1,11 +1,11 @@
-crop: x0=30 y0=0 x1=926 y1=1024 of 943x1024 bgFraction=0.8282081
+crop: x0=2 y0=0 x1=943 y1=1024 of 943x1024 bgFraction=0.8282081
 lineSource=AI
 model=informative
 accelActive=CPU + XNNPACK fallback=null
 aiAttempts=1 aiInferSize=768 fallbackReason=null
-inferenceMs=28007 (wrapped=28455) genMs=30910
-ink: min=0.0 mean=0.027575095077548805 max=0.99638486 (672x768)
-strokes: outline=181 shading=0 fill=2296
+inferenceMs=52165 (wrapped=52561) genMs=56149
+ink: min=0.0 mean=0.026493469484319354 max=0.99438554 (706x768)
+strokes: outline=175 shading=0 fill=2296
 look=LookSettings(feel=CLEAN, paper=PLAIN, misregisterColour=false, post=NONE, onTwos=false, seed=1, showPen=false, penStyle=PENCIL, cameraFollow=false, cameraZoom=1.6)
 inkW=0 inkH=0 drawing=943x1024 revealWidth=0.0
 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)

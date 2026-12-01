@@ -3,7 +3,7 @@ lineSource=CARTOON
 model=informative
 accelActive=CPU + XNNPACK fallback=null
 aiAttempts=0 aiInferSize=0 fallbackReason=null
-inferenceMs=14138 (wrapped=14208) genMs=18610
+inferenceMs=30279 (wrapped=30363) genMs=36390
 ink: min=0.0 mean=0.03773022970816255 max=0.92487067 (326x768)
 strokes: outline=550 shading=0 fill=0
 look=LookSettings(feel=CLEAN, paper=PLAIN, misregisterColour=false, post=NONE, onTwos=false, seed=1, showPen=false, penStyle=PENCIL, cameraFollow=false, cameraZoom=1.6)
