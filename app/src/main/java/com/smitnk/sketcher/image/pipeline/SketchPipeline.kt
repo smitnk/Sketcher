@@ -215,17 +215,19 @@ object SketchPipeline {
             progress("Extracting lines", 0.30f)
             val inked = tm.time("analyse") { CartoonLineExtractor.cartoonScore(px, pw, ph, sub) >= AUTO_CARTOON_CUT }
             val cm = if (inked) tm.time("cartoonInk") { CartoonLineExtractor.inkMap(px, pw, ph, settings.detail) } else FloatArray(0)
-            if (bgMask != null) for (i in cm.indices) if (bgMask[i]) cm[i] = 0f
+            val keep = ClassicEdges.keepMask(bgMask, pw, ph)
+            if (keep != null) for (i in cm.indices) if (!keep[i]) cm[i] = 0f
             check()
-            if (inked && hasStrongInk(cm, pw, ph, sub, bgMask)) { ink = cm; classicInk = true }
+            // cartoon ink is trusted only when it also draws the silhouette: a photo with a dark flat subject yields a few
+            // dark blobs (hair, shoes) that pass hasStrongInk but leave most of the figure undrawn
+            val cartoonOk = inked && hasStrongInk(cm, pw, ph, sub, bgMask) &&
+                (bgMask == null || ClassicEdges.silhouetteCoverage(cm, bgMask, pw, ph) >= ClassicEdges.MIN_SILHOUETTE)
+            if (cartoonOk) { ink = cm; classicInk = true }
             else {
-                // renders / photos: normalised multi-channel edge map (same normalisation as model ink)
+                // renders / photos: normalised edge map (percentile of the subject's own gradient, silhouette kept, density capped)
                 val strength = if (sub.hasBackground) 0f else 1f
                 val src = if (strength <= 0f) px else tm.time("preFilter") { PreFilter.smoothTextures(px, pw, ph, strength) }
-                val e = tm.time("edgeInk") { edgeInk(src, pw, ph) }
-                val valid = if (bgMask != null) BooleanArray(pw * ph) { !bgMask[it] } else null
-                if (bgMask != null) for (i in e.indices) if (bgMask[i]) e[i] = 0f
-                normaliseInk(e, valid, pw, ph)
+                val e = tm.time("edgeInk") { ClassicEdges.extract(src, pw, ph, bgMask) }
                 if (hasStrongInk(e, pw, ph, sub, bgMask)) { ink = e; classicInk = true; classicNormalised = true }
             }
         }
@@ -245,7 +247,9 @@ object SketchPipeline {
             outline = tm.time("vectorize") { LineArtVectorizer.vectorize(inkMap, pw, ph, cleanDetail(settings, settings.detail), lineWidth, settings.maxStrokes) }
         }
         // never keep junk in the backdrop or a frame drawn around the image edge
-        outline = dropBackgroundStrokes(outline ?: emptyList(), pw, ph, bgMask)
+        // CLASSIC keeps ink up to SIL_PAD px into the backdrop (silhouette edges), so later clipping uses the eroded mask
+        val bgClip = if (source == LineSource.CLASSIC) ClassicEdges.erodedBg(bgMask, pw, ph) else bgMask
+        outline = dropBackgroundStrokes(outline ?: emptyList(), pw, ph, bgClip)
         check()
 
         var shading: List<Stroke> = emptyList()
@@ -282,7 +286,7 @@ object SketchPipeline {
         val usesInk = (source == LineSource.AI || source == LineSource.CARTOON || classicInk) && finalInk != null
         if (settings.outlineStyle == OutlineStyle.PENCIL_REVEAL && usesInk && !(settings.colourFill && source != LineSource.CARTOON && !classicInk)) {
             progress("Pencil texture", 0.95f)
-            val vis = inkVisibility(finalInk ?: FloatArray(pw * ph), pw, ph, sub, bgMask, normalised = source == LineSource.AI || fusedInk || classicNormalised)
+            val vis = inkVisibility(finalInk ?: FloatArray(pw * ph), pw, ph, sub, bgClip, normalised = source == LineSource.AI || fusedInk || classicNormalised)
             val r = revealRadius(settings.lineWidth, pw, ph)
             val base = outline
             val cover = tm.time("coverage") { InkCoverage.coverageStrokes(vis, pw, ph, base, r, COVER_THRESHOLD, settings.lineWidth) }
@@ -297,7 +301,7 @@ object SketchPipeline {
         // ink it left uncovered so faces survive; the same normalised ink drives both styles.
         if (settings.outlineStyle == OutlineStyle.CLEAN_VECTOR && usesInk) {
             progress("Face detail", 0.95f)
-            val vis = inkVisibility(finalInk ?: FloatArray(pw * ph), pw, ph, sub, bgMask, normalised = source == LineSource.AI || fusedInk || classicNormalised)
+            val vis = inkVisibility(finalInk ?: FloatArray(pw * ph), pw, ph, sub, bgClip, normalised = source == LineSource.AI || fusedInk || classicNormalised)
             val base = outline
             val r = CLEAN_COVER_RADIUS * settings.lineWidth * (max(pw, ph) / 1024f).coerceIn(0.6f, 2.2f)
             val cover = tm.time("coverage") { InkCoverage.coverageStrokes(vis, pw, ph, base, r, CLEAN_COVER_THRESHOLD, settings.lineWidth * 0.6f) }

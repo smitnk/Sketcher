@@ -212,39 +212,10 @@ object SubjectCrop {
         val bgFrac = bgCount.toFloat() / n
         if (bgFrac < 0.15f || borderBg < 0.40f * borderTotal) return full(w, h)
 
-        // ---- subject = not background, opened to drop hairline seams between backgrounds
+        // ---- subject = not background; box from the full connected foreground (thin limbs kept)
         val fg = BooleanArray(n) { !bg[it] }
-        val r = max(1, (max(sw, sh) / 128.0).roundToInt())
-        val opened = dilate(erode(fg, sw, sh, r), sw, sh, r)
-        // keep components that are not tiny compared with the biggest one
-        val comp = IntArray(n); val sizes = ArrayList<Int>(); val boxes = ArrayList<IntArray>()
-        for (s in 0 until n) {
-            if (!opened[s] || comp[s] != 0) continue
-            val id = sizes.size + 1
-            var head = 0; var tail = 0
-            queue[tail++] = s; comp[s] = id
-            var bx0 = sw; var by0 = sh; var bx1 = -1; var by1 = -1
-            while (head < tail) {
-                val i = queue[head++]
-                val x = i % sw; val y = i / sw
-                bx0 = min(bx0, x); bx1 = max(bx1, x); by0 = min(by0, y); by1 = max(by1, y)
-                for (d in 0 until 4) {
-                    val nx = x + (if (d == 0) -1 else if (d == 1) 1 else 0)
-                    val ny = y + (if (d == 2) -1 else if (d == 3) 1 else 0)
-                    if (nx < 0 || ny < 0 || nx >= sw || ny >= sh) continue
-                    val j = ny * sw + nx
-                    if (opened[j] && comp[j] == 0) { comp[j] = id; queue[tail++] = j }
-                }
-            }
-            sizes.add(tail); boxes.add(intArrayOf(bx0, by0, bx1, by1))
-        }
-        if (sizes.isEmpty()) return full(w, h)
-        val biggest = sizes.max()
-        var ux0 = sw; var uy0 = sh; var ux1 = -1; var uy1 = -1
-        for (c in sizes.indices) if (sizes[c] >= 0.05f * biggest) {
-            val b = boxes[c]
-            ux0 = min(ux0, b[0]); uy0 = min(uy0, b[1]); ux1 = max(ux1, b[2]); uy1 = max(uy1, b[3])
-        }
+        val bx = subjectBox(fg, sw, sh) ?: return full(w, h)
+        val ux0 = bx[0]; val uy0 = bx[1]; val ux1 = bx[2]; val uy1 = bx[3]
         // small-scale -> full-res rectangle (+margin of the longer subject side)
         val fx0 = ux0 * sc.toFloat(); val fy0 = uy0 * sc.toFloat()
         val fx1 = (ux1 + 1) * sc.toFloat(); val fy1 = (uy1 + 1) * sc.toFloat()
@@ -266,6 +237,65 @@ object SubjectCrop {
             }
         }
         return Result(w, h, x0, y0, x1, y1, mask, bgFrac)
+    }
+
+    /**
+     * Subject box [x0,y0,x1,y1] (inclusive) of a foreground mask. The opened mask (drops hairline seams) only
+     * picks the main body; the box then covers the whole 8-connected, slightly closed foreground reached from
+     * it, so thin arms/legs that opening would erase still count. Small blobs (< 0.3% area) not touching the
+     * main body's dilation are ignored. Never smaller than the main opened components' extent.
+     */
+    internal fun subjectBox(fg: BooleanArray, sw: Int, sh: Int): IntArray? {
+        val n = sw * sh
+        val r = max(1, (max(sw, sh) / 128.0).roundToInt())
+        val opened = dilate(erode(fg, sw, sh, r), sw, sh, r)
+        val closed = erode(dilate(fg, sw, sh, 1), sw, sh, 1)
+        val ext = BooleanArray(n) { closed[it] || fg[it] }
+        val comp = IntArray(n); val queue = IntArray(n)
+        val sizes = ArrayList<Int>(); val boxes = ArrayList<IntArray>(); val seeds = ArrayList<Boolean>()
+        fun label(mask: BooleanArray) {
+            java.util.Arrays.fill(comp, 0)
+            sizes.clear(); boxes.clear()
+            for (s in 0 until n) {
+                if (!mask[s] || comp[s] != 0) continue
+                val id = sizes.size + 1
+                var head = 0; var tail = 0
+                queue[tail++] = s; comp[s] = id
+                var bx0 = sw; var by0 = sh; var bx1 = -1; var by1 = -1
+                while (head < tail) {
+                    val i = queue[head++]
+                    val x = i % sw; val y = i / sw
+                    bx0 = min(bx0, x); bx1 = max(bx1, x); by0 = min(by0, y); by1 = max(by1, y)
+                    for (dy in -1..1) for (dx in -1..1) {
+                        if (dx == 0 && dy == 0) continue
+                        val nx = x + dx; val ny = y + dy
+                        if (nx < 0 || ny < 0 || nx >= sw || ny >= sh) continue
+                        val j = ny * sw + nx
+                        if (mask[j] && comp[j] == 0) { comp[j] = id; queue[tail++] = j }
+                    }
+                }
+                sizes.add(tail); boxes.add(intArrayOf(bx0, by0, bx1, by1))
+            }
+        }
+        label(opened)
+        if (sizes.isEmpty()) return null
+        val biggest = sizes.max()
+        val main = BooleanArray(n)
+        var ux0 = sw; var uy0 = sh; var ux1 = -1; var uy1 = -1
+        for (c in sizes.indices) if (sizes[c] >= 0.05f * biggest) {
+            val b = boxes[c]
+            ux0 = min(ux0, b[0]); uy0 = min(uy0, b[1]); ux1 = max(ux1, b[2]); uy1 = max(uy1, b[3])
+            for (i in 0 until n) if (comp[i] == c + 1) main[i] = true
+        }
+        val near = dilate(main, sw, sh, max(1, r))
+        label(ext)
+        val keep = BooleanArray(sizes.size)
+        for (i in 0 until n) if (comp[i] != 0 && (main[i] || near[i])) keep[comp[i] - 1] = true
+        for (c in sizes.indices) if (keep[c] || sizes[c] >= 0.003f * n) {
+            val b = boxes[c]
+            ux0 = min(ux0, b[0]); uy0 = min(uy0, b[1]); ux1 = max(ux1, b[2]); uy1 = max(uy1, b[3])
+        }
+        return intArrayOf(ux0, uy0, ux1, uy1)
     }
 
     private fun erode(a: BooleanArray, w: Int, h: Int, r: Int): BooleanArray = morph(a, w, h, r, true)

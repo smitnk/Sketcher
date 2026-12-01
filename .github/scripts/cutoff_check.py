@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Engine-cutoff detector (numpy + PIL).  python3 cutoff_check.py <cutoff_dir> [--images <testimages_dir>] | --selftest
+"""Engine-cutoff detector (numpy + PIL).  python3 cutoff_check.py <cutoff_dir> [--images <ignored>] | --selftest
 
 Per run (<dir>/debug/<label>/): ink = final_render pixels that differ from the paper colour; subject = subject_mask.png.
 Edge coverage = fraction of subject-mask boundary pixels within a dilated-ink neighbourhood (~2% of subject size).
 Verdicts: CUTOFF (overall < 0.6, a significant outer band < 0.35, or >=2 significant 6x6 cells < 0.15),
-CLIPPED (subject touches a frame side whose original image border is plain backdrop), ENGINE_FALLBACK
-(requested engine != crop.txt lineSource), NO_MASK (no backdrop found -> nothing to compare), NO_DUMP.
+CLIPPED (a side that crop.txt's crop box cut through, where the subject mask still has foreground on that
+side of the drawing, ignoring blobs < 0.3% of the image), ENGINE_FALLBACK (requested engine != crop.txt lineSource),
+NO_MASK (mask unreliable: > 55% foreground or > 25 blobs > 0.05% area, or no usable backdrop -> not judged),
+NO_DUMP.
 """
 import os, re, sys, csv, tempfile, shutil
 import numpy as np
@@ -42,18 +44,69 @@ def paper_colour(rgb):
     return np.median(b, axis=0)
 
 
-def side_bg_fraction(rgb):
-    """Per side: fraction of border pixels close to the overall border median colour (plain backdrop)."""
-    pc = paper_colour(rgb)
-    d = lambda v: (np.abs(v.astype(np.int32) - pc).max(axis=-1) <= 40).mean()
-    return {"left": d(rgb[:, 0]), "right": d(rgb[:, -1]), "top": d(rgb[0]), "bottom": d(rgb[-1])}
+def blob_filter(a, min_px):
+    """Sizes of 4-connected foreground blobs, and a copy of `a` without blobs smaller than min_px.
+    Row runs are found with numpy, then merged with a small union-find (no scipy needed)."""
+    runs, rows = [], {}
+    for y in range(a.shape[0]):
+        d = np.diff(np.concatenate([[0], a[y].astype(np.int8), [0]]))
+        for s, e in zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1)):
+            rows.setdefault(y, []).append(len(runs))
+            runs.append((y, int(s), int(e)))
+    parent = list(range(len(runs)))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for y in range(1, a.shape[0]):
+        for i in rows.get(y, []):
+            _, s, e = runs[i]
+            for j in rows.get(y - 1, []):
+                _, s2, e2 = runs[j]
+                if s < e2 and s2 < e:  # overlapping in x on adjacent rows -> same blob
+                    parent[find(i)] = find(j)
+    root = [find(i) for i in range(len(runs))]
+    size = {}
+    for i, (y, s, e) in enumerate(runs):
+        size[root[i]] = size.get(root[i], 0) + (e - s)
+    keep = np.zeros(a.shape, bool)
+    for i, (y, s, e) in enumerate(runs):
+        if size[root[i]] >= min_px:
+            keep[y, s:e] = True
+    return list(size.values()), keep
 
 
-def analyse(final, mask, source, original=None):
-    """final/source/original: HxWx3 uint8; mask: HxW bool. Returns dict of metrics (no verdict mixing with engine info)."""
+def unreliable(mask):
+    """Busy backgrounds (e.g. grass) give masks we should not judge."""
+    h, w = mask.shape
+    if mask.mean() > 0.55:
+        return True
+    sizes, _ = blob_filter(mask, 0)
+    return sum(s > 0.0005 * h * w for s in sizes) > 25
+
+
+def clipped_sides(mask, crop):
+    """crop = (x0, y0, x1, y1, W, H) from crop.txt, W x H being the full source. A side is clipped only when
+    the crop box cut that side off (x0>0, x1<W, y0>0, y1<H) and the cleaned mask still has subject on that drawing edge."""
+    if crop is None:
+        return []
+    x0, y0, x1, y1, W, H = crop
+    h, w = mask.shape
+    _, clean = blob_filter(mask, 0.003 * h * w)
+    cut = {"left": x0 > 0, "right": x1 < W, "top": y0 > 0, "bottom": y1 < H}
+    edge = {"left": clean[:, 0], "right": clean[:, -1], "top": clean[0], "bottom": clean[-1]}
+    return [s for s in ("left", "right", "top", "bottom") if cut[s] and edge[s].mean() > 0.01]
+
+
+def analyse(final, mask, source, crop=None):
+    """final/source: HxWx3 uint8; mask: HxW bool; crop: crop.txt box tuple or None.
+    Returns dict of metrics (no verdict mixing with engine info)."""
     h, w = mask.shape
     res = {"cov": None, "worst_band": None, "worst_band_name": "", "bad_cells": 0, "clipped": [], "verdict": []}
-    if mask.mean() > 0.999 or mask.sum() < 50:
+    if mask.mean() > 0.999 or mask.sum() < 50 or unreliable(mask):
         res["verdict"].append("NO_MASK")
         return res, None
     ys, xs = np.where(mask)
@@ -96,35 +149,22 @@ def analyse(final, mask, source, original=None):
     res["bad_cells"] = len(bad)
     if res["cov"] < OVERALL_MIN or (wname and worst < BAND_MIN) or len(bad) >= 2:
         res["verdict"].append("CUTOFF")
-    # crop clipping: subject touches a frame side that is plain backdrop in the original image
-    ref = original if original is not None else source
-    bgf = side_bg_fraction(ref)
-    touch = {"left": mask[:, 0].mean(), "right": mask[:, -1].mean(), "top": mask[0].mean(), "bottom": mask[-1].mean()}
-    for s in touch:
-        if touch[s] > 0.015 and bgf[s] > 0.9:
-            res["clipped"].append(s)
+    # crop clipping: the crop box cut a side through the subject
+    res["clipped"] = clipped_sides(mask, crop)
     if res["clipped"]:
         res["verdict"].append("CLIPPED")
     return res, edge & ~near  # uncovered edge pixels
 
 
 def parse_crop(path):
-    d = {}
+    d = {"crop": None}
     if os.path.exists(path):
         t = open(path, errors="ignore").read()
         m = re.search(r"lineSource=(\S+)", t); d["lineSource"] = m.group(1) if m else ""
         m = re.search(r"genMs=(\d+)", t); d["genMs"] = m.group(1) if m else ""
+        m = re.search(r"crop: x0=(\d+) y0=(\d+) x1=(\d+) y1=(\d+) of (\d+)x(\d+)", t)
+        d["crop"] = tuple(int(v) for v in m.groups()) if m else None
     return d
-
-
-def find_original(images, name):
-    if not images:
-        return None
-    for ext in ("jpg", "jpeg", "png", "webp"):
-        p = os.path.join(images, f"{name}.{ext}")
-        if os.path.exists(p):
-            return load(p, "RGB")
-    return None
 
 
 def tile(rgb, th):
@@ -132,7 +172,7 @@ def tile(rgb, th):
     return im.resize((max(1, int(im.width * th / im.height)), th))
 
 
-def run_dir(root, images):
+def run_dir(root):
     meta = {}
     mp = os.path.join(root, "meta.tsv")
     if os.path.exists(mp):
@@ -142,7 +182,6 @@ def run_dir(root, images):
     rows, tiles, TH = [], [], 260
     for lab in labels:
         m = meta.get(lab, {})
-        img = m.get("img") or lab.split("_")[0]
         eng = m.get("engine") or (lab.split("_")[1] if "_" in lab else "?")
         d = os.path.join(root, "debug", lab)
         crop = parse_crop(os.path.join(d, "crop.txt"))
@@ -155,7 +194,7 @@ def run_dir(root, images):
         final = load(os.path.join(d, need[0]), "RGB")
         mask = load(os.path.join(d, need[1]), "L") > 127
         src = load(os.path.join(d, need[2]), "RGB")
-        res, unc = analyse(final, mask, src, find_original(images, img))
+        res, unc = analyse(final, mask, src, crop["crop"])
         v = list(res["verdict"])
         if eng in EXPECT and crop.get("lineSource") and crop["lineSource"] != EXPECT[eng]:
             v.append("ENGINE_FALLBACK")
@@ -222,11 +261,44 @@ def selftest():
     print(f"full ink : cov={full['cov']:.2f} verdict={full['verdict']}")
     print(f"left arm missing: cov={cut['cov']:.2f} band={cut['worst_band']:.2f}({cut['worst_band_name']}) cells={cut['bad_cells']} verdict={cut['verdict']} uncovered_px={int(unc.sum())}")
     ok &= full["verdict"] == [] and cut["verdict"] == ["CUTOFF"]
-    # clipping: figure touches the left frame side while the original image had plain backdrop there
-    cm = mask.copy(); cm[:, :60] = cm[:, 60:61]              # arm continues to the frame edge
-    clip, _ = analyse(render(cm & ~erode4(cm)), cm, src, original=paper)
+
+    # CLIPPED, left: arm runs to the left edge and the crop box cut 60 px off the original left side
+    cm = mask.copy(); cm[:, :60] = cm[:, 60:61]
+    clip, _ = analyse(render(cm & ~erode4(cm)), cm, src, (60, 0, 400, 400, 400, 400))
     print(f"clipped  : clipped_sides={clip['clipped']} verdict={clip['verdict']}")
-    ok &= "CLIPPED" in clip["verdict"]
+    ok &= clip["clipped"] == ["left"] and "CLIPPED" in clip["verdict"]
+
+    # not CLIPPED: feet reach the bottom row but the crop box is not cut at the bottom (y1 == H)
+    feet = mask.copy(); feet[360:, 170:230] = True
+    nb, _ = analyse(render(feet & ~erode4(feet)), feet, src, (0, 0, 400, 400, 400, 400))
+    print(f"feet, uncut bottom: clipped_sides={nb['clipped']} verdict={nb['verdict']}")
+    ok &= nb["clipped"] == [] and nb["verdict"] == []
+
+    # CLIPPED, bottom: same feet, but the crop box was cut 30 px above the original bottom
+    cb, _ = analyse(render(feet & ~erode4(feet)), feet, src, (0, 0, 400, 370, 400, 400))
+    print(f"feet, cut bottom  : clipped_sides={cb['clipped']} verdict={cb['verdict']}")
+    ok &= cb["clipped"] == ["bottom"]
+
+    # not CLIPPED: a speck on the cut left edge is below 0.3% of the image area and is ignored
+    speck = mask.copy(); speck[10:14, 0:4] = True
+    sp, _ = analyse(render(speck & ~erode4(speck)), speck, src, (60, 0, 400, 400, 400, 400))
+    print(f"speck on cut side : clipped_sides={sp['clipped']} verdict={sp['verdict']}")
+    ok &= sp["clipped"] == [] and "CLIPPED" not in sp["verdict"]
+
+    # NO_MASK: busy background covering > 55% of the image
+    busy = np.zeros_like(mask); busy[:, :240] = True
+    bz, _ = analyse(render(busy & ~erode4(busy)), busy, src)
+    print(f"busy background  : verdict={bz['verdict']}")
+    ok &= bz["verdict"] == ["NO_MASK"]
+
+    # NO_MASK: 30 separate blobs of 100 px (> 0.05% of 160000 px) -> unreliable
+    many = np.zeros_like(mask)
+    for k in range(30):
+        many[10 + 75 * (k // 6):20 + 75 * (k // 6), 10 + 65 * (k % 6):20 + 65 * (k % 6)] = True
+    mn, _ = analyse(render(many & ~erode4(many)), many, src)
+    print(f"30 blobs         : verdict={mn['verdict']}")
+    ok &= mn["verdict"] == ["NO_MASK"]
+
     # end-to-end via run_dir on a temp tree
     tmp = tempfile.mkdtemp()
     for lab, ink in (("selftest_flow", cut_ink), ("selftest_ai", outline)):
@@ -234,10 +306,10 @@ def selftest():
         Image.fromarray(render(ink)).save(os.path.join(d, "final_render.png"))
         Image.fromarray((mask * 255).astype(np.uint8)).save(os.path.join(d, "subject_mask.png"))
         Image.fromarray(src).save(os.path.join(d, "source.png"))
-        open(os.path.join(d, "crop.txt"), "w").write("lineSource=CLASSIC\ngenMs=123\n")
+        open(os.path.join(d, "crop.txt"), "w").write("crop: x0=0 y0=0 x1=400 y1=400 of 400x400\nlineSource=CLASSIC\ngenMs=123\n")
     with open(os.path.join(tmp, "meta.tsv"), "w") as f:
         f.write("label\timg\tengine\nselftest_flow\tx\tflow\nselftest_ai\tx\tai\n")
-    rows = run_dir(tmp, None)
+    rows = run_dir(tmp)
     rv = {r["label"]: r["verdict"] for r in rows}
     ok &= "CUTOFF" in rv["selftest_flow"] and "ENGINE_FALLBACK" in rv["selftest_flow"] and "CUTOFF" not in rv["selftest_ai"] and os.path.exists(os.path.join(tmp, "sheet.jpg"))
     shutil.rmtree(tmp)
@@ -251,5 +323,4 @@ if __name__ == "__main__":
         sys.exit(selftest())
     if not a:
         sys.exit(__doc__)
-    imgs = a[a.index("--images") + 1] if "--images" in a else None
-    run_dir(a[0], imgs)
+    run_dir(a[0])  # --images <dir> is still accepted by the workflow but no longer needed
