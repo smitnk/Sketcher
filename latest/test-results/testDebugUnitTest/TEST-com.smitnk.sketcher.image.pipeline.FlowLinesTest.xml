@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.image.pipeline.FlowLinesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-29T16:24:19" hostname="runnervm3lb7s" time="0.544">
+<testsuite name="com.smitnk.sketcher.image.pipeline.FlowLinesTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T05:45:03" hostname="runnervm3lb7s" time="0.619">
   <properties/>
-  <testcase name="outputIsInUnitRangeAndSizeMatchesInput" classname="com.smitnk.sketcher.image.pipeline.FlowLinesTest" time="0.198"/>
-  <testcase name="circleGivesContinuousRing" classname="com.smitnk.sketcher.image.pipeline.FlowLinesTest" time="0.078"/>
-  <testcase name="flatInteriorAndBackgroundAreClean" classname="com.smitnk.sketcher.image.pipeline.FlowLinesTest" time="0.067"/>
+  <testcase name="outputIsInUnitRangeAndSizeMatchesInput" classname="com.smitnk.sketcher.image.pipeline.FlowLinesTest" time="0.21"/>
+  <testcase name="circleGivesContinuousRing" classname="com.smitnk.sketcher.image.pipeline.FlowLinesTest" time="0.13"/>
+  <testcase name="flatInteriorAndBackgroundAreClean" classname="com.smitnk.sketcher.image.pipeline.FlowLinesTest" time="0.094"/>
   <testcase name="detailMapsToTau" classname="com.smitnk.sketcher.image.pipeline.FlowLinesTest" time="0.0"/>
-  <testcase name="largeInputIsDownscaledAndFast" classname="com.smitnk.sketcher.image.pipeline.FlowLinesTest" time="0.201"/>
+  <testcase name="largeInputIsDownscaledAndFast" classname="com.smitnk.sketcher.image.pipeline.FlowLinesTest" time="0.185"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

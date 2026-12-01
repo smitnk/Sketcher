@@ -1,0 +1,1 @@
+kind=bg box=0,0,671,1018 size=671x1024 bgFraction=0.42781624

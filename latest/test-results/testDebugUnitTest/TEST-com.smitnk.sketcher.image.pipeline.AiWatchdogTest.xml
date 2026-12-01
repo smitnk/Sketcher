@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.smitnk.sketcher.image.pipeline.AiWatchdogTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T05:45:02" hostname="runnervm3lb7s" time="0.005">
+  <properties/>
+  <testcase name="measuredSpeedUsed" classname="com.smitnk.sketcher.image.pipeline.AiWatchdogTest" time="0.004"/>
+  <testcase name="crashAlwaysTripsBreaker" classname="com.smitnk.sketcher.image.pipeline.AiWatchdogTest" time="0.0"/>
+  <testcase name="plainTimeoutDoesNotTripBreaker" classname="com.smitnk.sketcher.image.pipeline.AiWatchdogTest" time="0.0"/>
+  <testcase name="coldTimeoutScalesWithPixels" classname="com.smitnk.sketcher.image.pipeline.AiWatchdogTest" time="0.0"/>
+  <testcase name="clampedBetweenFloorAndCap" classname="com.smitnk.sketcher.image.pipeline.AiWatchdogTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

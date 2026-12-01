@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.ui.CropMathTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-29T16:24:23" hostname="runnervm3lb7s" time="0.0">
+<testsuite name="com.smitnk.sketcher.ui.CropMathTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T05:45:07" hostname="runnervm3lb7s" time="0.002">
   <properties/>
-  <testcase name="ratioLockStaysInsidePhoto" classname="com.smitnk.sketcher.ui.CropMathTest" time="0.0"/>
+  <testcase name="ratioLockStaysInsidePhoto" classname="com.smitnk.sketcher.ui.CropMathTest" time="0.001"/>
   <testcase name="ratioLockKeepsPixelRatio" classname="com.smitnk.sketcher.ui.CropMathTest" time="0.0"/>
   <testcase name="moveKeepsSizeAndClampsAtEdges" classname="com.smitnk.sketcher.ui.CropMathTest" time="0.0"/>
   <testcase name="clampsInsidePhotoAndMinSize" classname="com.smitnk.sketcher.ui.CropMathTest" time="0.0"/>
