@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.anim.ArrivalMapTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:32:13" hostname="ip-10-0-138-148" time="0.092">
+<testsuite name="com.smitnk.sketcher.anim.ArrivalMapTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:39:33" hostname="runnervm3lb7s" time="0.09">
   <properties/>
-  <testcase name="coverageEqualsUnion" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.014"/>
-  <testcase name="monotonicAlongStroke" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.0"/>
-  <testcase name="bakeSpeed" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.077"/>
+  <testcase name="coverageEqualsUnion" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.019"/>
+  <testcase name="monotonicAlongStroke" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.001"/>
+  <testcase name="bakeSpeed" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.069"/>
   <testcase name="earliestWins" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.0"/>
-  <system-out><![CDATA[ARRIVAL_BAKE_MS=30
+  <system-out><![CDATA[ARRIVAL_BAKE_MS=22
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
