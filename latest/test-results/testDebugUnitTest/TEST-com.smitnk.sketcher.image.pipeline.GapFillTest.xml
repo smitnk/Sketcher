@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.smitnk.sketcher.image.pipeline.GapFillTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:32:17" hostname="ip-10-0-138-148" time="0.013">
+  <properties/>
+  <testcase name="lineBetweenTwoRegionsStaysUnfilled" classname="com.smitnk.sketcher.image.pipeline.GapFillTest" time="0.002"/>
+  <testcase name="smallDistinctRegionIsKept" classname="com.smitnk.sketcher.image.pipeline.GapFillTest" time="0.001"/>
+  <testcase name="specksAndSliverAreFilled" classname="com.smitnk.sketcher.image.pipeline.GapFillTest" time="0.002"/>
+  <testcase name="sliverGoesToLongestBorder" classname="com.smitnk.sketcher.image.pipeline.GapFillTest" time="0.001"/>
+  <testcase name="regionsWithSourceKeepsFeatureAndLeavesNoGaps" classname="com.smitnk.sketcher.image.pipeline.GapFillTest" time="0.006"/>
+  <testcase name="linePixelsUnderLineTakeSurroundingRegion" classname="com.smitnk.sketcher.image.pipeline.GapFillTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

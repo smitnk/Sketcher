@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.smitnk.sketcher.image.inbetween.InbetweenTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:32:15" hostname="ip-10-0-138-148" time="0.001">
+  <properties/>
+  <testcase name="mismatchedStructureFallsBack" classname="com.smitnk.sketcher.image.inbetween.InbetweenTest" time="0.001"/>
+  <testcase name="midpointOfShiftedStrokeIsHalfShift" classname="com.smitnk.sketcher.image.inbetween.InbetweenTest" time="0.0"/>
+  <testcase name="resampleIsEvenlySpaced" classname="com.smitnk.sketcher.image.inbetween.InbetweenTest" time="0.0"/>
+  <testcase name="differentPointCountsAreResampledAndColourWidthLerp" classname="com.smitnk.sketcher.image.inbetween.InbetweenTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

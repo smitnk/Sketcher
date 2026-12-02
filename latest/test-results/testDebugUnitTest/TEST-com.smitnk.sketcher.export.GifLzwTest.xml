@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.export.GifLzwTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:24:42" hostname="runnervm5g69j" time="0.001">
+<testsuite name="com.smitnk.sketcher.export.GifLzwTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:32:14" hostname="ip-10-0-138-148" time="0.0">
   <properties/>
-  <testcase name="emptyInputEmitsClearAndEoiOnly" classname="com.smitnk.sketcher.export.GifLzwTest" time="0.001"/>
+  <testcase name="emptyInputEmitsClearAndEoiOnly" classname="com.smitnk.sketcher.export.GifLzwTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

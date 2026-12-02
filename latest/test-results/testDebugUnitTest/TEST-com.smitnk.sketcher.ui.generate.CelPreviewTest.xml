@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.ui.generate.CelPreviewTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:24:51" hostname="runnervm5g69j" time="0.01">
+<testsuite name="com.smitnk.sketcher.ui.generate.CelPreviewTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:32:20" hostname="ip-10-0-138-148" time="0.009">
   <properties/>
-  <testcase name="downscalesAndFillsEveryPixelOpaque" classname="com.smitnk.sketcher.ui.generate.CelPreviewTest" time="0.01"/>
+  <testcase name="downscalesAndFillsEveryPixelOpaque" classname="com.smitnk.sketcher.ui.generate.CelPreviewTest" time="0.009"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

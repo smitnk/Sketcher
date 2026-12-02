@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:24:45" hostname="runnervm5g69j" time="1.652">
+<testsuite name="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:32:16" hostname="ip-10-0-138-148" time="1.307">
   <properties/>
-  <testcase name="extractCoversSilhouetteDespiteBrightFace" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.501"/>
-  <testcase name="fragmentsDoNotCountAsSilhouette" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.42"/>
-  <testcase name="classicInkDensityIsCapped" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.406"/>
-  <testcase name="classicCoversDarkFigureSilhouette" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.324"/>
-  <testcase name="capDensityKeepsStrongestOnly" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.001"/>
+  <testcase name="extractCoversSilhouetteDespiteBrightFace" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.436"/>
+  <testcase name="fragmentsDoNotCountAsSilhouette" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.388"/>
+  <testcase name="classicInkDensityIsCapped" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.27"/>
+  <testcase name="classicCoversDarkFigureSilhouette" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.213"/>
+  <testcase name="capDensityKeepsStrongestOnly" classname="com.smitnk.sketcher.image.pipeline.ClassicLowContrastTest" time="0.0"/>
   <system-out><![CDATA[extract silhouette coverage = 1.0
 total stroke length = 6537.24
 silhouette coverage = 0.9830139 strokes=82
