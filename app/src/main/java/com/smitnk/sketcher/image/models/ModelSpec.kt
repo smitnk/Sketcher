@@ -205,6 +205,22 @@ object ModelSpecs {
         fp16 = true, maxPixels = 768 * 768, licence = "MIT (zhenglinpan/AniLines)", grayPlusSobel = true,
     )
 
+    /**
+     * MangaLineExtraction (MIT, ljsabc / Chengze Li; SIGGRAPH 2017), fp16 ONNX with dynamic H/W, multiple of 16. The graph takes
+     * RGB 0..1 like the others (gray conversion x255 and output /255 are baked in by tools/manga_lab/run.py): white paper, dark lines.
+     * enable after manga-lab: fill sha256/size from the workflow log, add to CARTOON below, then add the card text in SketchViewModel.cartoonModels.
+     */
+    // val MANGA_LINES = ModelSpec(
+    //     id = "manga_lines", name = "Manga clean lines",
+    //     description = "Download. Clean ink lines, ignores shading and dots. Best for cartoons/manga.",
+    //     fileName = "manga_lines_fp16.onnx",
+    //     inputNorm = InputNorm.ZERO_ONE, outputRange = OutputRange.ZERO_ONE,
+    //     inkPolarity = InkPolarity.INK_IS_LOW, sizeMultiple = 16,
+    //     downloadUrl = "https://github.com/smitnk/Sketcher/releases/download/models-v1/manga_lines_fp16.onnx",
+    //     sha256 = "<sha256 from lab>", sizeBytes = 0L, // enable after manga-lab: sha256/size
+    //     fp16 = true, maxPixels = 768 * 768, cartoon = true, licence = "MIT (ljsabc/MangaLineExtraction)",
+    // )
+
     /** User-selectable AI line models. */
     val ALL: List<ModelSpec> = listOf(INFORMATIVE, REALISTIC, COARSE, ANIME, ANILINES)
     const val DEFAULT_ID = "informative"

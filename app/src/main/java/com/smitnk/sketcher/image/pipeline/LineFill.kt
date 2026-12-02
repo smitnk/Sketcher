@@ -24,7 +24,7 @@ object LineFill {
     /** Regions smaller than this fraction of the image are merged into a neighbour. */
     private const val MIN_AREA_FRAC = 0.0002f
 
-    fun regions(ink: BooleanArray, width: Int, height: Int, gap: GapClosing = GapClosing.MEDIUM): RegionMap {
+    fun regions(ink: BooleanArray, width: Int, height: Int, gap: GapClosing = GapClosing.MEDIUM, src: IntArray? = null): RegionMap {
         val n = width * height
         require(width > 0 && height > 0 && ink.size >= n) { "ink mask too small" }
         val lab = IntArray(n) { -1 }
@@ -90,7 +90,9 @@ object LineFill {
         val minArea = max(1, (n * MIN_AREA_FRAC).toInt())
         var largest = -1
         for (k in 0 until next) if (largest < 0 || area[k] > area[largest]) largest = k
-        val keep = BooleanArray(next) { area[it] >= minArea || it == largest }
+        // with a source image GapFill decides instead: keeps real small features, merges the rest by longest border
+        val keep = BooleanArray(next) { src != null || area[it] >= minArea || it == largest }
+        if (src != null && src.size >= n) GapFill.fill(lab, ink, src, width, height, next)
         var qn = 0
         for (i in 0 until n) {
             if (lab[i] >= 0 && !keep[lab[i]]) lab[i] = -1

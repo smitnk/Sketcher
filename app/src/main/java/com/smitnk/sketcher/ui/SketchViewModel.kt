@@ -2069,6 +2069,33 @@ class SketchViewModel(private val app: Application) : AndroidViewModel(app) {
         switchTo(index + 1)
     }
 
+    /**
+     * New frame between [index] and the next one (it becomes the open frame). Matching vector strokes are
+     * interpolated at 50%; otherwise both frames are stacked at half opacity (onion blend).
+     */
+    fun addInbetween(index: Int) {
+        if (index !in 0 until project.frames.size - 1 || frameBlocked()) return
+        flushStroke()
+        stopFlipbook(restore = false)
+        commitFrameDuration()
+        val a = project.frames[index]
+        val b = project.frames[index + 1]
+        val f = project.copyFrame(a)
+        val hasInk = a.layers.any { it.inkTexture != null } || b.layers.any { it.inkTexture != null }
+        val mixed = if (hasInk) null else com.smitnk.sketcher.image.inbetween.Inbetween.layers(
+            a.layers.map { it.strokes.toList() }, b.layers.map { it.strokes.toList() },
+        )
+        if (mixed != null) {
+            f.layers.forEachIndexed { i, l -> l.strokes.clear(); l.strokes.addAll(mixed[i]) }
+        } else {
+            f.layers.forEach { it.opacity *= 0.5f }
+            project.copyFrame(b).layers.forEach { it.opacity *= 0.5f; f.layers.add(it) }
+        }
+        project.frames.add(index + 1, f)
+        hasProject = true
+        switchTo(index + 1)
+    }
+
     fun deleteFrame(index: Int) {
         if (index !in project.frames.indices) return
         if (project.frames.size <= 1) {

@@ -111,9 +111,14 @@ Ported from SSARCandy/Coherent-Line-Drawing (MIT, (c) 2019 HSU,SHU-HSUAN).
 - AniLines Anime Lineart Extractor by zhenglinpan: https://github.com/zhenglinpan/AniLines-Anime-Lineart-Extractor (detail weights, converted to ONNX fp16)
 - Licence: MIT (same terms as the MIT text below). Used by the Cartoon and AI line art engines; the download is optional.
 
+## 19. MangaLineExtraction (optional download "Manga clean lines", not bundled)
+
+- MangaLineExtraction_PyTorch by ljsabc (Chengze Li), Copyright (c) 2021 Miaomiao Li: https://github.com/ljsabc/MangaLineExtraction_PyTorch (erika.pth weights, converted to ONNX fp16). Paper: "Deep extraction of manga structural lines", SIGGRAPH 2017.
+- Licence: MIT (same terms as the MIT text below). Used only by the Cartoon line engine; the download is optional.
+
 ## MIT License
 
-The text below applies to items 1, 2, 12 and 15. The copyright lines for each are given in their sections above.
+The text below applies to items 1, 2, 12, 15 and 19. The copyright lines for each are given in their sections above.
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy

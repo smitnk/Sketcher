@@ -114,10 +114,16 @@ Sketcher uses the components below.
    https://github.com/zhenglinpan/AniLines-Anime-Lineart-Extractor
    Licence: MIT (same terms as the text below). Used by the Cartoon and AI line art engines.
 
+19. MangaLineExtraction (optional download "Manga clean lines", not bundled)
+   MangaLineExtraction_PyTorch by ljsabc (Chengze Li), Copyright (c) 2021 Miaomiao Li
+   (ONNX fp16 conversion of erika.pth; SIGGRAPH 2017 "Deep extraction of manga structural lines")
+   https://github.com/ljsabc/MangaLineExtraction_PyTorch
+   Licence: MIT (same terms as the text below). Used only by the Cartoon line engine.
+
 ----------------------------------------------------------------------
 MIT License
 
-The text below applies to items 1, 2, 10, 12 and 14. The copyright lines for each
+The text below applies to items 1, 2, 10, 12, 14 and 19. The copyright lines for each
 are given in their sections above.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

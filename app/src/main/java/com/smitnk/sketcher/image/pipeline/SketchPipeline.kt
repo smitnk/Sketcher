@@ -352,7 +352,7 @@ object SketchPipeline {
                 ((c shr 16) and 255) * 299 + ((c shr 8) and 255) * 587 + (c and 255) * 114 < 80_000
             }
         }
-        val map = LineFill.regions(mask, w, h, gap)
+        val map = LineFill.regions(mask, w, h, gap, argb)
         return map to LineFill.flatColours(map, argb, paletteSize)
     }
 

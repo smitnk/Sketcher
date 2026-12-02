@@ -13,6 +13,7 @@ import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -31,12 +32,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.smitnk.sketcher.ui.theme.SketcherTokens
 
-/** Long-press actions of one frame: duplicate, move left/right, delete (the delete asks for confirmation). */
+/** Long-press actions of one frame: duplicate, add in-between, move left/right, delete (the delete asks for confirmation). */
 @Composable
 fun FrameActionsSheet(
     index: Int,
     count: Int,
     onDuplicate: () -> Unit,
+    onInbetween: () -> Unit,
     onMove: (delta: Int) -> Unit,
     onDelete: () -> Unit,
     onDismiss: () -> Unit,
@@ -61,6 +63,7 @@ fun FrameActionsSheet(
                 modifier = Modifier.semantics { heading() }.padding(bottom = SketcherTokens.space8),
             )
             ActionRow(Icons.Default.ContentCopy, "Duplicate", true, onDuplicate)
+            ActionRow(Icons.Default.Add, "Add in-between", index < count - 1, onInbetween)
             ActionRow(Icons.AutoMirrored.Filled.ArrowBack, "Move left", index > 0, onClick = { onMove(-1) })
             ActionRow(Icons.AutoMirrored.Filled.ArrowForward, "Move right", index < count - 1, onClick = { onMove(1) })
             ActionRow(Icons.Default.Delete, "Delete…", count > 1, onDelete, danger = true)

@@ -549,6 +549,7 @@ fun EditorScreen(
             index = a.index,
             count = vm.project.frames.size,
             onDuplicate = { vm.duplicateFrame(a.index); overlay = EditorOverlay.None },
+            onInbetween = { vm.addInbetween(a.index); overlay = EditorOverlay.None },
             onMove = { delta ->
                 FrameOps.moveTarget(a.index, delta, vm.project.frames.size)?.let { to ->
                     vm.moveFrame(a.index, to)
