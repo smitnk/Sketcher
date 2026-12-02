@@ -1,4 +1,4 @@
 --------- beginning of main
-12-01 07:10:03.415 12669 12669 I SketcherGen: GEN_DONE ms=11812 outline=147 shading=0 fill=0 size=516x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 07:10:06.386 12669 12690 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/beard_flow_pencil
-12-01 07:10:30.914 12669 12669 I SketcherGen: ANIM_END progress=1.0 revealedFraction=0.99999976
+12-02 16:22:50.444 11246 11246 I SketcherGen: GEN_DONE ms=5347 outline=147 shading=0 fill=0 size=516x1024 settings=PipelineSettings(lineSource=FLOW_LINES, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-02 16:22:52.471 11246 11272 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/beard_flow_pencil
+12-02 16:23:14.319 11246 11246 I SketcherGen: ANIM_END progress=1.0 revealedFraction=0.99999976

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.look.PostFiltersTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:39:40" hostname="runnervm3lb7s" time="0.02">
+<testsuite name="com.smitnk.sketcher.look.PostFiltersTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:49:44" hostname="runnervm3lb7s" time="0.022">
   <properties/>
-  <testcase name="halftoneDarkerMeansMoreInk" classname="com.smitnk.sketcher.look.PostFiltersTest" time="0.007"/>
-  <testcase name="halftoneIsDeterministicAndTwoLevel" classname="com.smitnk.sketcher.look.PostFiltersTest" time="0.004"/>
-  <testcase name="atkinsonKeepsMeanBrightnessRoughly" classname="com.smitnk.sketcher.look.PostFiltersTest" time="0.004"/>
+  <testcase name="halftoneDarkerMeansMoreInk" classname="com.smitnk.sketcher.look.PostFiltersTest" time="0.008"/>
+  <testcase name="halftoneIsDeterministicAndTwoLevel" classname="com.smitnk.sketcher.look.PostFiltersTest" time="0.005"/>
+  <testcase name="atkinsonKeepsMeanBrightnessRoughly" classname="com.smitnk.sketcher.look.PostFiltersTest" time="0.003"/>
   <testcase name="bayerExtremesAndTwoLevels" classname="com.smitnk.sketcher.look.PostFiltersTest" time="0.0"/>
-  <testcase name="paperIsSeededDeterministicOpaqueAndMisregisterInRange" classname="com.smitnk.sketcher.look.PostFiltersTest" time="0.004"/>
+  <testcase name="paperIsSeededDeterministicOpaqueAndMisregisterInRange" classname="com.smitnk.sketcher.look.PostFiltersTest" time="0.005"/>
   <testcase name="transparentInkKeepsOnlyInk" classname="com.smitnk.sketcher.look.PostFiltersTest" time="0.0"/>
   <testcase name="bayerMapIsPermutationOf0to63" classname="com.smitnk.sketcher.look.PostFiltersTest" time="0.0"/>
   <testcase name="atkinsonOutputsOnlyTwoLevels" classname="com.smitnk.sketcher.look.PostFiltersTest" time="0.001"/>

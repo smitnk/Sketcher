@@ -3,7 +3,7 @@ lineSource=AI
 model=anime
 accelActive=CPU fallback=null
 aiAttempts=1 aiInferSize=768 fallbackReason=null
-inferenceMs=13952 (wrapped=13955) genMs=18375
+inferenceMs=6990 (wrapped=6993) genMs=9992
 ink: min=0.0 mean=0.011912974144383803 max=0.9365281 (341x768)
 strokes: outline=344 shading=0 fill=0
 look=LookSettings(feel=CLEAN, paper=PLAIN, misregisterColour=false, post=NONE, onTwos=false, seed=1, showPen=false, penStyle=PENCIL, cameraFollow=false, cameraZoom=1.6)

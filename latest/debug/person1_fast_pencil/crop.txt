@@ -3,7 +3,7 @@ lineSource=FAST_EDGES
 model=informative
 accelActive=null fallback=null
 aiAttempts=1 aiInferSize=768 fallbackReason=null
-inferenceMs=null (wrapped=0) genMs=7824
+inferenceMs=null (wrapped=0) genMs=4825
 ink: no raw ink (non-AI source)
 strokes: outline=260 shading=0 fill=0
 look=LookSettings(feel=CLEAN, paper=PLAIN, misregisterColour=false, post=NONE, onTwos=false, seed=1, showPen=false, penStyle=PENCIL, cameraFollow=false, cameraZoom=1.6)

@@ -1,6 +1,6 @@
 PERF new: 0.00848 B/frame
-WPERF 5k strokes: old map 388 ns, 464 B/frame | new 34 ns, 0.01 B/frame (2.41766543E10)
-ARRIVAL_BAKE_MS=22
+WPERF 5k strokes: old map 423 ns, 464 B/frame | new 42 ns, 0.01 B/frame (2.41766543E10)
+ARRIVAL_BAKE_MS=25
 ¦¥"extract silhouette coverage = 1.0
 ¦¨total stroke length = 6537.24
 ¦©+silhouette coverage = 0.9830139 strokes=82

@@ -1,4 +1,4 @@
 --------- beginning of main
-12-01 07:18:55.593 14063 14063 I SketcherGen: GEN_DONE ms=74889 outline=383 shading=0 fill=0 size=516x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
-12-01 07:18:58.730 14063 14088 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/beard_accel_nnapi_gpu
-12-01 07:19:22.948 14063 14063 I SketcherGen: ANIM_END progress=1.0 revealedFraction=0.9999997
+12-02 16:29:21.073 12311 12311 I SketcherGen: GEN_DONE ms=37314 outline=380 shading=0 fill=0 size=516x1024 settings=PipelineSettings(lineSource=AI, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=false, fillColors=10, fillSpacing=6.0, fillStyle=STROKES, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)
+12-02 16:29:23.793 12311 12334 I SketcherGen: DEBUG_DUMP dir=/storage/emulated/0/Android/data/com.smitnk.sketcher/files/debug/beard_accel_nnapi_gpu
+12-02 16:29:45.252 12311 12311 I SketcherGen: ANIM_END progress=1.0 revealedFraction=0.9999999

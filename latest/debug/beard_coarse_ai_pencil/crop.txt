@@ -3,7 +3,7 @@ lineSource=AI
 model=coarse
 accelActive=CPU fallback=null
 aiAttempts=1 aiInferSize=768 fallbackReason=null
-inferenceMs=15963 (wrapped=15999) genMs=19162
+inferenceMs=14139 (wrapped=14160) genMs=18213
 ink: min=0.0 mean=0.06603092042363436 max=0.99988437 (341x768)
 strokes: outline=622 shading=0 fill=0
 look=LookSettings(feel=CLEAN, paper=PLAIN, misregisterColour=false, post=NONE, onTwos=false, seed=1, showPen=false, penStyle=PENCIL, cameraFollow=false, cameraZoom=1.6)
