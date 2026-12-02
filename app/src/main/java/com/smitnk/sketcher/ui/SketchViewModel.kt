@@ -434,8 +434,12 @@ class SketchViewModel(private val app: Application) : AndroidViewModel(app) {
             LineModelUi(
                 id = s.id,
                 name = if (s.id == "anime2sketch") "${s.name} (Anime2Sketch)" else s.name,
-                subtitle = if (s.id == "anime2sketch") "Bold coloring-book lines. Not for photos/3D." else "Clean lines for cartoons and renders.",
-                bestFor = if (s.id == "anime2sketch") "flat cartoons" else "flat cartoons, 3D renders",
+                subtitle = when (s.id) {
+                    "anime2sketch" -> "Bold coloring-book lines. Not for photos/3D."
+                    "manga_lines" -> "Clean ink only, skips shading. Big download."
+                    else -> "Clean lines for cartoons and renders."
+                },
+                bestFor = when (s.id) { "anime2sketch" -> "flat cartoons"; "manga_lines" -> "cartoons, manga"; else -> "flat cartoons, 3D renders" },
                 licence = s.licence,
                 recommended = s.id == "anilines",
                 sizeLabel = "\u2193 ${((s.sizeBytes ?: 0L) / 1_000_000L).coerceAtLeast(1)} MB",

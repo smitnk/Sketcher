@@ -210,16 +210,17 @@ object ModelSpecs {
      * RGB 0..1 like the others (gray conversion x255 and output /255 are baked in by tools/manga_lab/run.py): white paper, dark lines.
      * enable after manga-lab: fill sha256/size from the workflow log, add to CARTOON below, then add the card text in SketchViewModel.cartoonModels.
      */
-    // val MANGA_LINES = ModelSpec(
-    //     id = "manga_lines", name = "Manga clean lines",
-    //     description = "Download. Clean ink lines, ignores shading and dots. Best for cartoons/manga.",
-    //     fileName = "manga_lines_fp16.onnx",
-    //     inputNorm = InputNorm.ZERO_ONE, outputRange = OutputRange.ZERO_ONE,
-    //     inkPolarity = InkPolarity.INK_IS_LOW, sizeMultiple = 16,
-    //     downloadUrl = "https://github.com/smitnk/Sketcher/releases/download/models-v1/manga_lines_fp16.onnx",
-    //     sha256 = "<sha256 from lab>", sizeBytes = 0L, // enable after manga-lab: sha256/size
-    //     fp16 = true, maxPixels = 768 * 768, cartoon = true, licence = "MIT (ljsabc/MangaLineExtraction)",
-    // )
+    val MANGA_LINES = ModelSpec(
+        id = "manga_lines", name = "Manga clean lines",
+        description = "Download ~172 MB. Clean ink lines, ignores shading and dots. Best for cartoons/manga.",
+        fileName = "manga_lines_fp32.onnx",
+        inputNorm = InputNorm.ZERO_ONE, outputRange = OutputRange.ZERO_ONE,
+        inkPolarity = InkPolarity.INK_IS_LOW, sizeMultiple = 16,
+        downloadUrl = "https://github.com/smitnk/Sketcher/releases/download/models-v1/manga_lines_fp32.onnx",
+        // fp32 on purpose: fp16 export overflows (manga-lab: fp16 err 1.0 vs fp32 7e-6)
+        sha256 = "de26539a60ed8bcc756dd36e52766dc4b79806f5c216bb1f4106c15c78e2f2b0", sizeBytes = 172_523_108L,
+        fp16 = false, maxPixels = 768 * 768, cartoon = true, licence = "MIT (ljsabc/MangaLineExtraction)",
+    )
 
     /** User-selectable AI line models. */
     val ALL: List<ModelSpec> = listOf(INFORMATIVE, REALISTIC, COARSE, ANIME, ANILINES)
@@ -230,7 +231,7 @@ object ModelSpecs {
     const val FAST_DEFAULT_ID = "teed"
 
     /** Optional models of the Cartoon engine. */
-    val CARTOON: List<ModelSpec> = listOf(ANIME2SKETCH, ANILINES)
+    val CARTOON: List<ModelSpec> = listOf(ANIME2SKETCH, ANILINES, MANGA_LINES)
     const val CARTOON_BUILTIN_ID = "cartoon_builtin"
 
     /** Everything the ModelManager tracks. */
