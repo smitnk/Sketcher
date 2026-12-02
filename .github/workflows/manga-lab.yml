@@ -1,0 +1,39 @@
+name: manga-lab
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/manga_lab/**", ".github/workflows/manga-lab.yml"]
+permissions:
+  contents: write
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install onnx onnxscript onnxruntime onnxconverter-common pillow numpy opencv-python-headless huggingface_hub
+          git clone --depth 1 https://github.com/ljsabc/MangaLineExtraction_PyTorch.git /tmp/MLE
+          # weights: official GitHub release asset first, then the README's Dropbox link, then any .pth in the HF port
+          gh release download --repo ljsabc/MangaLineExtraction_PyTorch -p erika.pth -D /tmp/MLE --clobber \
+            || curl -fL -o /tmp/MLE/erika.pth "https://www.dropbox.com/s/y8pulix3zs73y62/erika.pth?dl=1" \
+            || python -c "from huggingface_hub import hf_hub_download as d, list_repo_files as l; f=[x for x in l('p1atdev/MangaLineExtraction-hf') if x.endswith('.pth')]; print(f); import shutil; shutil.copy(d('p1atdev/MangaLineExtraction-hf', f[0]), '/tmp/MLE/erika.pth')"
+          ls -la /tmp/MLE/erika.pth
+          # optional comparison column
+          curl -fL -o /tmp/a2s.onnx "https://github.com/${GITHUB_REPOSITORY}/releases/download/models-v1/anime2sketch_improved_fp16.onnx" || rm -f /tmp/a2s.onnx
+      - run: python tools/manga_lab/run.py
+      - name: Publish
+        run: |
+          set -e
+          gh release upload models-v1 out_manga/manga_lines_fp16.onnx --repo "$GITHUB_REPOSITORY" --clobber
+          sha256sum out_manga/manga_lines_fp16.onnx; stat -c %s out_manga/manga_lines_fp16.onnx
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git fetch origin models-lab --depth 1 && git checkout -B lab FETCH_HEAD
+          mkdir -p manga && cp out_manga/manga_sheet.jpg out_manga/manga.json manga/
+          git add manga && git commit -m "manga lab results" && git push origin HEAD:models-lab
