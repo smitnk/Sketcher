@@ -1,6 +1,7 @@
 package com.smitnk.sketcher.image.pipeline
 
 import com.smitnk.sketcher.image.Stroke
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
@@ -238,7 +239,13 @@ object LineFill {
 
     /** Area-weighted k-means in RGB, seeded by the largest regions. */
     private fun quantise(cols: IntArray, area: IntArray, k: Int): IntArray {
-        val idx = cols.indices.sortedByDescending { area[it] }
+        val sorted = cols.indices.sortedByDescending { area[it] }
+        // seeds must be distinct colours: several big regions of one colour (split sky/grass) would otherwise eat every seed
+        fun d(a: Int, b: Int) = abs(((a shr 16) and 255) - ((b shr 16) and 255)) + abs(((a shr 8) and 255) - ((b shr 8) and 255)) + abs((a and 255) - (b and 255))
+        val picked = ArrayList<Int>()
+        for (i in sorted) if (picked.size < k && picked.none { d(cols[it], cols[i]) < 40 }) picked.add(i)
+        for (i in sorted) if (picked.size < k && i !in picked) picked.add(i)
+        val idx = picked
         val cr = FloatArray(k); val cg = FloatArray(k); val cb = FloatArray(k)
         for (j in 0 until k) { val c = cols[idx[j]]; cr[j] = ((c shr 16) and 255).toFloat(); cg[j] = ((c shr 8) and 255).toFloat(); cb[j] = (c and 255).toFloat() }
         val asg = IntArray(cols.size)
