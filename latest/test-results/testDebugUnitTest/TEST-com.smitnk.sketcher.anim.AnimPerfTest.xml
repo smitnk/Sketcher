@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.anim.AnimPerfTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:49:34" hostname="runnervm3lb7s" time="0.194">
+<testsuite name="com.smitnk.sketcher.anim.AnimPerfTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-02T16:44:02" hostname="runnervm3lb7s" time="0.181">
   <properties/>
-  <testcase name="fillAllowancesAllocatesNothingAndReturnsTheSameInstance" classname="com.smitnk.sketcher.anim.AnimPerfTest" time="0.112"/>
-  <testcase name="legacyMapPathAllocatesPerFrameAndNewIsFaster" classname="com.smitnk.sketcher.anim.AnimPerfTest" time="0.082"/>
+  <testcase name="fillAllowancesAllocatesNothingAndReturnsTheSameInstance" classname="com.smitnk.sketcher.anim.AnimPerfTest" time="0.105"/>
+  <testcase name="legacyMapPathAllocatesPerFrameAndNewIsFaster" classname="com.smitnk.sketcher.anim.AnimPerfTest" time="0.076"/>
   <system-out><![CDATA[PERF new: 0.00848 B/frame
-PERF 5k strokes: old map 423 ns, 464 B/frame | new 42 ns, 0.01 B/frame (2.41766543E10)
+PERF 5k strokes: old map 407 ns, 464 B/frame | new 92 ns, 0.01 B/frame (2.41766543E10)
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

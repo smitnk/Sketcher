@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.image.inbetween.InbetweenTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:49:36" hostname="runnervm3lb7s" time="0.001">
+<testsuite name="com.smitnk.sketcher.image.inbetween.InbetweenTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-02T16:44:05" hostname="runnervm3lb7s" time="0.001">
   <properties/>
-  <testcase name="mismatchedStructureFallsBack" classname="com.smitnk.sketcher.image.inbetween.InbetweenTest" time="0.001"/>
+  <testcase name="mismatchedStructureFallsBack" classname="com.smitnk.sketcher.image.inbetween.InbetweenTest" time="0.0"/>
   <testcase name="midpointOfShiftedStrokeIsHalfShift" classname="com.smitnk.sketcher.image.inbetween.InbetweenTest" time="0.0"/>
-  <testcase name="resampleIsEvenlySpaced" classname="com.smitnk.sketcher.image.inbetween.InbetweenTest" time="0.0"/>
+  <testcase name="resampleIsEvenlySpaced" classname="com.smitnk.sketcher.image.inbetween.InbetweenTest" time="0.001"/>
   <testcase name="differentPointCountsAreResampledAndColourWidthLerp" classname="com.smitnk.sketcher.image.inbetween.InbetweenTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

@@ -3,7 +3,7 @@ lineSource=FLOW_LINES
 model=informative
 accelActive=CPU + XNNPACK fallback=null
 aiAttempts=0 aiInferSize=0 fallbackReason=null
-inferenceMs=null (wrapped=0) genMs=5347
+inferenceMs=null (wrapped=0) genMs=5228
 ink: no raw ink (non-AI source)
 strokes: outline=147 shading=0 fill=0
 look=LookSettings(feel=CLEAN, paper=PLAIN, misregisterColour=false, post=NONE, onTwos=false, seed=1, showPen=false, penStyle=PENCIL, cameraFollow=false, cameraZoom=1.6)

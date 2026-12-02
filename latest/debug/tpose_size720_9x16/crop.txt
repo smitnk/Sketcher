@@ -3,7 +3,7 @@ lineSource=AI
 model=informative
 accelActive=CPU + XNNPACK fallback=null
 aiAttempts=1 aiInferSize=768 fallbackReason=null
-inferenceMs=46255 (wrapped=47299) genMs=52154
+inferenceMs=56852 (wrapped=56854) genMs=62471
 ink: min=0.0 mean=0.009681565586563542 max=0.90594363 (525x768)
 strokes: outline=54 shading=0 fill=0
 look=LookSettings(feel=CLEAN, paper=PLAIN, misregisterColour=false, post=NONE, onTwos=false, seed=1, showPen=false, penStyle=PENCIL, cameraFollow=false, cameraZoom=1.6)

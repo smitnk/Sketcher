@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.anim.ArrivalMapTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:49:34" hostname="runnervm3lb7s" time="0.144">
+<testsuite name="com.smitnk.sketcher.anim.ArrivalMapTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-02T16:44:03" hostname="runnervm3lb7s" time="0.129">
   <properties/>
-  <testcase name="coverageEqualsUnion" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.033"/>
-  <testcase name="monotonicAlongStroke" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.002"/>
-  <testcase name="bakeSpeed" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.104"/>
-  <testcase name="earliestWins" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.001"/>
-  <system-out><![CDATA[ARRIVAL_BAKE_MS=25
+  <testcase name="coverageEqualsUnion" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.021"/>
+  <testcase name="monotonicAlongStroke" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.0"/>
+  <testcase name="bakeSpeed" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.107"/>
+  <testcase name="earliestWins" classname="com.smitnk.sketcher.anim.ArrivalMapTest" time="0.0"/>
+  <system-out><![CDATA[ARRIVAL_BAKE_MS=40
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

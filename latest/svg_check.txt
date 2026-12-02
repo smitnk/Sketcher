@@ -1,1 +1,1 @@
-SVG_CHECK PASS emu/files/pictures/Sketcher_drawing_20261202_163603.svg 107054 bytes 92 paths
+SVG_CHECK FAIL: no .svg file exported
