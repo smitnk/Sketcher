@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.data.ProjectCodecTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-02T16:44:04" hostname="runnervm3lb7s" time="0.003">
+<testsuite name="com.smitnk.sketcher.data.ProjectCodecTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-02T17:40:54" hostname="runnervm5g69j" time="0.005">
   <properties/>
   <testcase name="v7FrameAndBackgroundRoundTrip" classname="com.smitnk.sketcher.data.ProjectCodecTest" time="0.001"/>
   <testcase name="v6FileLoadsWithDefaultFrameAndBackground" classname="com.smitnk.sketcher.data.ProjectCodecTest" time="0.0"/>

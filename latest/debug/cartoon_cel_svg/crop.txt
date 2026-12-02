@@ -3,9 +3,9 @@ lineSource=CARTOON
 model=informative
 accelActive=CPU fallback=null
 aiAttempts=0 aiInferSize=0 fallbackReason=null
-inferenceMs=57139 (wrapped=57141) genMs=64768
+inferenceMs=36159 (wrapped=36178) genMs=41299
 ink: min=0.0 mean=0.022172236373657873 max=0.86911684 (596x768)
-strokes: outline=322 shading=0 fill=154
+strokes: outline=322 shading=0 fill=245
 look=LookSettings(feel=CLEAN, paper=PLAIN, misregisterColour=false, post=NONE, onTwos=false, seed=1, showPen=false, penStyle=PENCIL, cameraFollow=false, cameraZoom=1.6)
 inkW=745 inkH=1024 drawing=745x1024 revealWidth=11.0
 settings=PipelineSettings(lineSource=CARTOON, detail=0.5, lineWidth=2.2, shading=NONE, shadingStyle=HATCH, colourFill=true, fillColors=10, fillSpacing=5.0, fillStyle=FLAT_CEL, gapClosing=MEDIUM, cleanInk=false, ignoreBackground=true, maxStrokes=4000, workingSize=1024, outlineStyle=PENCIL_REVEAL, background=CHARACTER_ONLY, backgroundOrder=FIRST, backgroundColour=false)

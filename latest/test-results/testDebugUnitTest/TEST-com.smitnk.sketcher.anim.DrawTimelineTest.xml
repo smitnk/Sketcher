@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.anim.DrawTimelineTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-02T16:44:03" hostname="runnervm3lb7s" time="0.004">
+<testsuite name="com.smitnk.sketcher.anim.DrawTimelineTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-02T17:40:54" hostname="runnervm5g69j" time="0.004">
   <properties/>
   <testcase name="shadingFasterThanOutline" classname="com.smitnk.sketcher.anim.DrawTimelineTest" time="0.0"/>
-  <testcase name="pauseBetweenStrokesHoldsLength" classname="com.smitnk.sketcher.anim.DrawTimelineTest" time="0.001"/>
+  <testcase name="pauseBetweenStrokesHoldsLength" classname="com.smitnk.sketcher.anim.DrawTimelineTest" time="0.0"/>
   <testcase name="layerPauseLongerThanLift" classname="com.smitnk.sketcher.anim.DrawTimelineTest" time="0.0"/>
   <testcase name="longJumpPausesLongerButCapped" classname="com.smitnk.sketcher.anim.DrawTimelineTest" time="0.0"/>
   <testcase name="monotonicAndLayerOrder" classname="com.smitnk.sketcher.anim.DrawTimelineTest" time="0.001"/>

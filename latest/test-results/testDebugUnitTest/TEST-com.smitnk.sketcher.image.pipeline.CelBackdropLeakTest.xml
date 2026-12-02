@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.image.pipeline.CelBackdropLeakTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-02T16:44:06" hostname="runnervm3lb7s" time="0.038">
+<testsuite name="com.smitnk.sketcher.image.pipeline.CelBackdropLeakTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-02T17:40:56" hostname="runnervm5g69j" time="0.051">
   <properties/>
-  <testcase name="lightFigureWithBrokenOutlineKeepsItsColourOnDarkBackdrop" classname="com.smitnk.sketcher.image.pipeline.CelBackdropLeakTest" time="0.038"/>
+  <testcase name="smallShapesKeepColoursWhenBigRegionsShareOneColour" classname="com.smitnk.sketcher.image.pipeline.CelBackdropLeakTest" time="0.039"/>
+  <testcase name="lightFigureWithBrokenOutlineKeepsItsColourOnDarkBackdrop" classname="com.smitnk.sketcher.image.pipeline.CelBackdropLeakTest" time="0.012"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
