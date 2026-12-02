@@ -265,7 +265,7 @@ object SketchPipeline {
         if (settings.colourFill) {
             progress("Colour fill", 0.80f)
             fill = if (settings.fillStyle == FillStyle.FLAT_CEL) tm.time("cel") {
-                val (map, cols) = celRegions(px, pw, ph, ink, settings.gapClosing, settings.fillColors.coerceIn(6, 16))
+                val (map, cols) = celRegions(px, pw, ph, ink, settings.gapClosing, settings.fillColors.coerceIn(6, 16), bgMask)
                 celMap = map; celCols = cols
                 LineFill.celStrokes(map, cols, settings.fillSpacing)
             } else ColorStrokeGenerator.generateFill(
@@ -343,7 +343,7 @@ object SketchPipeline {
      * Flat cel regions + one ARGB colour per region for [argb] (w*h). Ink = [ink] > 0.5 when it matches the size,
      * else dark pixels. Reusable by vector tracers; pure JVM, run off the main thread.
      */
-    fun celRegions(argb: IntArray, w: Int, h: Int, ink: FloatArray?, gap: GapClosing = GapClosing.MEDIUM, paletteSize: Int = 0): Pair<RegionMap, IntArray> {
+    fun celRegions(argb: IntArray, w: Int, h: Int, ink: FloatArray?, gap: GapClosing = GapClosing.MEDIUM, paletteSize: Int = 0, bg: BooleanArray? = null): Pair<RegionMap, IntArray> {
         val n = w * h
         val useInk = ink != null && ink.size == n
         val mask = BooleanArray(n) {
@@ -351,6 +351,12 @@ object SketchPipeline {
                 val c = argb[it]
                 ((c shr 16) and 255) * 299 + ((c shr 8) and 255) * 587 + (c and 255) * 114 < 80_000
             }
+        }
+        // Subject mask as an extra barrier: background pixels touching the subject count as ink, so a broken outline can
+        // never merge subject and background into one region (a dark backdrop then colours the whole figure).
+        if (bg != null && bg.size == n) for (i in 0 until n) if (bg[i] && !mask[i]) {
+            val x = i % w
+            if ((x > 0 && !bg[i - 1]) || (x < w - 1 && !bg[i + 1]) || (i >= w && !bg[i - w]) || (i < n - w && !bg[i + w])) mask[i] = true
         }
         val map = LineFill.regions(mask, w, h, gap, argb)
         return map to LineFill.flatColours(map, argb, paletteSize)
