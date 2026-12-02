@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.smitnk.sketcher.model.FrameOpsTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-01T06:30:45" hostname="runnervm3lb7s" time="0.009">
+<testsuite name="com.smitnk.sketcher.model.FrameOpsTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-02T15:24:51" hostname="runnervm5g69j" time="0.009">
   <properties/>
   <testcase name="deleteBeforeOpenKeepsSameFrameOpen" classname="com.smitnk.sketcher.model.FrameOpsTest" time="0.0"/>
   <testcase name="deleteOpenSelectsNeighbourAndClampsAtEnd" classname="com.smitnk.sketcher.model.FrameOpsTest" time="0.0"/>
-  <testcase name="flipbookClockDoesNotQueueCatchUpAfterAHiccup" classname="com.smitnk.sketcher.model.FrameOpsTest" time="0.0"/>
+  <testcase name="flipbookClockDoesNotQueueCatchUpAfterAHiccup" classname="com.smitnk.sketcher.model.FrameOpsTest" time="0.001"/>
   <testcase name="flipbookLoopsAndHandlesEmpty" classname="com.smitnk.sketcher.model.FrameOpsTest" time="0.0"/>
   <testcase name="moveTargetStaysInsideTheList" classname="com.smitnk.sketcher.model.FrameOpsTest" time="0.0"/>
   <testcase name="coverRectCropsToAspectAndCentres" classname="com.smitnk.sketcher.model.FrameOpsTest" time="0.0"/>
@@ -16,7 +16,7 @@
   <testcase name="counterIsOneBased" classname="com.smitnk.sketcher.model.FrameOpsTest" time="0.0"/>
   <testcase name="moveKeepsTheOpenDrawingOpenForEveryCombination" classname="com.smitnk.sketcher.model.FrameOpsTest" time="0.003"/>
   <testcase name="fpsCyclesThroughChoices" classname="com.smitnk.sketcher.model.FrameOpsTest" time="0.0"/>
-  <testcase name="moveRejectsBadIndices" classname="com.smitnk.sketcher.model.FrameOpsTest" time="0.0"/>
+  <testcase name="moveRejectsBadIndices" classname="com.smitnk.sketcher.model.FrameOpsTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
